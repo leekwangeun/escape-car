@@ -366,7 +366,8 @@ class Library:
                     for s in [self.stories[sid]]
                     if sorted(s.meta.ages) == ages and s.meta.wish == req.wish and self.allows(s.meta.writer)
                     and _same_season(s.meta.season, req.season)
-                    and all(playable.intersection(slot) for slot in s.puzzles)]
+                    and all(playable.intersection(slot) for slot in s.puzzles)
+                    and kinds_apart(s.puzzles, playable)]
             size = sum(1 for sid in self.cells.get(cell, ()) if sid not in self.blocked)
         if req.wish is None and req.allowFresh and size < self.min_fresh and rnd.random() < self.fresh:
             return []
@@ -508,6 +509,19 @@ def spoken_parts(ep: Episode) -> frozenset[str]:
 def _carries(line: str, parts: frozenset[str]) -> bool:
     """The line read aloud holds one of the story's pieces, or is a long enough part of one."""
     return any(p in line for p in parts) or (len(line) >= VOICE_PART_MIN and any(line in p for p in parts))
+
+
+def kinds_apart(slots: list[list[str]], playable: set[str]) -> bool:
+    """Whether each quiz slot can take a playable key of a kind no other slot takes: the car asks every kind (계산,
+    영어, 규칙 찾기, 추론) at most once in an episode (car Planner.accepts), so a story that would repeat one is not offered."""
+    quizzes = [[k for k in slot if k in playable and k.startswith("Q:")] for slot in slots if slot != ["BELT"]]
+
+    def fill(i: int, taken: frozenset[str]) -> bool:
+        if i == len(quizzes):
+            return True
+        return any(fill(i + 1, taken | {kind}) for kind in {k.split(":")[1] for k in quizzes[i]} - taken)
+
+    return fill(0, frozenset())
 
 
 def _same_season(shelved: str | None, asked: str | None) -> bool:

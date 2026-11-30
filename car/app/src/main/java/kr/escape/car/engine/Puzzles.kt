@@ -209,30 +209,35 @@ object Planner {
         val byDevice = Device.entries.filter { it in s.devices }
             .associateWith { options(it, s, setup, questions) }
             .filterValues { it.isNotEmpty() }
-        // one puzzle per device at most
-        val devices = byDevice.keys.shuffled(rnd).take(puzzleCount(setup.minutes) - 1)
-        fun situations(d: Device) = byDevice.getValue(d).filter { it.kind == QuizKind.REASON }
-        fun numbers(d: Device) = byDevice.getValue(d).filter { it.kind != QuizKind.REASON }
-
-        // about half the quizzes are situations, as far as the devices allow: a device that can only tell a
-        // situation tells one, the others take turns at random
-        val only = devices.filter { numbers(it).isEmpty() }
-        val either = devices.filter { situations(it).isNotEmpty() && numbers(it).isNotEmpty() }.shuffled(rnd)
-        val want = ((devices.size + rnd.nextInt(2)) / 2).coerceAtLeast(only.size)
-        val told = (only + either.take(want - only.size)).toSet()
-
-        // a different number kind for each puzzle where the devices allow it; the most limited device chooses first
-        val used = mutableSetOf<QuizKind>()
-        val counted = devices.filter { it !in told }.sortedBy { d -> numbers(d).map { it.kind }.toSet().size }.associateWith { d ->
-            val kinds = numbers(d).map { it.kind }.distinct().shuffled(rnd)
-            val kind = (kinds.firstOrNull { it !in used } ?: kinds.first()).also { used += it }
-            numbers(d).filter { it.kind == kind }.random(rnd)
-        }
-        val quizzes = devices.map { d -> if (d in told) situations(d).random(rnd) else counted.getValue(d) }
+        val kinds = kindsFor(byDevice.mapValues { (_, qs) -> qs.map { it.kind }.distinct() }, puzzleCount(setup.minutes) - 1, rnd)
+        val quizzes = kinds.map { (d, kind) -> byDevice.getValue(d).filter { it.kind == kind }.random(rnd) }
         val picks = order(quizzes, s, setup).toMutableList<Puzzle>()
         // the belt mission sits after the second puzzle, as a short break between car puzzles
         if (picks.size >= 2) picks.add(2, Puzzle.BeltMission)
         return picks
+    }
+
+    /**
+     * Which devices ask this episode's [count] quizzes and of what kind: one puzzle per device, and a different kind
+     * (계산, 영어, 규칙 찾기, 추론) for each puzzle, so a child never meets the same kind twice in one episode. Devices
+     * and kinds are tried in a random order; only when this car cannot give that many different kinds does a kind
+     * come again, rather than the episode losing a puzzle.
+     */
+    private fun kindsFor(kinds: Map<Device, List<QuizKind>>, count: Int, rnd: Random): List<Pair<Device, QuizKind>> {
+        val want = minOf(count, kinds.size)
+        val devices = kinds.keys.shuffled(rnd)
+        val tries = kinds.mapValues { (_, k) -> k.shuffled(rnd) }
+        var best = emptyList<Pair<Device, QuizKind>>()
+        fun search(i: Int, chosen: List<Pair<Device, QuizKind>>) {
+            if (chosen.size > best.size) best = chosen
+            if (best.size == want || chosen.size + (devices.size - i) <= best.size) return
+            val d = devices[i]
+            for (k in tries.getValue(d)) if (chosen.none { it.second == k }) search(i + 1, chosen + (d to k))
+            search(i + 1, chosen)
+        }
+        search(0, emptyList())
+        val rest = devices.filter { d -> best.none { it.first == d } }.take(want - best.size)
+        return best + rest.map { it to tries.getValue(it).first() }
     }
 
     /**
@@ -252,10 +257,10 @@ object Planner {
 
     /**
      * The puzzles a shelved story plays on this car now, or null when it cannot be played. Slot by slot in the
-     * story's order, a slot takes its first answer that fits once the slots before it are solved and that [questions]
-     * can ask (this is not the choice [plan] would make). The story is accepted only when its quizzes are on distinct
-     * devices, its belt mission sits where [plan] puts it (third, when there are two quizzes or more), and it has as
-     * many quizzes as [plan] would ask of this car.
+     * story's order, a slot takes its first answer that fits once the slots before it are solved, that [questions]
+     * can ask and whose kind no earlier slot took (this is not the choice [plan] would make). The story is accepted
+     * only when its quizzes are on distinct devices and of distinct kinds, its belt mission sits where [plan] puts it
+     * (third, when there are two quizzes or more), and it has as many quizzes as [plan] would ask of this car.
      */
     fun accepts(slots: List<List<Puzzle>>, setup: Setup, s: CarState, questions: Questions = Questions.ANY): List<Puzzle>? {
         val age = youngest(setup)
@@ -267,7 +272,8 @@ object Planner {
                 continue
             }
             val quizzes = slot.map { it as? Puzzle.Quiz ?: return null }
-            val q = quizzes.firstOrNull { fits(it, now, setup) && questions.has(it, age) } ?: return null
+            val taken = picked.filterIsInstance<Puzzle.Quiz>().map { it.kind }
+            val q = quizzes.firstOrNull { it.kind !in taken && fits(it, now, setup) && questions.has(it, age) } ?: return null
             picked += q
             now = after(q, now)
         }
@@ -407,7 +413,8 @@ object Planner {
         if (fits(q, s, setup)) return puzzles
         val later = puzzles.drop(index + 1).flatMap { it.devices }.toSet()
         val earlier = puzzles.take(index).flatMap { it.devices }.toSet()
-        val swap = replacement(q, s, setup, later, earlier, rnd, questions)
+        val used = puzzles.filterIndexed { i, _ -> i != index }.filterIsInstance<Puzzle.Quiz>().map { it.kind }.toSet()
+        val swap = replacement(q, s, setup, later, earlier, rnd, questions, used)
             ?: return puzzles.filterIndexed { i, _ -> i != index }
         return puzzles.mapIndexed { i, p -> if (i == index) swap else p }
     }
@@ -417,20 +424,25 @@ object Planner {
      * an earlier one): the same function the other way first ("독서등 모두 끄기" for "뒷자리 독서등 켜기"), then
      * anything else on the same device, then a device no other puzzle of the episode uses. [later] are the devices of
      * the puzzles still to come, never taken; [earlier] those of the puzzles already played, taken only when nothing
-     * else fits. Null when the car allows nothing at all.
+     * else fits. A kind another puzzle of the episode asks ([used]) comes only when no device has another kind. Null
+     * when the car allows nothing at all.
      */
     fun replacement(
         q: Puzzle.Quiz, s: CarState, setup: Setup, later: Set<Device>, earlier: Set<Device>, rnd: Random,
-        questions: Questions = Questions.ANY,
+        questions: Questions = Questions.ANY, used: Set<QuizKind> = emptySet(),
     ): Puzzle.Quiz? {
         opposite(q)?.takeIf { fits(it, s, setup) && questions.has(it, youngest(setup)) }?.let { return it }
-        // the same kind of question where the device has one
-        fun pick(d: Device) = options(d, s, setup, questions).filter { it != q }
-            .let { all -> all.filter { it.kind == q.kind }.ifEmpty { all } }.randomOrNull(rnd)
-        pick(q.dial.device)?.let { return it }
         val others = Device.entries.filter { it in s.devices && it != q.dial.device && it !in later }.shuffled(rnd)
-        return others.filter { it !in earlier }.firstNotNullOfOrNull(::pick)
-            ?: others.filter { it in earlier }.firstNotNullOfOrNull(::pick)
+        val fresh: (QuizKind) -> Boolean = { it == q.kind || it !in used }
+        for (allowed in listOf(fresh, { _: QuizKind -> true })) {
+            // the same kind of question where the device has one
+            fun pick(d: Device) = options(d, s, setup, questions).filter { it != q && allowed(it.kind) }
+                .let { all -> all.filter { it.kind == q.kind }.ifEmpty { all } }.randomOrNull(rnd)
+            (pick(q.dial.device)
+                ?: others.filter { it !in earlier }.firstNotNullOfOrNull(::pick)
+                ?: others.filter { it in earlier }.firstNotNullOfOrNull(::pick))?.let { return it }
+        }
+        return null
     }
 
     /** The same function the other way (on and off, up and down), or null for one that only goes one way. */

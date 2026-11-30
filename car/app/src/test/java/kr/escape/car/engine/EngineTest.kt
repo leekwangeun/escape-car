@@ -496,27 +496,47 @@ class EngineTest {
     }
 
     @Test
-    fun situationsAndNumbersAreMixedAndNumberKindsSpread() {
-        var situations = 0
-        var quizzes = 0
+    fun everyQuizOfAnEpisodeIsADifferentKind() {
         repeat(200) { seed ->
+            // four quizzes: one of each kind
             val plan = Planner.plan(Setup(minutes = 15), known, Random(seed)).filterIsInstance<Puzzle.Quiz>()
-            val told = plan.count { it.kind == QuizKind.REASON }
-            // about half: never all of one sort when the devices allow both
-            assertTrue(plan.toString(), told in 1..3)
-            situations += told
-            quizzes += plan.size
-            val numbers = plan.filter { it.kind != QuizKind.REASON }.map { it.kind }
-            assertEquals(numbers.size, numbers.toSet().size)
+            assertEquals(plan.toString(), QuizKind.entries.toSet(), plan.map { it.kind }.toSet())
             // the air conditioner, recirculation and defroster only ever tell a situation
             for (q in plan) if (q.dial.device in setOf(Device.AC, Device.RECIRCULATION, Device.DEFROST)) assertEquals(QuizKind.REASON, q.kind)
         }
-        assertTrue("$situations of $quizzes", situations * 10 in quizzes * 4..quizzes * 6)
+        var told = 0
+        repeat(200) { seed ->
+            val plan = Planner.plan(Setup(minutes = 10), known, Random(seed)).filterIsInstance<Puzzle.Quiz>()
+            assertEquals(plan.toString(), 3, plan.map { it.kind }.toSet().size)
+            if (plan.any { it.kind == QuizKind.REASON }) told++
+        }
+        // three of the four kinds: a situation sometimes, not always
+        assertTrue("$told", told in 1..199)
+        // whatever the car, a kind comes twice only when the car's devices cannot give that many different kinds
+        val r = Random(5)
+        repeat(500) { seed ->
+            val car = randomCar(r)
+            val s = Setup(ages = listOf(Age.entries.random(r)), minutes = 15)
+            val plan = Planner.plan(s, car, Random(seed)).filterIsInstance<Puzzle.Quiz>()
+            val byDevice = Planner.playable(s, car).filter { Planner.fits(it, car, s) }
+                .groupBy { it.dial.device }.values.map { qs -> qs.map { it.kind }.toSet() }
+            assertEquals("$plan on $car", minOf(plan.size, mostKinds(byDevice)), plan.map { it.kind }.toSet().size)
+        }
+        // a car that can only tell situations still plays them all rather than losing a puzzle
+        val onlySituations = known.copy(devices = setOf(Device.AC, Device.RECIRCULATION))
+        assertEquals(2, Planner.plan(Setup(minutes = 5), onlySituations, Random(1)).filterIsInstance<Puzzle.Quiz>().size)
         val onlyAc = known.copy(devices = setOf(Device.AC))
         repeat(20) { seed ->
             assertEquals(reason(Dial.AC, 1), Planner.plan(Setup(), onlyAc, Random(seed)).single())
             assertEquals(reason(Dial.AC, 0), Planner.plan(Setup(), onlyAc.copy(acOn = true), Random(seed)).single())
         }
+    }
+
+    /** The most different kinds the devices can ask at once, one kind per device. */
+    private fun mostKinds(devices: List<Set<QuizKind>>, taken: Set<QuizKind> = emptySet()): Int {
+        if (devices.isEmpty()) return 0
+        val rest = devices.drop(1)
+        return maxOf(mostKinds(rest, taken), (devices[0] - taken).maxOfOrNull { 1 + mostKinds(rest, taken + it) } ?: 0)
     }
 
     @Test
@@ -685,6 +705,21 @@ class EngineTest {
     }
 
     @Test
+    fun aSwappedPuzzleAvoidsKindsTheEpisodeAlreadyAsks() {
+        // one reading light, already on: the light count has no answer left, only "every light off"
+        val oneLight = known.copy(devices = setOf(Device.READING_LIGHT, Device.TEMPERATURE), readingLights = mapOf(Seat.DRIVER to true))
+        val pattern = Puzzle.Quiz(QuizKind.PATTERN, Dial.LIGHTS, 1)
+        val none = emptySet<Device>()
+        assertEquals(reason(Dial.LIGHTS_OFF, 0), Planner.replacement(pattern, oneLight, setup, none, none, Random(1)))
+        // with a situation and a sum elsewhere in the episode, the temperature asks in English instead
+        repeat(20) { seed ->
+            val swap = Planner.replacement(pattern, oneLight, setup, none, none, Random(seed), used = setOf(QuizKind.REASON, QuizKind.MATH))
+            assertEquals(QuizKind.ENGLISH, swap?.kind)
+            assertEquals(Device.TEMPERATURE, swap?.dial?.device)
+        }
+    }
+
+    @Test
     fun aPuzzleIsSwappedOrDroppedAsItStarts() {
         val childLight = reason(Dial.LIGHT_CHILD)
         val ac = reason(Dial.AC, 1)
@@ -732,6 +767,7 @@ class EngineTest {
     }
 
     private fun math(dial: Dial, v: Int) = Puzzle.Quiz(QuizKind.MATH, dial, v)
+    private fun english(dial: Dial, v: Int) = Puzzle.Quiz(QuizKind.ENGLISH, dial, v)
 
     /** A parked car with two reading lights, the air conditioner on, 20 degrees and the fan at 2. */
     private val shelfCar = known.copy(
@@ -784,14 +820,14 @@ class EngineTest {
 
     @Test
     fun aShelvedStoryPlaysTheFirstFittingAnswerOfEachSlot() {
-        val slots = listOf(listOf(reason(Dial.AC, 1), reason(Dial.AC, 0)), listOf(math(Dial.FAN, 5)), belt, listOf(math(Dial.LIGHTS, 2)))
+        val slots = listOf(listOf(reason(Dial.AC, 1), reason(Dial.AC, 0)), listOf(math(Dial.FAN, 5)), belt, listOf(english(Dial.LIGHTS, 2)))
         val got = Planner.accepts(slots, ten, shelfCar)
-        assertEquals(listOf(reason(Dial.AC, 0), math(Dial.FAN, 5), Puzzle.BeltMission, math(Dial.LIGHTS, 2)), got)
+        assertEquals(listOf(reason(Dial.AC, 0), math(Dial.FAN, 5), Puzzle.BeltMission, english(Dial.LIGHTS, 2)), got)
     }
 
     @Test
     fun aShelvedStoryNeedingAMissingDeviceIsRefused() {
-        val slots = listOf(listOf(reason(Dial.AC, 0)), listOf(math(Dial.FAN, 5)), belt, listOf(math(Dial.LIGHTS, 2)))
+        val slots = listOf(listOf(reason(Dial.AC, 0)), listOf(math(Dial.FAN, 5)), belt, listOf(english(Dial.LIGHTS, 2)))
         assertNotNull(Planner.accepts(slots, ten, shelfCar))
         assertNull(Planner.accepts(slots, ten, shelfCar.copy(devices = allDevices - Device.AC)))
     }
@@ -803,15 +839,25 @@ class EngineTest {
 
     @Test
     fun aShelvedOrderThatNoLongerWorksIsRefused() {
-        val car = shelfCar.copy(acOn = false)
+        // warming the cabin by three degrees first leaves it too warm for "switch the air conditioner off"
         val five = Setup(minutes = 5)
-        assertNull(Planner.accepts(listOf(listOf(reason(Dial.AC, 1)), listOf(reason(Dial.TEMP_UP, 1)), belt), five, car))
-        assertNotNull(Planner.accepts(listOf(listOf(reason(Dial.TEMP_UP, 1)), listOf(reason(Dial.AC, 1)), belt), five, car))
+        assertNull(Planner.accepts(listOf(listOf(math(Dial.TEMP_UP, 3)), listOf(reason(Dial.AC, 0)), belt), five, shelfCar))
+        assertNotNull(Planner.accepts(listOf(listOf(reason(Dial.AC, 0)), listOf(math(Dial.TEMP_UP, 3)), belt), five, shelfCar))
+    }
+
+    @Test
+    fun aShelvedStoryAsksEachKindOnce() {
+        // two situations in one story: refused
+        val twice = listOf(listOf(reason(Dial.AC, 0)), listOf(math(Dial.FAN, 5)), belt, listOf(reason(Dial.LIGHT_CHILD)))
+        assertNull(Planner.accepts(twice, ten, shelfCar))
+        // a slot whose first answer repeats a kind takes its next one
+        val alternate = listOf(listOf(reason(Dial.AC, 0)), listOf(math(Dial.FAN, 5)), belt, listOf(math(Dial.LIGHTS, 2), english(Dial.LIGHTS, 2)))
+        assertEquals(english(Dial.LIGHTS, 2), Planner.accepts(alternate, ten, shelfCar)?.last())
     }
 
     @Test
     fun aShelvedStoryWithTheBeltElsewhereIsRefused() {
-        val ok = listOf(listOf(reason(Dial.AC, 0)), listOf(math(Dial.FAN, 5)), belt, listOf(math(Dial.LIGHTS, 2)))
+        val ok = listOf(listOf(reason(Dial.AC, 0)), listOf(math(Dial.FAN, 5)), belt, listOf(english(Dial.LIGHTS, 2)))
         assertNotNull(Planner.accepts(ok, ten, shelfCar))
         val first = listOf(belt, ok[0], ok[1], ok[3])
         val last = listOf(ok[0], ok[1], ok[3], belt)
@@ -827,18 +873,18 @@ class EngineTest {
         assertNull(Planner.accepts(two, ten, shelfCar))
         // a car with only two devices that can ask plays two quizzes whatever the time
         val small = shelfCar.copy(devices = setOf(Device.FAN_SPEED, Device.READING_LIGHT))
-        assertNotNull(Planner.accepts(listOf(listOf(math(Dial.FAN, 5)), listOf(math(Dial.LIGHTS, 2)), belt), ten, small))
+        assertNotNull(Planner.accepts(listOf(listOf(math(Dial.FAN, 5)), listOf(english(Dial.LIGHTS, 2)), belt), ten, small))
     }
 
     @Test
     fun twoPuzzlesOnOneDeviceAreRefused() {
-        val slots = listOf(listOf(math(Dial.FAN, 5)), listOf(math(Dial.FAN, 6)), belt, listOf(math(Dial.LIGHTS, 2)))
+        val slots = listOf(listOf(math(Dial.FAN, 5)), listOf(english(Dial.FAN, 6)), belt, listOf(reason(Dial.AC, 0)))
         assertNull(Planner.accepts(slots, ten, shelfCar))
     }
 
     @Test
     fun acceptsChangesNothing() {
-        val slots = listOf(listOf(reason(Dial.AC, 1), reason(Dial.AC, 0)), listOf(math(Dial.FAN, 5)), belt, listOf(math(Dial.LIGHTS, 2)))
+        val slots = listOf(listOf(reason(Dial.AC, 1), reason(Dial.AC, 0)), listOf(math(Dial.FAN, 5)), belt, listOf(english(Dial.LIGHTS, 2)))
         val copy = slots.map { it.toList() }
         val car = shelfCar.copy()
         assertEquals(Planner.accepts(slots, ten, car), Planner.accepts(slots, ten, car))

@@ -4,7 +4,7 @@ from datetime import date
 
 from fastapi.testclient import TestClient
 
-from app.library import Cell, FolderStorage, Library, Shelved, ShelfMeta
+from app.library import Cell, FolderStorage, Library, Shelved, ShelfMeta, kinds_apart
 from app.main import create_app
 from app.models import Episode, EpisodeRequest, LibraryRequest, SceneText
 from app.store import IpLimit
@@ -67,6 +67,17 @@ def test_every_slot_needs_a_playable_key(tmp_path):
     lib = stocked(tmp_path, story())
     assert offered(tmp_path, lib, playable=[ALT, MATH]) == [STORY_ID]  # the alternate counts, BELT is always playable
     assert offered(tmp_path, lib, playable=[MATH]) == []
+
+
+def test_each_kind_is_asked_once():
+    fan, light, temp = "Q:MATH:FAN:5", "Q:ENGLISH:LIGHTS:2", "Q:REASON:DEFROST:1"
+    playable = {AC, ALT, fan, light, temp, "Q:MATH:LIGHTS:2"}
+    assert kinds_apart([[AC], [fan], ["BELT"], [light]], playable)
+    # two situations: not offered
+    assert not kinds_apart([[AC], [fan], ["BELT"], [temp]], playable)
+    # a slot's alternate of another kind is enough, and only playable keys count
+    assert kinds_apart([[AC], [fan], ["BELT"], ["Q:MATH:LIGHTS:2", light]], playable)
+    assert not kinds_apart([[AC], [fan], ["BELT"], ["Q:MATH:LIGHTS:2", light]], playable - {light})
 
 
 def test_the_answer_carries_the_slots_and_the_episode(tmp_path):
