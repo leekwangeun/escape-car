@@ -14,6 +14,13 @@
   <img src="car/app/src/main/assets/img/splash_friends.webp" alt="차근차근 탐험단 친구들" width="640">
 </p>
 
+## 예시 화면
+
+| 홈 화면 | 퍼즐 푸는 화면 |
+|:---:|:---:|
+| ![홈 화면](docs/screen-home.png) | ![퍼즐 푸는 화면](docs/screen-puzzle.png) |
+| 함께할 친구, 아이 나이, 기다릴 시간, 오늘의 이야기 소원을 고르고 "소원 빌기"를 누릅니다. | 친구가 낸 문제를 듣고 차의 진짜 버튼으로 답합니다. 이 문제는 독서등을 세 개 켜면 정답입니다. |
+
 ## 구조
 
 ![시스템 구조도](docs/architecture.png)
@@ -70,7 +77,7 @@
 | `server/` | AI 이야기 서버. Python, FastAPI, Claude, Gemini, Docker. 자세한 설명은 [server/README.md](server/README.md), 배포는 [server/배포_방법.md](server/배포_방법.md) |
 | `.github/workflows/` | main에 올리면 서버 테스트 뒤 Lightsail 서버에 자동 배포 |
 | `tools/` | Virtual Console 명령(`tools/vc.mjs`) |
-| `docs/` | 시스템 구조도, 프로젝트 구조 그림 |
+| `docs/` | 시스템 구조도, 프로젝트 구조 그림, 예시 화면 |
 | `에뮬레이터_테스트_방법.md` | 에뮬레이터에서 퍼즐을 직접 풀어 보는 방법 |
 | `TTS_대본.md` | 루미 목소리 대본 |
 
