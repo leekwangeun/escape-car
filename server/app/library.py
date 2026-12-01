@@ -66,6 +66,9 @@ class Storage(Protocol):
     def list(self, prefix: str) -> list[str]:
         """Every object path under prefix, at any depth."""
 
+    def delete(self, path: str) -> None:
+        """Removes one object; nothing happens when it is not there."""
+
 
 class FolderStorage:
     """Storage on a local folder."""
@@ -85,6 +88,17 @@ class FolderStorage:
     def list(self, prefix: str) -> list[str]:
         return sorted(p.relative_to(self.root).as_posix() for p in self.root.rglob("*")
                       if p.is_file() and p.relative_to(self.root).as_posix().startswith(prefix))
+
+    def delete(self, path: str) -> None:
+        target = self.root / path
+        if not target.is_file():
+            return
+        target.unlink()
+        # the folders left empty go too, so a removed story leaves no empty cell behind
+        folder = target.parent
+        while folder != self.root and not any(folder.iterdir()):
+            folder.rmdir()
+            folder = folder.parent
 
 
 class S3Storage:
@@ -116,6 +130,9 @@ class S3Storage:
         for page in self.client.get_paginator("list_objects_v2").paginate(Bucket=self.bucket, Prefix=self.prefix + prefix):
             out += [o["Key"][len(self.prefix):] for o in page.get("Contents", [])]
         return out
+
+    def delete(self, path: str) -> None:
+        self.client.delete_object(Bucket=self.bucket, Key=self.prefix + path)
 
 
 def wish_key(wish: str | None) -> str:
