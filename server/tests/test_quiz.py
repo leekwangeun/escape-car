@@ -105,7 +105,7 @@ def test_every_key_the_car_can_send_is_explained_to_the_writer(age):
 def test_the_writer_is_told_the_question_and_the_answer_to_keep_quiet():
     lines = quiz.scene_lines(quiz.parse(MATH), GOOD[MATH][3])
     assert lines[0].endswith(f"«{GOOD[MATH][3].text}»")
-    assert ("  정답: 5 (답만큼 바람 세기(풍량)를 맞춘다). 이 수는 bubble, speech, art에 쓰지 않는다. "
+    assert ("  정답: 5 (답만큼 풍량을 맞춘다). 이 수는 bubble, speech, art에 쓰지 않는다. "
             "result에서는 써도 된다") in lines
     # the story gives the device a reason, never one for the number
     assert "  speech: 이 장치가 이야기에서 왜 필요한지까지만 쓴다. 왜 그 수인지는 지어내지 않는다" in lines
@@ -151,22 +151,27 @@ def test_times_and_brackets_are_for_the_oldest():
 
 
 @pytest.mark.parametrize("age", AGES)
-def test_no_age_divides(age):
-    shared = question("MATH", "사탕 4개를 2명이 똑같이 나누면 몇 개씩일까?", expr="4/2")
-    assert problems("Q:MATH:FAN:2", shared, age) == ["이 나이에 쓰지 않는 셈: /"]
-    assert problems("Q:MATH:FAN:2", question("MATH", "4 나누기 2는?", expr="4÷2"), age) == ["이 나이에 쓰지 않는 셈: /"]
+def test_only_the_oldest_divide(age):
+    said = [] if age == "DETECTIVE" else ["이 나이에 쓰지 않는 셈: /"]
+    for expr in ("5/5", "5÷5"):
+        assert problems("Q:MATH:FAN:1", question("MATH", "5 나누기 5는?", expr=expr), age) == said
 
 
-def test_the_levels_are_easy_enough_to_hear_in_a_car():
+def test_a_division_has_to_come_out_even():
+    odd = question("MATH", "57 나누기 8 빼기 4는?", expr="57/8-4")
+    assert problems("Q:MATH:FAN:3", odd, "DETECTIVE") == ["나누어떨어지지 않음"]
+
+
+def test_each_age_has_the_level_of_its_own_school_years():
     little, captain, detective = (quiz.LEVELS[a] for a in AGES)
     assert (little.ops, little.max_ops, little.max_operand, little.max_factor) == (frozenset("+-"), 1, 5, 0)
-    assert (captain.ops, captain.max_ops, captain.max_operand, captain.max_factor) == (frozenset("+-"), 1, 10, 0)
-    assert (detective.ops, detective.max_ops, detective.max_operand, detective.max_factor) == (frozenset("+-*"), 2, 12, 5)
-    # number words up to FIVE for the youngest and TEN after; counting 3 letters, 4~5, then 6~8; sums in English for
-    # the oldest only
+    assert (captain.ops, captain.max_ops, captain.max_operand, captain.max_factor) == (frozenset("+-"), 2, 20, 0)
+    assert (detective.ops, detective.max_ops, detective.max_operand, detective.max_factor) == (frozenset("+-*/"), 2, 81, 9)
+    # number words up to FIVE for the youngest, then TEN, then TWELVE; counting 3 letters, 4~5, then 6~8; sums in
+    # English from 7 up
     assert [(lv.english_max, lv.letters, lv.english_sums) for lv in (little, captain, detective)] == [
-        (5, (3, 3), False), (10, (4, 5), False), (10, (6, 8), True)]
-    assert [quiz.english_reach(a) for a in AGES] == [5, 10, 10]
+        (5, (3, 3), False), (10, (4, 5), True), (12, (6, 8), True)]
+    assert [quiz.english_reach(a) for a in AGES] == [5, 10, 12]
     # runs: by one for the youngest, by one or two, then by one to three; never doubling
     assert [(lv.step_max, lv.step_down, lv.ratio, lv.max_term) for lv in (little, captain, detective)] == [
         (1, True, False, 10), (2, True, False, 10), (3, True, False, 20)]
@@ -174,14 +179,15 @@ def test_the_levels_are_easy_enough_to_hear_in_a_car():
 
 @pytest.mark.parametrize("key,age,expr,text", [
     # the youngest add or take away once, with numbers up to 5
-    ("Q:MATH:FAN:5", "LITTLE", "1+4", "바람 세기를 1 더하기 4단으로 맞춰 줘!"),
-    ("Q:MATH:FAN:1", "LITTLE", "5-4", "바람 세기를 5 빼기 4단으로 맞춰 줘!"),
-    # the middle age once, with numbers up to 10
-    ("Q:MATH:FAN:8", "CAPTAIN", "10-2", "바람 세기를 10 빼기 2단으로 맞춰 줘!"),
-    ("Q:MATH:FAN:7", "CAPTAIN", "3+4", "바람 세기를 3 더하기 4단으로 맞춰 줘!"),
-    # the oldest twice, with numbers up to 12 and a times sign up to 5
-    ("Q:MATH:FAN:8", "DETECTIVE", "12-2-2", "바람 세기를 12 빼기 2 빼기 2단으로 맞춰 줘!"),
-    ("Q:MATH:FAN:7", "DETECTIVE", "5*2-3", "바람 세기를 5 곱하기 2 빼기 3단으로 맞춰 줘!"),
+    ("Q:MATH:FAN:5", "LITTLE", "1+4", "풍량을 1 더하기 4단으로 맞춰 줘!"),
+    ("Q:MATH:FAN:1", "LITTLE", "5-4", "풍량을 5 빼기 4단으로 맞춰 줘!"),
+    # the middle age twice at most, with numbers up to 20
+    ("Q:MATH:FAN:2", "CAPTAIN", "20-18", "20 빼기 18은 얼마일까?"),
+    ("Q:MATH:FAN:1", "CAPTAIN", "8+6-13", "8 더하기 6 빼기 13은 얼마일까?"),
+    # the oldest twice, inside the times tables both ways
+    ("Q:MATH:FAN:1", "DETECTIVE", "9*9-80", "9 곱하기 9 빼기 80은 얼마일까?"),
+    ("Q:MATH:FAN:7", "DETECTIVE", "81/9-2", "81 나누기 9 빼기 2는 얼마일까?"),
+    ("Q:MATH:FAN:2", "DETECTIVE", "(25-9)/8", "25에서 9를 뺀 수를 8로 나누면 얼마일까?"),
 ])
 def test_a_sum_at_the_top_of_each_age_passes(key, age, expr, text):
     assert problems(key, question("MATH", text, expr=expr), age) == []
@@ -192,17 +198,17 @@ def test_a_sum_at_the_top_of_each_age_passes(key, age, expr, text):
     (MATH, "LITTLE", "7-2", "사과 7개 중에 2개를 먹었어. 몇 개 남았을까?", "수가 너무 큼: 7"),
     (MATH, "LITTLE", "1+1+3", "사과 1개, 1개, 3개를 모으면 몇 개일까?", "셈이 너무 많음: 2번"),
     (MATH, "CAPTAIN", "2-4+7", "2에서 4를 빼고 7을 더하면 몇일까?", "중간에 0보다 작아짐"),
-    ("Q:MATH:FAN:2", "LITTLE", "6-4", "바람 세기를 6 빼기 4단으로 맞춰 줘!", "수가 너무 큼: 6"),
-    # the middle age: one step, numbers up to 10
-    ("Q:MATH:FAN:5", "CAPTAIN", "2+4-1", "바람 세기를 2 더하기 4 빼기 1단으로 맞춰 줘!", "셈이 너무 많음: 2번"),
-    ("Q:MATH:FAN:5", "CAPTAIN", "11-6", "바람 세기를 11 빼기 6단으로 맞춰 줘!", "수가 너무 큼: 11"),
-    ("Q:MATH:FAN:6", "CAPTAIN", "2*3", "바람 세기를 2 곱하기 3단으로 맞춰 줘!", "이 나이에 쓰지 않는 셈: *"),
-    # the oldest: two steps, numbers up to 12, a times sign with numbers up to 5, and no sharing out
-    ("Q:MATH:FAN:5", "DETECTIVE", "1+2+3-1", "바람 세기를 1 더하기 2 더하기 3 빼기 1단으로 맞춰 줘!", "셈이 너무 많음: 3번"),
-    ("Q:MATH:FAN:8", "DETECTIVE", "13-5", "바람 세기를 13 빼기 5단으로 맞춰 줘!", "수가 너무 큼: 13"),
-    ("Q:MATH:FAN:3", "DETECTIVE", "6/2", "바람 세기를 6 나누기 2단으로 맞춰 줘!", "이 나이에 쓰지 않는 셈: /"),
-    ("Q:MATH:FAN:8", "DETECTIVE", "2*6-4", "바람 세기를 2 곱하기 6 빼기 4단으로 맞춰 줘!", "곱하거나 나누는 수가 너무 큼"),
-    ("Q:MATH:FAN:8", "DETECTIVE", "6*2-4", "바람 세기를 6 곱하기 2 빼기 4단으로 맞춰 줘!", "곱하거나 나누는 수가 너무 큼"),
+    ("Q:MATH:FAN:2", "LITTLE", "6-4", "풍량을 6 빼기 4단으로 맞춰 줘!", "수가 너무 큼: 6"),
+    # the middle age: two steps, numbers up to 20
+    ("Q:MATH:FAN:5", "CAPTAIN", "2+4+1-2", "2 더하기 4 더하기 1 빼기 2는 얼마일까?", "셈이 너무 많음: 3번"),
+    ("Q:MATH:FAN:5", "CAPTAIN", "21-16", "21 빼기 16은 얼마일까?", "수가 너무 큼: 21"),
+    ("Q:MATH:FAN:6", "CAPTAIN", "2*3", "풍량을 2 곱하기 3단으로 맞춰 줘!", "이 나이에 쓰지 않는 셈: *"),
+    # the oldest: two steps, numbers up to 81, and times and division with numbers up to 9
+    ("Q:MATH:FAN:5", "DETECTIVE", "1+2+3-1", "풍량을 1 더하기 2 더하기 3 빼기 1단으로 맞춰 줘!", "셈이 너무 많음: 3번"),
+    ("Q:MATH:FAN:8", "DETECTIVE", "82-74", "82 빼기 74는 얼마일까?", "수가 너무 큼: 82"),
+    ("Q:MATH:FAN:3", "DETECTIVE", "36/12", "36 나누기 12는 얼마일까?", "곱하거나 나누는 수가 너무 큼"),
+    ("Q:MATH:FAN:8", "DETECTIVE", "2*12-16", "2 곱하기 12 빼기 16은 얼마일까?", "곱하거나 나누는 수가 너무 큼"),
+    ("Q:MATH:FAN:8", "DETECTIVE", "12*2-16", "12 곱하기 2 빼기 16은 얼마일까?", "곱하거나 나누는 수가 너무 큼"),
     (MATH, "CAPTAIN", "3+\x002", "사과 3개와 2개를 더하면 몇 개일까?", "식을 읽을 수 없음: 3+\x002"),
     (MATH, "CAPTAIN", "10-5", "열에서 다섯을 빼면 몇일까?", "식에 정답 수가 들어 있음"),
     (MATH, "CAPTAIN", "3+2", "사과가 세 개 있었는데 조금 더 땄어. 이제 사과는 몇 개일까?", "식의 수가 문제에 없음: 2"),
@@ -220,10 +226,10 @@ def test_a_sum_that_does_not_work_out_or_fit_the_age_is_refused(key, age, expr, 
 def test_number_words_and_letter_counts_grow_with_the_age():
     for age in AGES:
         assert problems(ENGLISH, GOOD[ENGLISH][3], age) == []
-    ten = question("ENGLISH", "ten은 숫자로 몇일까? 그 수만큼 바람 세기를 맞춰 줘!", word="TEN")
+    ten = question("ENGLISH", "ten은 숫자로 몇일까? 그 수만큼 풍량을 맞춰 줘!", word="TEN")
     assert problems("Q:ENGLISH:FAN:8", ten, "CAPTAIN") == ["답이 다름: 10 (정답 8)"]
     assert problems("Q:ENGLISH:FAN:8", ten, "LITTLE") == ["이 나이에 어려운 숫자 단어: TEN"]
-    six = question("ENGLISH", "six는 숫자로 몇일까? 그 수만큼 바람 세기를 맞춰 줘!", word="SIX")
+    six = question("ENGLISH", "six는 숫자로 몇일까? 그 수만큼 풍량을 맞춰 줘!", word="SIX")
     assert problems("Q:ENGLISH:FAN:6", six, "LITTLE") == ["이 나이에 어려운 숫자 단어: SIX"]
     assert problems("Q:ENGLISH:FAN:6", six, "CAPTAIN") == []
     # a shorter word suits an older child too (a younger age's question is picked when an age has none)
@@ -234,24 +240,26 @@ def test_number_words_and_letter_counts_grow_with_the_age():
     assert problems("Q:ENGLISH:LIGHTS:4", fish, "CAPTAIN") == []
 
 
-def test_a_sum_in_english_number_words_is_worked_out_for_the_oldest():
-    seven_five = question("ENGLISH", "seven 빼기 five는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!", expr="SEVEN-FIVE")
+def test_a_sum_in_english_number_words_is_worked_out_from_seven_up():
+    seven_five = question("ENGLISH", "seven 빼기 five는 얼마일까? 그 수만큼 풍량을 맞춰 줘!", expr="SEVEN-FIVE")
     assert problems("Q:ENGLISH:FAN:2", seven_five, "DETECTIVE") == []
     assert problems("Q:ENGLISH:FAN:3", seven_five, "DETECTIVE") == ["답이 다름: 2 (정답 3)"]
-    assert problems("Q:ENGLISH:FAN:2", seven_five, "CAPTAIN") == ["이 나이는 영어 숫자 셈을 하지 않음"]
-    times = question("ENGLISH", "three 곱하기 four 빼기 ten은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!", expr="THREE*FOUR-TEN")
+    assert problems("Q:ENGLISH:FAN:2", seven_five, "CAPTAIN") == []
+    assert problems("Q:ENGLISH:FAN:2", seven_five, "LITTLE") == ["이 나이는 영어 숫자 셈을 하지 않음"]
+    times = question("ENGLISH", "three 곱하기 four 빼기 ten은 얼마일까? 그 수만큼 풍량을 맞춰 줘!", expr="THREE*FOUR-TEN")
     assert problems("Q:ENGLISH:FAN:2", times, "DETECTIVE") == []
+    assert problems("Q:ENGLISH:FAN:2", times, "CAPTAIN") == ["이 나이에 쓰지 않는 셈: *"]
     assert quiz.english_word(quiz.parse("Q:ENGLISH:FAN:2"), times) == "THREE*FOUR-TEN"
-    assert quiz.without_word(times.text, "THREE*FOUR-TEN") == " 곱하기  빼기 은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!"
+    assert quiz.without_word(times.text, "THREE*FOUR-TEN") == " 곱하기  빼기 은 얼마일까? 그 수만큼 풍량을 맞춰 줘!"
 
 
 @pytest.mark.parametrize("expr,text,expected", [
-    ("TEN-FIVE", "ten 빼기 five는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!", "식에 정답 수가 들어 있음"),
-    ("SEVEN-FIVE", "seven 빼기 다섯은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!", "식의 영단어가 문제에 없음: FIVE"),
-    ("SEVEN-CAT", "seven 빼기 cat은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!", "숫자 영단어가 아님: CAT"),
-    ("TWELVE-TEN", "twelve 빼기 ten은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!", "이 나이에 어려운 숫자 단어: TWELVE"),
-    ("SEVEN", "seven은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!", "영어 숫자 셈은 숫자 영단어와 + - *로만: SEVEN"),
-    ("SIX*FIVE-TEN", "six 곱하기 five 빼기 ten은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!", "곱하거나 나누는 수가 너무 큼"),
+    ("TEN-FIVE", "ten 빼기 five는 얼마일까? 그 수만큼 풍량을 맞춰 줘!", "식에 정답 수가 들어 있음"),
+    ("SEVEN-FIVE", "seven 빼기 다섯은 얼마일까? 그 수만큼 풍량을 맞춰 줘!", "식의 영단어가 문제에 없음: FIVE"),
+    ("SEVEN-CAT", "seven 빼기 cat은 얼마일까? 그 수만큼 풍량을 맞춰 줘!", "숫자 영단어가 아님: CAT"),
+    ("THIRTEEN-TEN", "thirteen 빼기 ten은 얼마일까? 그 수만큼 풍량을 맞춰 줘!", "이 나이에 어려운 숫자 단어: THIRTEEN"),
+    ("SEVEN", "seven은 얼마일까? 그 수만큼 풍량을 맞춰 줘!", "영어 숫자 셈은 숫자 영단어와 + - *로만: SEVEN"),
+    ("TEN*TWO-TWELVE", "ten 곱하기 two 빼기 twelve는 얼마일까? 그 수만큼 풍량을 맞춰 줘!", "곱하거나 나누는 수가 너무 큼"),
 ])
 def test_an_english_sum_that_does_not_work_out_is_refused(expr, text, expected):
     assert expected in problems("Q:ENGLISH:FAN:5", question("ENGLISH", text, expr=expr), "DETECTIVE")
@@ -271,8 +279,9 @@ def test_a_letter_count_word_is_three_letters_or_more_and_not_on_the_never_list(
 @pytest.mark.parametrize("key,age,word,text,expected", [
     ("Q:ENGLISH:LIGHTS:4", "DETECTIVE", "CAT", "CAT은 몇 글자일까?", "답이 다름: 3 (정답 4)"),
     ("Q:ENGLISH:FAN:3", "LITTLE", "TWELVE", "TWELVE는 우리말로 몇일까?", "이 나이에 어려운 숫자 단어: TWELVE"),
-    # number words stop at TEN at every age
-    ("Q:ENGLISH:FAN:3", "DETECTIVE", "ELEVEN", "바람 세기를 ELEVEN단으로 맞춰 줘!", "이 나이에 어려운 숫자 단어: ELEVEN"),
+    # number words stop at TEN for the middle age and at TWELVE for the oldest
+    ("Q:ENGLISH:FAN:3", "CAPTAIN", "ELEVEN", "풍량을 ELEVEN단으로 맞춰 줘!", "이 나이에 어려운 숫자 단어: ELEVEN"),
+    ("Q:ENGLISH:FAN:3", "DETECTIVE", "THIRTEEN", "풍량을 THIRTEEN단으로 맞춰 줘!", "이 나이에 어려운 숫자 단어: THIRTEEN"),
     ("Q:ENGLISH:LIGHTS:3", "DETECTIVE", "CAT", "이 동물 이름은 몇 글자일까?", "영어 단어가 문제에 없음"),
     ("Q:ENGLISH:LIGHTS:4", "CAPTAIN", "FIRE", "FIRE는 몇 글자일까?", "쓰면 안 되는 단어: FIRE"),
     ("Q:ENGLISH:LIGHTS:3", "CAPTAIN", "C A T", "C A T은 몇 글자일까?", "영어 단어는 알파벳 2~8글자: C A T"),

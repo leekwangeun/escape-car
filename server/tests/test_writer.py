@@ -174,8 +174,8 @@ def test_the_blind_checks_answer_is_read_as_a_choice_number(text, n, index):
 
 
 def test_the_blind_check_sees_only_the_question_and_numbered_choices():
-    prompt = solver_prompt("앞 유리가 뿌예서 앞이 안 보여!", ["에어컨 켜기", "앞 유리 성에 제거 켜기"])
-    assert prompt.splitlines() == ["문제: 앞 유리가 뿌예서 앞이 안 보여!", "보기:", "1. 에어컨 켜기", "2. 앞 유리 성에 제거 켜기",
+    prompt = solver_prompt("앞 유리가 뿌예서 앞이 안 보여!", ["에어컨 켜기", "앞유리 서리 제거 켜기"])
+    assert prompt.splitlines() == ["문제: 앞 유리가 뿌예서 앞이 안 보여!", "보기:", "1. 에어컨 켜기", "2. 앞유리 서리 제거 켜기",
                                    "정답 번호만 숫자로 답해."]
 
 

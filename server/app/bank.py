@@ -31,13 +31,13 @@ AMBIGUOUS_STEP = re.compile(r"단\s+(내렸|내리|올렸|올리|줄였|줄이|�
 DEVICE_NEVER = {"SEAT_HEAT": ("뜨거", "낮잠", "잠을 자", "오래 켜"), "SEAT_HEAT_ON": ("뜨거", "낮잠", "잠을 자", "오래 켜")}
 # a hint for a number-word question that tells the number's place ("ONE은 맨 처음 나오는 말") gives the answer away
 PLACE_WORDS = ("맨 처음", "가장 처음", "제일 처음", "바로 다음", "바로 앞", "다음에 오는", "앞에 오는", "손가락 모두", "한 손 전부")
-# Heard aloud, "바람 세기를 6 더하기 6 빼기 8단으로 맞춰 줘!" sounds as if 8단 were the answer, and "TWO단으로" or
+# Heard aloud, "풍량을 6 더하기 6 빼기 8단으로 맞춰 줘!" sounds as if 8단 were the answer, and "TWO단으로" or
 # "THREE만큼" puts the English word right before the unit. Every number question but a run (PATTERN) asks its puzzle
 # first and the instruction then says "그 수":
-#   계산: "6 더하기 6 빼기 8은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!"
-#   숫자 영단어: "two는 숫자로 몇일까? 그 수만큼 바람 세기를 맞춰 줘!"
-#   영어 숫자 셈(10~12세): "seven 빼기 five는 얼마일까? 그 수와 같은 단으로 의자 열선을 맞춰 줘!"
-#   글자 수: "apple, 사과를 영어로 쓰면 몇 글자일까? 그 수만큼 바람 세기를 맞춰 줘!" (heard, never seen)
+#   계산: "6 더하기 6 빼기 8은 얼마일까? 그 수만큼 풍량을 맞춰 줘!"
+#   숫자 영단어: "two는 숫자로 몇일까? 그 수만큼 풍량을 맞춰 줘!"
+#   영어 숫자 셈(7~12세): "seven 빼기 five는 얼마일까? 그 수와 같은 단으로 열선 시트를 맞춰 줘!"
+#   글자 수: "apple, 사과를 영어로 쓰면 몇 글자일까? 그 수만큼 풍량을 맞춰 줘!" (heard, never seen)
 MATH_UNIT = re.compile(r"\d\s*(단|도|개|칸)")
 ENGLISH_UNIT = re.compile(r"[A-Za-z]\s*(단|도|개|칸|만큼)")
 MATH_FORM = re.compile(r"얼마일까\?\s.*그 수")
@@ -109,13 +109,29 @@ def wording_problems(e: "Entry") -> list[str]:
 
 
 def age_problems(e: "Entry") -> list[str]:
-    """What each age's English questions are, kept whole in the bank (a younger age's question may still be picked
-    for an older child, so quiz.check_question holds only the upper limits)."""
-    if e.kind != "ENGLISH" or e.expr:
+    """What each age's sums and English questions are, kept whole in the bank: not too easy for the age either (a
+    younger age's question may still be picked for an older child, so quiz.check_question holds only the upper
+    limits)."""
+    steps = len(re.findall(r"[-+*/]", e.expr))
+    if e.kind == "MATH":
+        numbers = [int(n) for n in re.findall(r"\d+", e.expr)]
+        if e.age == "LITTLE" and (max(numbers) < 2 or (numbers[-1] > 3 and len(set(numbers)) > 1)):
+            return ["4~6세는 1 더하기 1보다 크고, 셋까지만 더하거나 빼는 셈(같은 수끼리는 넷까지)"]
+        if e.age == "CAPTAIN" and max(numbers) <= 10:
+            return ["7~9세 셈에는 10보다 큰 수가 하나는 있어야 함"]
+        if e.age == "DETECTIVE" and (steps < 2 or not re.search(r"[*/]", e.expr)):
+            return ["10~12세는 곱셈이나 나눗셈이 든 두 번 셈"]
         return []
+    if e.kind != "ENGLISH":
+        return []
+    if e.expr:
+        want = {"CAPTAIN": 1, "DETECTIVE": 2}.get(e.age, steps)
+        return [f"이 나이의 영어 숫자 셈은 {want}번: {steps}번"] if steps != want else []
     w = e.word.strip().upper()
     if w in quiz.NUMBER_WORDS:
-        return ["10~12세는 숫자 영단어 하나 대신 영어 숫자 셈(seven 빼기 five)으로 냄"] if e.age == "DETECTIVE" else []
+        if e.age == "DETECTIVE" or (e.age == "CAPTAIN" and quiz.NUMBER_WORDS[w] <= quiz.LEVELS["LITTLE"].english_max):
+            return ["이 나이에 쉬운 숫자 영단어 하나 대신 영어 숫자 셈(seven 빼기 five)으로 냄"]
+        return []
     lo, hi = quiz.LEVELS[e.age].letters
     return [f"이 나이의 글자 수 단어는 {lo}~{hi}글자: {w}"] if not lo <= len(w) <= hi else []
 
@@ -156,10 +172,12 @@ REASON_DIAL_NEVER = {
     ("LIGHTS_OFF", 0): ("천장", "환해", "환하", "눈부", "깜깜", "밤하늘"),
 }
 # a switch a situation says is on (1) or off (0): only the state its own condition already holds
-REASON_SWITCHES = {"AC": "에어컨", "SEAT_HEAT": "열선", "LIGHTS": "독서등", "RECIRC": "내기 순환", "DEFROST": "성에 제거"}
+REASON_SWITCHES = {"AC": "에어컨", "SEAT_HEAT": "열선", "LIGHTS": "독서등", "RECIRC": "(?:내기|실내) 순환",
+                   "DEFROST": "(?:성에|서리) 제거"}
 REASON_HOLDS = {("AC", 1): {"AC": 0}, ("AC", 0): {"AC": 1}, ("TEMP_UP", 1): {"AC": 0}, ("TEMP_DOWN", 1): {"AC": 1},
                 ("RECIRC", 1): {"RECIRC": 0}, ("RECIRC", 0): {"RECIRC": 1}, ("DEFROST", 1): {"DEFROST": 0},
-                ("SEAT_HEAT_ON", 1): {"SEAT_HEAT": 0}, ("SEAT_HEAT_OFF", 0): {"SEAT_HEAT": 1}}
+                ("SEAT_HEAT_ON", 1): {"SEAT_HEAT": 0}, ("SEAT_HEAT_OFF", 0): {"SEAT_HEAT": 1},
+                ("LIGHTS_OFF", 0): {"LIGHTS": 1}}
 
 
 @dataclass(frozen=True)
@@ -287,7 +305,8 @@ def reason_problems(e: Entry) -> list[str]:
         out.append("기능이라는 말")
     if "몇" in e.text or e.text.strip()[-1:] not in ".!":
         out.append("묻는 문장이 아니라 상황을 말하고 부탁하는 문장이어야 함")
-    out += [f"정답 버튼 이름: {w}" for w in quiz.REASON_OWN[e.dial] if w in both]
+    # a hint for the light may name it: the child has to look up for it
+    out += [f"정답 버튼 이름: {w}" for w in quiz.REASON_OWN[e.dial] if w in (e.text if e.dial == "LIGHT_CHILD" else both)]
     out += [f"이름: {w}" for w in REASON_NAMES if w in both]
     out += [f"몸 특징: {w}" for w in REASON_BODY if w in both]
     out += [f"장소에 묶인 말: {w}" for w in REASON_PLACE if w in both]
@@ -315,7 +334,7 @@ def reason_problems(e: Entry) -> list[str]:
     if side == ("AC", 0) and not re.search(r"켜져|켜 두|켜 둔", e.text):
         out.append("켜져 있는 것을 끄라는 단서가 없음")
     if side == ("LIGHTS_OFF", 0) and "하나도" not in e.text:
-        out.append("목표가 작은 불이 하나도 안 켜져 있게가 아님")
+        out.append("목표가 독서등이 하나도 안 켜져 있게가 아님")
     if e.dial == "FAN_DOWN" and "얼굴" in e.text and (e.age == "LITTLE" or "쪽은 그대로" not in e.text):
         out.append("얼굴로 부는 바람: 방향 바꾸기로도 풀림")
     return out

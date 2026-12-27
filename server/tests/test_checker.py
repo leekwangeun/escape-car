@@ -234,7 +234,7 @@ def test_prompt_carries_only_the_rules_not_free_text():
     assert "[key=Q:MATH:FAN:5]" in msg and "[key=Q:REASON:DEFROST:1]" in msg and "[key=BELT]" in msg
     # the chosen friend tells the story; nobody else is named for a scene
     assert "고른 친구('나'): 반테. 강아지 친구이고, 담고 있는 마음은 '용기'이다." in msg and "주인공 친구" not in msg
-    assert "정답: 5 (답만큼 바람 세기(풍량)를 맞춘다). 이 수는 bubble, speech, art에 쓰지 않는다" in msg
+    assert "정답: 5 (답만큼 풍량을 맞춘다). 이 수는 bubble, speech, art에 쓰지 않는다" in msg
     assert "speech에 꼭 넣을 말: \"딸깍\"" in msg and "쓰지 말 말: \"풀어\"" in msg
     assert "- 지금 계절: 겨울, 바깥 기온 3도" in msg and "저녁" not in msg.split("하루 중 때")[0]
     assert "0123456789abcdef0123" not in msg
@@ -245,7 +245,7 @@ def test_prompt_shows_the_picked_question_and_hides_the_rest():
     msg = user_message(req, picks(req))
     # the writer writes the story that leads to the bank's question, word for word
     assert f"이 장면의 문제 (정해져 있음, 친구가 speech 바로 뒤에 읽는다): «{SUM.text}»" in msg
-    assert f"«{FOG.text}»" in msg and "정답 조작: 앞 유리 성에 제거 켜기 (아이가 상황을 듣고 스스로 찾는다)" in msg
+    assert f"«{FOG.text}»" in msg and "정답 조작: 앞유리 서리 제거 켜기 (아이가 상황을 듣고 스스로 찾는다)" in msg
     # the bank's hints are not the writer's business
     assert SUM.hint not in msg and FOG.hint not in msg
     # the bank has nothing for this key: the car asks its own question

@@ -18,11 +18,11 @@ from tools.make_bank import (DIAL_LABEL, PER_VALUE, REASON_DISTRACTORS, REASON_S
 
 # one more of each number kind the fixture bank leaves out: a letter count and a run by three (both for the oldest only)
 LETTERS = Entry(id="fan-d-003", kind="ENGLISH", dial="FAN", age="DETECTIVE", answer=6, word="BANANA",
-                text="banana, 바나나를 영어로 쓰면 몇 글자일까? 그 수만큼 바람 세기를 맞춰 줘!",
+                text="banana, 바나나를 영어로 쓰면 몇 글자일까? 그 수만큼 풍량을 맞춰 줘!",
                 # the question's own word may be in its hint
                 hint="BANANA를 한 글자씩 짚으며 세어 봐.")
 STEPS = Entry(id="fan-d-002", kind="PATTERN", dial="FAN", age="DETECTIVE", answer=8, terms=(17, 14, 11),
-              text="바람 세기를 17, 14, 11 다음에 오는 수의 단으로 맞춰 줘!", hint="수가 얼마씩 작아지는지 봐.")
+              text="풍량을 17, 14, 11 다음에 오는 수의 단으로 맞춰 줘!", hint="수가 얼마씩 작아지는지 봐.")
 # situations the 4~6 are never told (quiz.REASON_NOT_LITTLE), from the shipped bank
 HOT = Entry(id="temp-down-c-r02", kind="REASON", dial="TEMP_DOWN", age="CAPTAIN", answer=1,
             text="나는 땀을 닦고 있어, 에어컨이 켜져 있는데도 아직 조금 덥거든. 바람이 세지면 줄 세워 둔 도미노가 쓰러지니까 "
@@ -34,11 +34,11 @@ POLLEN = Entry(id="recirc-on-c-r02", kind="REASON", dial="RECIRC", age="CAPTAIN"
                hint="꽃가루는 밖에서 바람을 타고 들어와, 자동차 그림 안에서 화살표가 빙글 도는 버튼을 찾아봐.")
 # the same kind and answer on three devices
 FAN_3 = Entry(id="fan-l-003", kind="MATH", dial="FAN", age="LITTLE", answer=3, expr="1+2",
-              text="1 더하기 2는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!", hint="손가락으로 세어 봐.")
+              text="1 더하기 2는 얼마일까? 그 수만큼 풍량을 맞춰 줘!", hint="손가락으로 세어 봐.")
 LIGHTS_3 = Entry(id="lights-l-002", kind="MATH", dial="LIGHTS", age="LITTLE", answer=3, expr="1+2",
                  text="1 더하기 2는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!", hint="손가락으로 세어 봐.")
 SEAT_3 = Entry(id="seat_heat-l-002", kind="MATH", dial="SEAT_HEAT", age="LITTLE", answer=3, expr="2+1",
-               text="2 더하기 1은 얼마일까? 의자 열선을 그 수와 같은 단으로 맞춰 줘!", hint="손가락으로 세어 봐.")
+               text="2 더하기 1은 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!", hint="손가락으로 세어 봐.")
 NO_DEVICE = "사과가 세 개 있었는데 두 개를 더 땄어. 사과는 모두 몇 개일까?"
 
 
@@ -55,7 +55,7 @@ def shipped() -> Bank:
     replace(WORD, id="temp_up-l-002", hint="ONE, TWO 하고 손가락을 펴며 세어 봐."),
     replace(WORD, id="temp_up-l-003", hint="ONE부터 차례로 세어 봐."),
     # the instruction's verb may be written without its space
-    replace(SUM, id="fan-l-004", text="3 더하기 2는 얼마일까? 그 수만큼 바람 세기를 맞춰줘!"),
+    replace(SUM, id="fan-l-004", text="3 더하기 2는 얼마일까? 그 수만큼 풍량을 맞춰줘!"),
     replace(RUN, id="lights-l-003", text="켜진 독서등이 모두 1개, 2개, 3개 다음 수가 되게 해줘!"),
     replace(WORD, id="temp_up-l-004", text="two는 숫자로 몇일까? 그 수만큼 온도를 올려줘."),
 ], ids=lambda e: e.id)
@@ -90,7 +90,7 @@ def test_a_good_entry_of_every_kind_passes(e):
     (replace(LETTERS, age="LITTLE"), "이 나이에 긴 단어: BANANA (글자 수 3까지)"),
     (replace(LETTERS, age="CAPTAIN"), "이 나이에 긴 단어: BANANA (글자 수 5까지)"),
     (replace(STEPS, age="CAPTAIN"), "수가 너무 큼"),
-    (replace(STEPS, age="CAPTAIN", terms=(10, 7, 4), answer=1, text="바람 세기를 10, 7, 4 다음에 오는 수의 단으로 맞춰 줘!"),
+    (replace(STEPS, age="CAPTAIN", terms=(10, 7, 4), answer=1, text="풍량을 10, 7, 4 다음에 오는 수의 단으로 맞춰 줘!"),
      "이 나이에 맞지 않는 규칙: -3씩"),
     (replace(SUM, hint="다섯 개가 되면 맞아."), "정답 수가 보임"),
     (replace(SUM, hint="정답은 다섯이야."), "정답 수가 보임"),
@@ -168,7 +168,7 @@ def test_the_drivers_seat_situations_end_asking_for_the_guardian():
 
 def test_a_number_question_in_polite_speech_is_refused():
     assert "존댓말: 힌트" in bank.problems(replace(SUM, hint="손가락을 하나씩 펴면서 세어 봐요."))
-    assert "존댓말: 문제" in bank.problems(replace(SUM, text="3 더하기 2는 얼마일까? 그 수만큼 바람 세기를 맞춰 주세요."))
+    assert "존댓말: 문제" in bank.problems(replace(SUM, text="3 더하기 2는 얼마일까? 그 수만큼 풍량을 맞춰 주세요."))
 
 
 @pytest.mark.parametrize("e", [replace(HOT, age="LITTLE"), replace(POLLEN, age="LITTLE"),
@@ -206,10 +206,10 @@ def test_switching_off_needs_a_clue_that_it_is_on():
     clued = replace(off, text="나 덜덜 떨리는데 더울 때 켜는 시원한 바람이 켜져 있어. 알맞은 차량 버튼을 찾아 나를 도와줘!")
     assert bank.problems(clued) == []
     lights = Entry(id="lights_off-c-900", kind="REASON", dial="LIGHTS_OFF", age="CAPTAIN", answer=0,
-                   text="작은 불이 켜져 있으면 별 스티커가 안 보여. 알맞은 차량 버튼을 찾아 나를 도와줘!",
-                   hint="켜져 있는 작은 불을 전부 다 찾아봐.")
-    assert "목표가 작은 불이 하나도 안 켜져 있게가 아님" in bank.problems(lights)
-    every = replace(lights, text="작은 불이 하나도 안 켜져 있어야 별 스티커가 보여. 알맞은 차량 버튼을 찾아 나를 도와줘!")
+                   text="독서등이 켜져 있으면 별 스티커가 안 보여. 알맞은 차량 버튼을 찾아 나를 도와줘!",
+                   hint="켜져 있는 독서등을 전부 다 찾아봐.")
+    assert "목표가 독서등이 하나도 안 켜져 있게가 아님" in bank.problems(lights)
+    every = replace(lights, text="독서등이 하나도 안 켜져 있어야 별 스티커가 보여. 알맞은 차량 버튼을 찾아 나를 도와줘!")
     assert bank.problems(every) == []
 
 
@@ -341,7 +341,7 @@ def test_the_list_to_read_has_every_entry_with_its_number():
     fan = next(sec for sec in sections if sec.startswith(DIAL_LABEL["FAN"]))
     assert fan.index("### 계산, 4~6세") < fan.index("### 계산, 10~12세") < fan.index("### 영어") < fan.index("### 규칙 찾기")
     # how many each device has of each number kind; a device with situations only is not in that table
-    assert "| 풍량(바람 세기) | 2 | 1 | 1 | 4 |" in md and "| 온도 올리기 | 0 | 1 | 0 | 1 |" in md
+    assert "| 풍량 | 2 | 1 | 1 | 4 |" in md and "| 온도 올리기 | 0 | 1 | 0 | 1 |" in md
     assert f"| {DIAL_LABEL['AC']} |" not in md
     # situations by function in the order of quiz.REASON_ACTIONS, with when each is asked and how many per age; the
     # youngest have none on the ones they are never told
@@ -465,8 +465,8 @@ def test_situations_are_told_apart_by_their_words_only():
 
 
 def test_a_number_word_hint_must_not_tell_the_numbers_place():
-    one = Entry(id="fan-c-900", kind="ENGLISH", dial="FAN", age="CAPTAIN", answer=1, word="ONE",
-                text="one은 숫자로 몇일까? 그 수만큼 바람 세기를 맞춰 줘!", hint="ONE은 영어로 셀 때 맨 처음 나오는 말이야.")
+    one = Entry(id="fan-l-900", kind="ENGLISH", dial="FAN", age="LITTLE", answer=1, word="ONE",
+                text="one은 숫자로 몇일까? 그 수만큼 풍량을 맞춰 줘!", hint="ONE은 영어로 셀 때 맨 처음 나오는 말이야.")
     assert any("차례를 알려 줌" in p for p in bank.problems(one))
     counting = replace(one, hint="원, 투, 쓰리 하며 손가락을 하나씩 펴 봐.")
     assert bank.problems(counting) == []
@@ -474,16 +474,16 @@ def test_a_number_word_hint_must_not_tell_the_numbers_place():
 
 def test_a_doubling_list_is_refused_and_has_to_say_so():
     plain = Entry(id="fan-d-900", kind="PATTERN", dial="FAN", age="DETECTIVE", answer=8, terms=(1, 2, 4),
-                  text="바람 세기를 1, 2, 4 다음에 오는 수의 단으로 맞춰 줘!", hint="앞의 수에 무엇을 곱하는지 봐.")
+                  text="풍량을 1, 2, 4 다음에 오는 수의 단으로 맞춰 줘!", hint="앞의 수에 무엇을 곱하는지 봐.")
     assert any("두 배씩" in p for p in bank.problems(plain))
     # no age doubles any more, so saying so is not enough
-    said = bank.problems(replace(plain, text="바람 세기를 1, 2, 4 다음에 두 배가 되는 수의 단으로 맞춰 줘!"))
+    said = bank.problems(replace(plain, text="풍량을 1, 2, 4 다음에 두 배가 되는 수의 단으로 맞춰 줘!"))
     assert said == ["규칙이 하나로 정해지지 않음"]
 
 
-@pytest.mark.parametrize("text", ["2 더하기 1은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘(지금)!",
-                                  "2 더하기 1은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘! ",
-                                  "2 더하기 1은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!ㅤ"])
+@pytest.mark.parametrize("text", ["2 더하기 1은 얼마일까? 그 수만큼 풍량을 맞춰 줘(지금)!",
+                                  "2 더하기 1은 얼마일까? 그 수만큼 풍량을 맞춰 줘! ",
+                                  "2 더하기 1은 얼마일까? 그 수만큼 풍량을 맞춰 줘!ㅤ"])
 def test_brackets_and_hidden_characters_are_odd(text):
     e = Entry(id="fan-l-900", kind="MATH", dial="FAN", age="LITTLE", answer=3, expr="2+1", text=text, hint="손가락으로 세어 봐.")
     assert "이상한 글자: 문제" in bank.problems(e)
@@ -491,9 +491,9 @@ def test_brackets_and_hidden_characters_are_odd(text):
 
 def test_an_older_age_does_not_get_the_same_sum_as_a_younger_one():
     little = Entry(id="fan-l-901", kind="MATH", dial="FAN", age="LITTLE", answer=3, expr="2+1",
-                   text="2 더하기 1은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!", hint="손가락으로 세어 봐.")
-    captain = replace(little, id="fan-c-901", age="CAPTAIN", text="2에 1을 더하면 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!")
-    other = replace(captain, id="fan-c-902", expr="4-1", text="4 빼기 1은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!")
+                   text="2 더하기 1은 얼마일까? 그 수만큼 풍량을 맞춰 줘!", hint="손가락으로 세어 봐.")
+    captain = replace(little, id="fan-c-901", age="CAPTAIN", text="2에 1을 더하면 얼마일까? 그 수만큼 풍량을 맞춰 줘!")
+    other = replace(captain, id="fan-c-902", expr="4-1", text="4 빼기 1은 얼마일까? 그 수만큼 풍량을 맞춰 줘!")
     assert [e.id for e in dedupe([captain, little, other])] == ["fan-l-901", "fan-c-902"]
 
 
@@ -503,15 +503,15 @@ ASKED = "묻는 문장이 아니라 지시하는 문장이어야 함"
 
 @pytest.mark.parametrize("e,expected", [
     # a question to answer first, not the instruction itself
-    (replace(SUM, text="3 더하기 2는 얼마일까? 그 수만큼 바람 세기를 맞추면 몇 단일까?"), ASKED),
-    (replace(SUM, text="3 더하기 2는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘?"), ASKED),
+    (replace(SUM, text="3 더하기 2는 얼마일까? 그 수만큼 풍량을 맞추면 몇 단일까?"), ASKED),
+    (replace(SUM, text="3 더하기 2는 얼마일까? 그 수만큼 풍량을 맞춰 줘?"), ASKED),
     (replace(WORD, text="two는 숫자로 몇일까? 그 수만큼 온도를 올려 줘. 몇 도 올라갔을까!"), ASKED),
     # the device without what to do with it, or another word for the device than the instruction's
     (replace(SUM, text="3 더하기 2는 얼마일까? 바람이 그 수면 좋겠어!"), INSTRUCTION),
     (replace(SUM, text="3 더하기 2는 얼마일까? 그 수만큼 송풍을 맞춰 줘!"), INSTRUCTION),
     # the other way round: warming on a cooling key, cooling the seat heat
     (replace(WORD, dial="TEMP_DOWN"), INSTRUCTION),
-    (replace(SEAT_3, text="2 더하기 1은 얼마일까? 그 수만큼 의자 열선을 내려 줘!"), INSTRUCTION),
+    (replace(SEAT_3, text="2 더하기 1은 얼마일까? 그 수만큼 열선 시트를 내려 줘!"), INSTRUCTION),
     # the reading lights are set by how many are on in all, not switched on by an amount
     (replace(RUN, text="독서등을 1개, 2개, 3개 다음 수만큼 켜 줘!"), INSTRUCTION),
 ])
@@ -532,7 +532,7 @@ def test_the_instruction_rule_names_what_is_missing():
 @pytest.mark.parametrize("e", [
     replace(SUM, id="temp_up-l-900", dial="TEMP_UP", answer=3, expr="2+1",
             text="2 더하기 1은 얼마일까? 추우니까 그 수만큼 온도를 올려 줘!"),
-    replace(TIMES, id="fan-d-900", answer=6, expr="(8-5)*2", text="8 빼기 5에 2를 곱하면 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!"),
+    replace(TIMES, id="fan-d-900", answer=6, expr="(8-5)*2", text="8 빼기 5에 2를 곱하면 얼마일까? 그 수만큼 풍량을 맞춰 줘!"),
     replace(LETTERS, id="lights-c-900", age="CAPTAIN", dial="LIGHTS", answer=4, word="FISH", hint="알파벳을 하나씩 손가락으로 세어 봐.",
             text="fish, 물고기를 영어로 쓰면 몇 글자일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!"),
     replace(LETTERS, id="temp_down-l-900", age="LITTLE", dial="TEMP_DOWN", answer=3, word="ICE", hint="ICE를 한 글자씩 짚어 봐.",
@@ -548,20 +548,20 @@ FORM = "식을 먼저 '얼마일까?'로 묻고 '그 수'로 지시해야 함"
 
 @pytest.mark.parametrize("e,expected", [
     # heard aloud, the last number with its unit sounds like the answer (8단, 2도)
-    (replace(TIMES, text="바람 세기를 4 곱하기 3 빼기 7단으로 맞춰 줘!"), UNIT),
+    (replace(TIMES, text="풍량을 4 곱하기 3 빼기 7단으로 맞춰 줘!"), UNIT),
     (replace(SUM, dial="TEMP_UP", answer=3, expr="2+1", text="2 더하기 1도만큼 온도를 올려 줘!"), UNIT),
     (replace(LIGHTS_3, text="켜진 독서등이 모두 1 더하기 2개가 되게 해 줘!"), UNIT),
-    (replace(SUM, text="3 더하기 2는 얼마일까? 그 수만큼 바람 세기를 5단으로 맞춰 줘!"), UNIT),
+    (replace(SUM, text="3 더하기 2는 얼마일까? 그 수만큼 풍량을 5단으로 맞춰 줘!"), UNIT),
     # without the question first, or without "그 수" after it
     (replace(SUM, dial="TEMP_UP", answer=3, expr="2+1", text="2 더하기 1만큼 온도를 올려 줘!"), FORM),
-    (replace(SUM, text="3 더하기 2는 얼마일까? 바람 세기를 맞춰 줘!"), FORM),
-    (replace(SUM, text="3 더하기 2를 바람 세기로 맞춰 줘! 얼마일까? 그 수야!"), FORM),
+    (replace(SUM, text="3 더하기 2는 얼마일까? 풍량을 맞춰 줘!"), FORM),
+    (replace(SUM, text="3 더하기 2를 풍량으로 맞춰 줘! 얼마일까? 그 수야!"), FORM),
     # every number of the sum is in the question before "얼마일까?"
-    (replace(TIMES, text="4 곱하기 3은 얼마일까? 그 수에서 7을 뺀 만큼 바람 세기를 맞춰 줘!"),
+    (replace(TIMES, text="4 곱하기 3은 얼마일까? 그 수에서 7을 뺀 만큼 풍량을 맞춰 줘!"),
      "식의 수는 모두 묻는 말 앞에 있어야 함"),
     # 8은, 2는: the particle follows the number as it is read
-    (replace(SUM, text="3 더하기 2은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!"), "숫자 뒤 조사가 틀림: 2은"),
-    (replace(TIMES, text="4 곱하기 3 빼기 7는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!"), "숫자 뒤 조사가 틀림: 7는"),
+    (replace(SUM, text="3 더하기 2은 얼마일까? 그 수만큼 풍량을 맞춰 줘!"), "숫자 뒤 조사가 틀림: 2은"),
+    (replace(TIMES, text="4 곱하기 3 빼기 7는 얼마일까? 그 수만큼 풍량을 맞춰 줘!"), "숫자 뒤 조사가 틀림: 7는"),
 ], ids=["unit-dan", "unit-do", "unit-gae", "unit-after", "no-question", "no-that-number", "question-last",
         "number-after", "particle-2", "particle-7"])
 def test_a_sum_said_so_a_number_sounds_like_the_answer_is_refused(e, expected):
@@ -573,17 +573,17 @@ LETTER_FORM = "글자 수 문제는 '영어 단어, 우리말 뜻을 영어로 �
 
 @pytest.mark.parametrize("e,expected", [
     # the screen does not show the spelling: the word and its meaning are said before the count
-    (replace(LETTERS, text="banana의 글자 수만큼 바람 세기를 맞춰 줘!"), LETTER_FORM),
-    (replace(LETTERS, text="바나나를 영어로 쓰면 몇 글자일까? banana, 그 수만큼 바람 세기를 맞춰 줘!"), LETTER_FORM),
-    (replace(LETTERS, text="rabbit, 바나나를 영어로 쓰면 몇 글자일까? 그 수만큼 바람 세기를 맞춰 줘! banana"), LETTER_FORM),
-    (replace(LETTERS, text="banana, 바나나을 영어로 쓰면 몇 글자일까? 그 수만큼 바람 세기를 맞춰 줘!"), "뜻 뒤 조사가 틀림: 바나나을"),
-    (replace(LETTERS, text="BANANA, 바나나를 영어로 쓰면 몇 글자일까? 그 수만큼 바람 세기를 맞춰 줘!"), "문장 속 영어는 소문자로 써야 함"),
+    (replace(LETTERS, text="banana의 글자 수만큼 풍량을 맞춰 줘!"), LETTER_FORM),
+    (replace(LETTERS, text="바나나를 영어로 쓰면 몇 글자일까? banana, 그 수만큼 풍량을 맞춰 줘!"), LETTER_FORM),
+    (replace(LETTERS, text="rabbit, 바나나를 영어로 쓰면 몇 글자일까? 그 수만큼 풍량을 맞춰 줘! banana"), LETTER_FORM),
+    (replace(LETTERS, text="banana, 바나나을 영어로 쓰면 몇 글자일까? 그 수만큼 풍량을 맞춰 줘!"), "뜻 뒤 조사가 틀림: 바나나을"),
+    (replace(LETTERS, text="BANANA, 바나나를 영어로 쓰면 몇 글자일까? 그 수만큼 풍량을 맞춰 줘!"), "문장 속 영어는 소문자로 써야 함"),
     # a short word or one that sounds like another, which a child cannot picture or spell by ear
-    (replace(LETTERS, answer=2, word="ON", text="on, 켜짐을 영어로 쓰면 몇 글자일까? 그 수만큼 바람 세기를 맞춰 줘!"),
+    (replace(LETTERS, answer=2, word="ON", text="on, 켜짐을 영어로 쓰면 몇 글자일까? 그 수만큼 풍량을 맞춰 줘!"),
      "글자 수를 세기에 짧거나 헷갈리는 단어: ON"),
-    (replace(LETTERS, word="SEA", text="sea, 바다를 영어로 쓰면 몇 글자일까? 그 수만큼 바람 세기를 맞춰 줘!"),
+    (replace(LETTERS, word="SEA", text="sea, 바다를 영어로 쓰면 몇 글자일까? 그 수만큼 풍량을 맞춰 줘!"),
      "글자 수를 세기에 짧거나 헷갈리는 단어: SEA"),
-    (replace(LETTERS, word="AIR", text="air, 공기를 영어로 쓰면 몇 글자일까? 그 수만큼 바람 세기를 맞춰 줘!"),
+    (replace(LETTERS, word="AIR", text="air, 공기를 영어로 쓰면 몇 글자일까? 그 수만큼 풍량을 맞춰 줘!"),
      "글자 수를 세기에 짧거나 헷갈리는 단어: AIR"),
 ], ids=["old-form", "word-last", "other-word", "particle", "capitals", "two-letters", "sound-alike", "nothing-to-picture"])
 def test_a_letter_count_said_wrong_or_on_a_poor_word_is_refused(e, expected):
@@ -591,31 +591,38 @@ def test_a_letter_count_said_wrong_or_on_a_poor_word_is_refused(e, expected):
 
 
 NUMBER_FORM = "숫자 영단어 문제는 '영단어는 숫자로 몇일까? 그 수...'로 말해야 함"
-SEVEN_FIVE = Entry(id="seat_heat-d-900", kind="ENGLISH", dial="SEAT_HEAT", age="DETECTIVE", answer=2, expr="SEVEN-FIVE",
-                   text="seven 빼기 five는 얼마일까? 의자 열선을 그 수와 같은 단으로 맞춰 줘!",
+EASY_WORD = "이 나이에 쉬운 숫자 영단어 하나 대신 영어 숫자 셈(seven 빼기 five)으로 냄"
+SEVEN_FIVE = Entry(id="seat_heat-c-900", kind="ENGLISH", dial="SEAT_HEAT", age="CAPTAIN", answer=2, expr="SEVEN-FIVE",
+                   text="seven 빼기 five는 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
                    hint="영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 빼 봐.")
 
 
 @pytest.mark.parametrize("e,expected", [
     # the word right before the unit, the old way
-    (replace(WORD, dial="FAN", text="바람 세기를 two단으로 맞춰 줘!"), "영어 바로 뒤에 단위가 붙음: o단"),
+    (replace(WORD, dial="FAN", text="풍량을 two단으로 맞춰 줘!"), "영어 바로 뒤에 단위가 붙음: o단"),
     (replace(WORD, text="two만큼 온도를 올려 줘!"), "영어 바로 뒤에 단위가 붙음: o만큼"),
     (replace(WORD, text="two만큼 온도를 올려 줘!"), NUMBER_FORM),
     (replace(WORD, text="TWO는 숫자로 몇일까? 그 수만큼 온도를 올려 줘!"), "문장 속 영어는 소문자로 써야 함"),
     # the particle as the word sounds: two(투)는, seven(세븐)은
     (replace(WORD, text="two은 숫자로 몇일까? 그 수만큼 온도를 올려 줘!"), "영단어 뒤 조사가 틀림: two은"),
     (replace(WORD, text="one은 숫자로 몇일까? 그 수만큼 온도를 올려 줘!"), NUMBER_FORM),
-    # a plain number word is too easy for the 10~12
-    (replace(WORD, id="temp_up-d-900", age="DETECTIVE"), "10~12세는 숫자 영단어 하나 대신 영어 숫자 셈(seven 빼기 five)으로 냄"),
+    # a plain number word is too easy for the 10~12, and one~five for the 7~9
+    (replace(WORD, id="temp_up-d-900", age="DETECTIVE"), EASY_WORD),
+    (replace(WORD, id="temp_up-c-900", age="CAPTAIN"), EASY_WORD),
     # a sum said in English number words is asked like a sum
-    (replace(SEVEN_FIVE, text="의자 열선을 seven 빼기 five단으로 맞춰 줘!"), "영어 바로 뒤에 단위가 붙음: e단"),
-    (replace(SEVEN_FIVE, text="seven 빼기 five은 얼마일까? 의자 열선을 그 수와 같은 단으로 맞춰 줘!"), "영단어 뒤 조사가 틀림: five은"),
-    (replace(SEVEN_FIVE, text="seven은 얼마일까? 의자 열선을 그 수에서 five를 뺀 단으로 맞춰 줘!"), "식의 수는 모두 묻는 말 앞에 있어야 함"),
-    (replace(SEVEN_FIVE, age="CAPTAIN"), "이 나이는 영어 숫자 셈을 하지 않음"),
+    (replace(SEVEN_FIVE, text="열선 시트를 seven 빼기 five단으로 맞춰 줘!"), "영어 바로 뒤에 단위가 붙음: e단"),
+    (replace(SEVEN_FIVE, text="seven 빼기 five은 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!"), "영단어 뒤 조사가 틀림: five은"),
+    (replace(SEVEN_FIVE, text="seven은 얼마일까? 열선 시트를 그 수에서 five를 뺀 단으로 맞춰 줘!"), "식의 수는 모두 묻는 말 앞에 있어야 함"),
+    # one step for the 7~9, two for the 10~12, none for the youngest
+    (replace(SEVEN_FIVE, age="LITTLE"), "이 나이는 영어 숫자 셈을 하지 않음"),
+    (replace(SEVEN_FIVE, age="DETECTIVE"), "이 나이의 영어 숫자 셈은 2번: 1번"),
+    (replace(SEVEN_FIVE, expr="NINE-TWO-FIVE", text="nine 빼기 two 빼기 five는 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!"),
+     "이 나이의 영어 숫자 셈은 1번: 2번"),
     # its own number words may be in its hint, other English may not
     (replace(SEVEN_FIVE, hint="seven에서 five를 빼고 cat도 세어 봐."), "영어나 주소"),
-], ids=["unit-dan", "unit-mankeum", "old-form", "capitals", "particle", "other-word", "detective",
-        "sum-unit", "sum-particle", "sum-after", "sum-captain", "sum-hint-english"])
+], ids=["unit-dan", "unit-mankeum", "old-form", "capitals", "particle", "other-word", "word-detective", "word-captain",
+        "sum-unit", "sum-particle", "sum-after", "sum-little", "sum-detective-one", "sum-captain-two",
+        "sum-hint-english"])
 def test_an_english_question_is_asked_first_and_said_by_its_age(e, expected):
     assert any(p.startswith(expected) for p in bank.problems(e)), bank.problems(e)
 
@@ -623,9 +630,9 @@ def test_an_english_question_is_asked_first_and_said_by_its_age(e, expected):
 @pytest.mark.parametrize("e", [
     SEVEN_FIVE,
     replace(WORD, id="fan-c-901", dial="FAN", age="CAPTAIN", answer=7, word="SEVEN",
-            text="seven은 숫자로 몇일까? 그 수만큼 바람 세기를 맞춰 줘!"),
+            text="seven은 숫자로 몇일까? 그 수만큼 풍량을 맞춰 줘!"),
     replace(LETTERS, id="fan-l-902", age="LITTLE", answer=3, word="CAT", hint="알파벳을 하나씩 손가락으로 세어 봐.",
-            text="cat, 고양이를 영어로 쓰면 몇 글자일까? 그 수만큼 바람 세기를 맞춰 줘!"),
+            text="cat, 고양이를 영어로 쓰면 몇 글자일까? 그 수만큼 풍량을 맞춰 줘!"),
 ], ids=lambda e: e.id)
 def test_an_english_question_of_every_form_passes(e):
     assert bank.problems(e) == []
@@ -640,8 +647,8 @@ def test_an_english_question_of_every_form_passes(e):
 ])
 def test_each_age_keeps_to_its_own_english(age, word, expected):
     number = word in quiz.NUMBER_WORDS
-    text = (f"{word.lower()}{quiz.NUMBER_TOPIC[word]} 숫자로 몇일까? 그 수만큼 바람 세기를 맞춰 줘!" if number
-            else f"{word.lower()}, 물건을 영어로 쓰면 몇 글자일까? 그 수만큼 바람 세기를 맞춰 줘!")
+    text = (f"{word.lower()}{quiz.NUMBER_TOPIC[word]} 숫자로 몇일까? 그 수만큼 풍량을 맞춰 줘!" if number
+            else f"{word.lower()}, 물건을 영어로 쓰면 몇 글자일까? 그 수만큼 풍량을 맞춰 줘!")
     e = Entry(id="fan-x-900", kind="ENGLISH", dial="FAN", age=age, answer=quiz.NUMBER_WORDS.get(word, len(word)),
               word=word, text=text, hint="알파벳을 하나씩 손가락으로 세어 봐.")
     assert expected in bank.problems(e)
@@ -653,18 +660,59 @@ def test_the_shipped_bank_says_every_number_question_the_new_way(shipped):
     letters = [e for e in english if quiz.letter_count(e.word)]
     numbers = [e for e in english if e.word in quiz.NUMBER_WORDS]
     english_sums = [e for e in english if e.expr]
-    assert sums and letters and numbers and english_sums
-    assert len(letters) + len(numbers) + len(english_sums) == len(english)
+    # no question needs a spelling: whether a child knows it by heart says nothing about their age
+    assert sums and numbers and english_sums and not letters
+    assert len(numbers) + len(english_sums) == len(english)
     assert all(bank.MATH_FORM.search(e.text) and not bank.MATH_UNIT.search(e.text) for e in sums + english_sums)
     assert all(bank.NUMBER_FORM.search(e.text) for e in numbers)
     assert all(not bank.ENGLISH_UNIT.search(e.text) and e.text == e.text.replace(e.word, e.word.lower()) for e in english)
-    assert all(e.answer == len(e.word) and e.text.startswith(e.word.lower() + ", ") for e in letters)
-    # each age's English: one~five and 3 letters, number words and 4~5 letters, sums and 6~8 letters
-    assert all(quiz.NUMBER_WORDS[e.word] <= 5 for e in numbers if e.age == "LITTLE")
-    assert all(e.age != "DETECTIVE" for e in numbers) and all(e.age == "DETECTIVE" for e in english_sums)
-    for e in letters:
-        lo, hi = quiz.LEVELS[e.age].letters
-        assert lo <= len(e.word) <= hi, e.id
+    # each age's English: one~five, then a sum of one step, then of two
+    assert all(e.age == "LITTLE" and quiz.NUMBER_WORDS[e.word] <= 5 for e in numbers)
+    assert {(e.age, len(re.findall(r"[-+*]", e.expr))) for e in english_sums} == {("CAPTAIN", 1), ("DETECTIVE", 2)}
+
+
+# what each age's sums reach, so no age drifts back to an easier one: the largest number met on the way
+def reached(expr: str) -> int:
+    if m := re.fullmatch(r"\((\d+)-(\d+)\)/(\d+)", expr):
+        return int(m.group(1))
+    parts = re.findall(r"\d+|[-+*/]", expr)
+    total, top = int(parts[0]), int(parts[0])
+    for op, n in zip(parts[1::2], map(int, parts[2::2])):
+        total = {"+": total + n, "-": total - n, "*": total * n, "/": total // n}[op]
+        top = max(top, total)
+    return top
+
+
+def test_the_shipped_sums_keep_to_the_average_of_their_age(shipped):
+    sums = {age: [e for e in shipped.entries if e.kind == "MATH" and e.age == age] for age in bank.AGES}
+    assert all(3 <= reached(e.expr) <= 8 for e in sums["LITTLE"])
+    assert all(10 < reached(e.expr) <= 20 for e in sums["CAPTAIN"])
+    assert all(20 < reached(e.expr) <= 81 and re.search(r"[*/]", e.expr) for e in sums["DETECTIVE"])
+
+
+def test_the_shipped_bank_never_falls_back_to_a_younger_ages_sum_or_english(shipped):
+    for dial, kinds in PER_VALUE.items():
+        lo, hi = quiz.DIALS[dial]
+        for kind in ("MATH", "ENGLISH"):
+            for v in range(lo, hi + 1):
+                for age in bank.AGES:
+                    if kind == "ENGLISH" and v > quiz.english_reach(age):
+                        continue
+                    own = [e for e in shipped.entries if (e.kind, e.dial, e.answer, e.age) == (kind, dial, v, age)]
+                    assert len(own) == kinds[kind], (kind, dial, v, age)
+
+
+@pytest.mark.parametrize("age,expr,text,answer,expected", [
+    ("LITTLE", "1+1", "1 더하기 1은", 2, "4~6세는 1 더하기 1보다 크고"),
+    ("LITTLE", "3+5", "3 더하기 5는", 8, "4~6세는 1 더하기 1보다 크고"),
+    ("CAPTAIN", "9-4", "9 빼기 4는", 5, "7~9세 셈에는 10보다 큰 수가"),
+    ("DETECTIVE", "3*2", "3 곱하기 2는", 6, "10~12세는 곱셈이나 나눗셈이 든 두 번 셈"),
+    ("DETECTIVE", "12-4-5", "12 빼기 4 빼기 5는", 3, "10~12세는 곱셈이나 나눗셈이 든 두 번 셈"),
+])
+def test_a_sum_too_easy_or_too_hard_for_the_average_of_its_age_is_refused(age, expr, text, answer, expected):
+    e = Entry(id="fan-x-901", kind="MATH", dial="FAN", age=age, answer=answer, expr=expr,
+              text=f"{text} 얼마일까? 그 수만큼 풍량을 맞춰 줘!", hint="천천히 하나씩 계산해 봐.")
+    assert any(p.startswith(expected) for p in bank.problems(e)), bank.problems(e)
 
 
 def test_the_shipped_bank_has_a_question_for_every_key_an_age_can_be_asked(shipped):

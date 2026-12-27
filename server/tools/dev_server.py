@@ -51,26 +51,26 @@ _SITUATIONS = {
     ("SEAT_HEAT_ON", 1): "안전 지킴이 의자가 차가워졌어. 차 안 공기 말고 의자를 데우게 알맞은 차량 버튼을 찾아 안전 지킴이를 도와줘!",
     ("SEAT_HEAT_OFF", 0): "안전 지킴이 의자가 계속 뜨끈해. 의자가 그만 데워지게 알맞은 차량 버튼을 찾아 안전 지킴이를 도와줘!",
     ("LIGHT_CHILD", 1): "내가 준 그림 지도가 개미만큼 작아서 네 자리가 더 밝아야 해. 알맞은 차량 버튼을 찾아 나를 도와줘!",
-    ("LIGHTS_OFF", 0): "작은 불이 하나도 안 켜져 있어야 별 스티커가 보여. 알맞은 차량 버튼을 찾아 나를 도와줘!",
+    ("LIGHTS_OFF", 0): "독서등이 하나도 안 켜져 있어야 별 스티커가 보여. 알맞은 차량 버튼을 찾아 나를 도와줘!",
 }
 
 
 # how each device is told its amount, as the bank wants it (bank.problems: the device and what to do with it, said
 # as an instruction, not asked): the sentence around the amount, the amount's unit and what follows a run of amounts
 _TELL = {
-    "FAN": ("바람 세기를 {}으로 맞춰 줘!", "단", "다음 단"),
+    "FAN": ("풍량을 {}으로 맞춰 줘!", "단", "다음 단"),
     "TEMP_UP": ("{}만큼 온도를 올려 줘!", "도", ""),
     "TEMP_DOWN": ("{}만큼 온도를 내려 줘!", "도", ""),
     "LIGHTS": ("켜진 독서등이 모두 {}가 되게 해 줘!", "개", "다음 수"),
-    "SEAT_HEAT": ("의자 열선을 {}으로 맞춰 줘!", "단", ""),
+    "SEAT_HEAT": ("열선 시트를 {}으로 맞춰 줘!", "단", ""),
 }
 # a sum is asked first and the instruction says "그 수", so no number of it sounds like the answer (bank.wording_problems)
 _THAT_NUMBER = {
-    "FAN": "그 수만큼 바람 세기를 맞춰 줘!",
+    "FAN": "그 수만큼 풍량을 맞춰 줘!",
     "TEMP_UP": "그 수만큼 온도를 올려 줘!",
     "TEMP_DOWN": "그 수만큼 온도를 내려 줘!",
     "LIGHTS": "켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-    "SEAT_HEAT": "의자 열선을 그 수와 같은 단으로 맞춰 줘!",
+    "SEAT_HEAT": "열선 시트를 그 수와 같은 단으로 맞춰 줘!",
 }
 
 
@@ -84,10 +84,10 @@ def template_entry(dial: str, kind: str, v: int) -> Entry:
         return f"{_DEV} {sentence.format(amount)}"
 
     if kind == "MATH":
-        # a sum of two small numbers, neither of them the answer; 1 is the only answer that needs taking away
-        a, b, op = (3, 2, "빼기") if v == 1 else (v // 2, v - v // 2, "더하기")
+        # a sum of two small numbers, neither of them the answer; 1 and 2 need taking away
+        a, b, op = (3, 3 - v, "빼기") if v <= 2 else (v - v // 2, v // 2, "더하기")
         text = f"{_DEV} {a} {op} {b}{bank.topic_particle(b)} 얼마일까? {_THAT_NUMBER[dial]}"
-        return Entry(**base, text=text, expr=f"{a}{'-' if v == 1 else '+'}{b}")
+        return Entry(**base, text=text, expr=f"{a}{'-' if v <= 2 else '+'}{b}")
     if kind == "ENGLISH":
         # asked first like a sum: "two는 숫자로 몇일까? 그 수만큼 ..."; past five a number word is for 7~9
         word = quiz.ENGLISH_OF[v]

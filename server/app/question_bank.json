@@ -6,27 +6,27 @@
    "kind": "MATH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "3 빼기 2는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "text": "3 빼기 2는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "손가락 세 개를 펴고 두 개를 접어 봐. 남은 손가락을 세면 돼.",
    "answer": 1,
    "expr": "3-2"
   },
   {
-   "id": "fan-l-038",
+   "id": "fan-l-073",
    "kind": "MATH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "5 빼기 4는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "손가락 다섯 개를 펴고 네 개를 접은 뒤 남은 손가락을 세어 봐!",
+   "text": "4 빼기 3은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "손가락 네 개를 펴고 세 개를 접어 봐.",
    "answer": 1,
-   "expr": "5-4"
+   "expr": "4-3"
   },
   {
    "id": "fan-l-004",
    "kind": "MATH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "3 빼기 1은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "text": "3 빼기 1은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "손가락 세 개를 펴고 한 개를 접어 봐.",
    "answer": 2,
    "expr": "3-1"
@@ -36,7 +36,7 @@
    "kind": "MATH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "5 빼기 3은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "text": "5 빼기 3은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "손가락 다섯 개를 펴고 세 개를 접은 뒤 남은 손가락을 세어 봐.",
    "answer": 2,
    "expr": "5-3"
@@ -46,7 +46,7 @@
    "kind": "MATH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "2 더하기 1은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "text": "2 더하기 1은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "손가락 두 개에 한 개를 더 펴고 모두 세어 봐.",
    "answer": 3,
    "expr": "2+1"
@@ -56,7 +56,7 @@
    "kind": "MATH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "4 빼기 1은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "text": "4 빼기 1은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "손가락을 네 개 펴고 하나를 접은 다음 남은 손가락을 세어 봐.",
    "answer": 3,
    "expr": "4-1"
@@ -66,7 +66,7 @@
    "kind": "MATH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "1 더하기 3은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "text": "1 더하기 3은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "손가락 한 개에 세 개를 더 펴고 모두 세어 봐.",
    "answer": 4,
    "expr": "1+3"
@@ -76,7 +76,7 @@
    "kind": "MATH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "5 빼기 1은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "text": "5 빼기 1은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "손가락 다섯 개를 펴고 한 개를 접은 뒤 남은 손가락을 세어 봐!",
    "answer": 4,
    "expr": "5-1"
@@ -86,7 +86,7 @@
    "kind": "MATH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "2 더하기 3은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "text": "2 더하기 3은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "손가락 두 개와 세 개를 펴서 모두 세어 봐.",
    "answer": 5,
    "expr": "2+3"
@@ -96,398 +96,398 @@
    "kind": "MATH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "4 더하기 1은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "text": "4 더하기 1은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "손가락 네 개를 펴고 한 개를 더 펴서 모두 세어 봐.",
    "answer": 5,
    "expr": "4+1"
   },
   {
-   "id": "fan-l-012",
+   "id": "fan-l-074",
    "kind": "MATH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "1 더하기 5는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "text": "5 더하기 1은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "한 손을 다 펴고 다른 손 손가락 한 개를 더 펴서 세어 봐.",
    "answer": 6,
-   "expr": "1+5"
+   "expr": "5+1"
   },
   {
-   "id": "fan-l-043",
+   "id": "fan-l-075",
    "kind": "MATH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "2 더하기 4는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "한 손에 두 개, 다른 손에 네 개 손가락을 펴고 모두 세어 봐!",
+   "text": "4 더하기 2는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "손가락 네 개를 펴고 두 개를 더 펴서 모두 세어 봐.",
    "answer": 6,
-   "expr": "2+4"
+   "expr": "4+2"
   },
   {
-   "id": "fan-l-014",
+   "id": "fan-l-076",
    "kind": "MATH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "2 더하기 5는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "text": "5 더하기 2는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "한 손을 다 펴고 다른 손 손가락 두 개를 더 펴서 세어 봐.",
    "answer": 7,
-   "expr": "2+5"
+   "expr": "5+2"
   },
   {
-   "id": "fan-l-058",
+   "id": "fan-l-077",
    "kind": "MATH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "3 더하기 4는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "한 손으로 셋을 펴고 다른 손으로 넷을 편 다음 모두 세어 봐.",
+   "text": "4 더하기 3은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "손가락 네 개를 펴고 세 개를 더 펴서 모두 세어 봐.",
    "answer": 7,
-   "expr": "3+4"
-  },
-  {
-   "id": "fan-l-016",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "LITTLE",
-   "text": "3 더하기 5는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "한 손을 다 펴고 다른 손 손가락 세 개를 더 펴서 세어 봐.",
-   "answer": 8,
-   "expr": "3+5"
+   "expr": "4+3"
   },
   {
    "id": "fan-l-045",
    "kind": "MATH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "4 더하기 4는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "text": "4 더하기 4는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "두 손에 손가락을 네 개씩 펴고 모두 세어 봐!",
    "answer": 8,
    "expr": "4+4"
   },
   {
-   "id": "fan-c-106",
+   "id": "fan-l-078",
    "kind": "MATH",
    "dial": "FAN",
-   "age": "CAPTAIN",
-   "text": "4 빼기 3은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "손가락 네 개를 펴고 세 개를 접어 봐. 남은 손가락이 바람 세기야.",
-   "answer": 1,
-   "expr": "4-3"
-  },
-  {
-   "id": "fan-c-116",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "CAPTAIN",
-   "text": "6 빼기 5는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "손가락을 여섯 개 펴고 다섯 개를 접어 봐.",
-   "answer": 1,
-   "expr": "6-5"
-  },
-  {
-   "id": "fan-c-004",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "CAPTAIN",
-   "text": "7 빼기 5는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "일곱에서 다섯을 거꾸로 세어 내려가 봐!",
-   "answer": 2,
-   "expr": "7-5"
-  },
-  {
-   "id": "fan-c-070",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "CAPTAIN",
-   "text": "9 빼기 7은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "아홉에서 하나씩 거꾸로 일곱 번 세어 내려가 봐.",
-   "answer": 2,
-   "expr": "9-7"
-  },
-  {
-   "id": "fan-c-006",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "CAPTAIN",
-   "text": "7 빼기 4는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "일곱 개에서 네 개를 빼고 남은 것을 세어 봐!",
-   "answer": 3,
-   "expr": "7-4"
-  },
-  {
-   "id": "fan-c-039",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "CAPTAIN",
-   "text": "1 더하기 2는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "손가락을 하나 펴고 더하는 만큼 더 펴서 세어 봐.",
-   "answer": 3,
-   "expr": "1+2"
-  },
-  {
-   "id": "fan-c-008",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "CAPTAIN",
-   "text": "6 빼기 2는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "여섯에서 두 번 거꾸로 세어 봐!",
-   "answer": 4,
-   "expr": "6-2"
-  },
-  {
-   "id": "fan-c-131",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "CAPTAIN",
-   "text": "3 더하기 1은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "손가락을 세 개 펴고 하나를 더 펴서 세어 봐.",
-   "answer": 4,
-   "expr": "3+1"
-  },
-  {
-   "id": "fan-c-010",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "CAPTAIN",
-   "text": "9 빼기 4는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "아홉에서 네 번 거꾸로 세어 봐!",
-   "answer": 5,
-   "expr": "9-4"
-  },
-  {
-   "id": "fan-c-174",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "CAPTAIN",
-   "text": "8 빼기 3은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "손가락 여덟 개를 펴고 세 개를 접은 다음 남은 손가락을 세어 봐.",
-   "answer": 5,
-   "expr": "8-3"
-  },
-  {
-   "id": "fan-c-012",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "CAPTAIN",
-   "text": "10 빼기 4는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "손가락 열 개를 펴고 네 개를 접어 봐!",
-   "answer": 6,
-   "expr": "10-4"
-  },
-  {
-   "id": "fan-c-093",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "CAPTAIN",
-   "text": "4 더하기 2는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "네 개에서 시작해서 두 번 더 세어 봐.",
-   "answer": 6,
-   "expr": "4+2"
-  },
-  {
-   "id": "fan-c-109",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "CAPTAIN",
-   "text": "9 빼기 2는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "아홉에서 거꾸로 두 번 세어 내려가 봐.",
-   "answer": 7,
-   "expr": "9-2"
-  },
-  {
-   "id": "fan-c-130",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "CAPTAIN",
-   "text": "5 더하기 2는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "한 손 손가락에 다른 손 손가락 두 개를 더해서 모두 세어 봐.",
-   "answer": 7,
-   "expr": "5+2"
-  },
-  {
-   "id": "fan-c-015",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "CAPTAIN",
-   "text": "5 더하기 3은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "다섯에서 세 번 더 세어 봐!",
+   "age": "LITTLE",
+   "text": "5 더하기 3은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "한 손을 다 펴고 다른 손 손가락 세 개를 더 펴서 세어 봐.",
    "answer": 8,
    "expr": "5+3"
   },
   {
-   "id": "fan-c-045",
+   "id": "fan-c-175",
    "kind": "MATH",
    "dial": "FAN",
    "age": "CAPTAIN",
-   "text": "10 빼기 2는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "열 손가락을 펴고 빼는 만큼 접은 뒤 남은 손가락을 세어 봐.",
-   "answer": 8,
-   "expr": "10-2"
-  },
-  {
-   "id": "fan-d-002",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "DETECTIVE",
-   "text": "2 곱하기 3 빼기 5는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "먼저 2와 3을 곱하고, 그 수에서 5를 빼 봐.",
+   "text": "7 더하기 5 빼기 11은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "앞의 두 수를 먼저 더한 다음, 그 결과에서 남은 수를 빼 봐.",
    "answer": 1,
-   "expr": "2*3-5"
+   "expr": "7+5-11"
   },
   {
-   "id": "fan-d-050",
+   "id": "fan-c-176",
    "kind": "MATH",
    "dial": "FAN",
-   "age": "DETECTIVE",
-   "text": "2 곱하기 4 빼기 7은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "먼저 곱셈을 하고 나서 그 수에서 빼 봐.",
-   "answer": 1,
-   "expr": "2*4-7"
-  },
-  {
-   "id": "fan-d-004",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "DETECTIVE",
-   "text": "3 곱하기 4 빼기 10은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "3을 네 번 더한 수를 구하고, 거기서 10을 빼 봐.",
-   "answer": 2,
-   "expr": "3*4-10"
-  },
-  {
-   "id": "fan-d-061",
-   "kind": "MATH",
-   "dial": "FAN",
-   "age": "DETECTIVE",
-   "text": "12 빼기 4 빼기 6은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "age": "CAPTAIN",
+   "text": "13 빼기 8 빼기 4는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "앞에서부터 차례대로 하나씩 빼 보면 돼.",
+   "answer": 1,
+   "expr": "13-8-4"
+  },
+  {
+   "id": "fan-c-177",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "CAPTAIN",
+   "text": "11 빼기 9는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "빼는 수에서 시작해 앞의 수까지 하나씩 세면서 손가락을 펴 봐.",
    "answer": 2,
-   "expr": "12-4-6"
+   "expr": "11-9"
   },
   {
-   "id": "fan-d-038",
+   "id": "fan-c-178",
    "kind": "MATH",
    "dial": "FAN",
-   "age": "DETECTIVE",
-   "text": "10 빼기 7은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "큰 수에서 작은 수만큼 손가락을 접으며 거꾸로 세어 봐.",
+   "age": "CAPTAIN",
+   "text": "8 더하기 6 빼기 12는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "앞의 두 수를 먼저 더한 다음, 그 결과에서 남은 수를 빼 봐.",
+   "answer": 2,
+   "expr": "8+6-12"
+  },
+  {
+   "id": "fan-c-179",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "CAPTAIN",
+   "text": "12 빼기 9는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "빼는 수에서 시작해 앞의 수까지 하나씩 세면서 손가락을 펴 봐.",
    "answer": 3,
-   "expr": "10-7"
+   "expr": "12-9"
   },
   {
-   "id": "fan-d-051",
+   "id": "fan-c-180",
    "kind": "MATH",
    "dial": "FAN",
-   "age": "DETECTIVE",
-   "text": "5 곱하기 2 빼기 7은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "곱셈을 먼저 하고 그 결과에서 빼면 돼.",
+   "age": "CAPTAIN",
+   "text": "15 빼기 7 빼기 5는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "앞에서부터 차례대로 하나씩 빼 보면 돼.",
    "answer": 3,
-   "expr": "5*2-7"
+   "expr": "15-7-5"
   },
   {
-   "id": "fan-d-007",
+   "id": "fan-c-181",
    "kind": "MATH",
    "dial": "FAN",
-   "age": "DETECTIVE",
-   "text": "11 빼기 7은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "11에서 7을 덜어 내면 얼마가 남는지 손가락으로 세어 봐.",
+   "age": "CAPTAIN",
+   "text": "13 빼기 9는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "빼는 수에서 시작해 앞의 수까지 하나씩 세면서 손가락을 펴 봐.",
    "answer": 4,
-   "expr": "11-7"
+   "expr": "13-9"
   },
   {
-   "id": "fan-d-052",
+   "id": "fan-c-182",
    "kind": "MATH",
    "dial": "FAN",
-   "age": "DETECTIVE",
-   "text": "6 더하기 6 빼기 8은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "두 수를 먼저 더한 다음 그 합에서 빼 봐.",
+   "age": "CAPTAIN",
+   "text": "9 더하기 6 빼기 11은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "앞의 두 수를 먼저 더한 다음, 그 결과에서 남은 수를 빼 봐.",
    "answer": 4,
-   "expr": "6+6-8"
+   "expr": "9+6-11"
   },
   {
-   "id": "fan-d-009",
+   "id": "fan-c-183",
    "kind": "MATH",
    "dial": "FAN",
-   "age": "DETECTIVE",
-   "text": "12 빼기 7은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "7에 얼마를 더하면 12가 되는지 생각해 봐.",
+   "age": "CAPTAIN",
+   "text": "14 빼기 9는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "먼저 빼서 10을 만든 다음, 덜 뺀 만큼 더 빼 봐.",
    "answer": 5,
-   "expr": "12-7"
+   "expr": "14-9"
   },
   {
-   "id": "fan-d-041",
+   "id": "fan-c-184",
    "kind": "MATH",
    "dial": "FAN",
-   "age": "DETECTIVE",
-   "text": "3 곱하기 3 빼기 4는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "같은 수를 곱한 다음, 그 수에서 빼 봐.",
+   "age": "CAPTAIN",
+   "text": "7 더하기 9 빼기 11은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "앞의 두 수를 먼저 더한 다음, 그 결과에서 남은 수를 빼 봐.",
    "answer": 5,
-   "expr": "3*3-4"
+   "expr": "7+9-11"
   },
   {
-   "id": "fan-d-011",
+   "id": "fan-c-185",
    "kind": "MATH",
    "dial": "FAN",
-   "age": "DETECTIVE",
-   "text": "3 곱하기 2는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "3을 두 번 더하면 얼마인지 세어 봐.",
+   "age": "CAPTAIN",
+   "text": "13 빼기 7은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "먼저 빼서 10을 만든 다음, 덜 뺀 만큼 더 빼 봐.",
    "answer": 6,
-   "expr": "3*2"
+   "expr": "13-7"
   },
   {
-   "id": "fan-d-012",
+   "id": "fan-c-186",
    "kind": "MATH",
    "dial": "FAN",
-   "age": "DETECTIVE",
-   "text": "8 빼기 5에 2를 곱하면 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "먼저 8에서 5를 빼고, 나온 수를 두 번 더해 봐.",
+   "age": "CAPTAIN",
+   "text": "8 더하기 9 빼기 11은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "앞의 두 수를 먼저 더한 다음, 그 결과에서 남은 수를 빼 봐.",
    "answer": 6,
-   "expr": "(8-5)*2"
+   "expr": "8+9-11"
   },
   {
-   "id": "fan-d-053",
+   "id": "fan-c-187",
    "kind": "MATH",
    "dial": "FAN",
-   "age": "DETECTIVE",
-   "text": "2 곱하기 5 빼기 3은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "곱한 결과를 먼저 구하고 거기서 빼 봐.",
+   "age": "CAPTAIN",
+   "text": "15 빼기 8은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "먼저 빼서 10을 만든 다음, 덜 뺀 만큼 더 빼 봐.",
    "answer": 7,
-   "expr": "2*5-3"
+   "expr": "15-8"
   },
   {
-   "id": "fan-d-062",
+   "id": "fan-c-188",
    "kind": "MATH",
    "dial": "FAN",
-   "age": "DETECTIVE",
-   "text": "4 곱하기 3 빼기 5는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "먼저 곱셈을 하고 그 수에서 빼 보자.",
+   "age": "CAPTAIN",
+   "text": "16 빼기 5 빼기 4는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "앞에서부터 차례대로 하나씩 빼 보면 돼.",
    "answer": 7,
-   "expr": "4*3-5"
+   "expr": "16-5-4"
   },
   {
-   "id": "fan-d-015",
+   "id": "fan-c-189",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "CAPTAIN",
+   "text": "14 빼기 6은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "먼저 빼서 10을 만든 다음, 덜 뺀 만큼 더 빼 봐.",
+   "answer": 8,
+   "expr": "14-6"
+  },
+  {
+   "id": "fan-c-190",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "CAPTAIN",
+   "text": "11 더하기 6 빼기 9는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "앞의 두 수를 먼저 더한 다음, 그 결과에서 남은 수를 빼 봐.",
+   "answer": 8,
+   "expr": "11+6-9"
+  },
+  {
+   "id": "fan-d-107",
    "kind": "MATH",
    "dial": "FAN",
    "age": "DETECTIVE",
-   "text": "4 곱하기 2는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "4를 두 번 더하면 얼마인지 세어 봐.",
-   "answer": 8,
-   "expr": "4*2"
+   "text": "6 곱하기 7 빼기 41은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "먼저 곱셈을 하고 그 수에서 빼 봐.",
+   "answer": 1,
+   "expr": "6*7-41"
   },
   {
-   "id": "fan-d-016",
+   "id": "fan-d-108",
    "kind": "MATH",
    "dial": "FAN",
    "age": "DETECTIVE",
-   "text": "12 빼기 6 더하기 2는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "앞에서부터 차례로, 12에서 6을 뺀 다음 2를 더해 봐.",
+   "text": "56 나누기 8 빼기 6은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에서 빼 봐.",
+   "answer": 1,
+   "expr": "56/8-6"
+  },
+  {
+   "id": "fan-d-109",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "DETECTIVE",
+   "text": "6 곱하기 9 빼기 52는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "곱셈을 먼저 하고 그 결과에서 빼 봐.",
+   "answer": 2,
+   "expr": "6*9-52"
+  },
+  {
+   "id": "fan-d-110",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "DETECTIVE",
+   "text": "25에서 9를 뺀 수를 8로 나누면 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "먼저 뺀 수를 구하고, 구구단을 떠올려 그 수를 나눠 봐.",
+   "answer": 2,
+   "expr": "(25-9)/8"
+  },
+  {
+   "id": "fan-d-111",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "DETECTIVE",
+   "text": "6 곱하기 8 빼기 45는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "먼저 곱셈을 하고 그 수에서 빼 봐.",
+   "answer": 3,
+   "expr": "6*8-45"
+  },
+  {
+   "id": "fan-d-112",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "DETECTIVE",
+   "text": "56 나누기 7 빼기 5는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에서 빼 봐.",
+   "answer": 3,
+   "expr": "56/7-5"
+  },
+  {
+   "id": "fan-d-113",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "DETECTIVE",
+   "text": "72 나누기 8 빼기 5는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에서 빼 봐.",
+   "answer": 4,
+   "expr": "72/8-5"
+  },
+  {
+   "id": "fan-d-114",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "DETECTIVE",
+   "text": "7 곱하기 8 빼기 52는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "먼저 곱셈을 하고 그 수에서 빼 봐.",
+   "answer": 4,
+   "expr": "7*8-52"
+  },
+  {
+   "id": "fan-d-115",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "DETECTIVE",
+   "text": "7 곱하기 6 빼기 37은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "먼저 곱셈을 하고 그 수에서 빼 봐.",
+   "answer": 5,
+   "expr": "7*6-37"
+  },
+  {
+   "id": "fan-d-116",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "DETECTIVE",
+   "text": "63 나누기 7 빼기 4는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에서 빼 봐.",
+   "answer": 5,
+   "expr": "63/7-4"
+  },
+  {
+   "id": "fan-d-117",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "DETECTIVE",
+   "text": "7 곱하기 9 빼기 57은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "곱셈을 먼저 하고 그 결과에서 빼 봐.",
+   "answer": 6,
+   "expr": "7*9-57"
+  },
+  {
+   "id": "fan-d-118",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "DETECTIVE",
+   "text": "51에서 9를 뺀 수를 7로 나누면 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "먼저 뺀 수를 구하고, 구구단을 떠올려 그 수를 나눠 봐.",
+   "answer": 6,
+   "expr": "(51-9)/7"
+  },
+  {
+   "id": "fan-d-119",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "DETECTIVE",
+   "text": "45 나누기 9 더하기 2는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에 더해 봐.",
+   "answer": 7,
+   "expr": "45/9+2"
+  },
+  {
+   "id": "fan-d-120",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "DETECTIVE",
+   "text": "6 곱하기 8 빼기 41은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "곱셈을 먼저 하고 그 결과에서 빼 봐.",
+   "answer": 7,
+   "expr": "6*8-41"
+  },
+  {
+   "id": "fan-d-121",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "DETECTIVE",
+   "text": "42 나누기 7 더하기 2는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에 더해 봐.",
    "answer": 8,
-   "expr": "12-6+2"
+   "expr": "42/7+2"
+  },
+  {
+   "id": "fan-d-122",
+   "kind": "MATH",
+   "dial": "FAN",
+   "age": "DETECTIVE",
+   "text": "9 곱하기 7 빼기 55는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "먼저 곱셈을 하고 그 수에서 빼 봐.",
+   "answer": 8,
+   "expr": "9*7-55"
   },
   {
    "id": "fan-l-018",
    "kind": "ENGLISH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "one은 숫자로 몇일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "영어 숫자 세기 노래를 부르며 손가락으로 세어 봐.",
+   "text": "one은 숫자로 몇일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, one에서 멈춰 봐.",
    "answer": 1,
    "word": "ONE"
   },
@@ -496,8 +496,8 @@
    "kind": "ENGLISH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "two는 숫자로 몇일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "영어로 숫자를 하나부터 차례로 말하며 손가락을 펴 봐!",
+   "text": "two는 숫자로 몇일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, two에서 멈춰 봐.",
    "answer": 2,
    "word": "TWO"
   },
@@ -506,8 +506,8 @@
    "kind": "ENGLISH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "three는 숫자로 몇일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "영어 숫자 노래를 부르며 그 말이 나올 때까지 손가락을 펴 봐.",
+   "text": "three는 숫자로 몇일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, three에서 멈춰 봐.",
    "answer": 3,
    "word": "THREE"
   },
@@ -516,8 +516,8 @@
    "kind": "ENGLISH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "four는 숫자로 몇일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "원, 투, 쓰리 하고 영어로 손가락을 하나씩 세어 보면 알 수 있어.",
+   "text": "four는 숫자로 몇일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, four에서 멈춰 봐.",
    "answer": 4,
    "word": "FOUR"
   },
@@ -526,67 +526,117 @@
    "kind": "ENGLISH",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "five는 숫자로 몇일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "엄마 아빠와 영어로 숫자를 세며 손가락을 하나씩 펴 봐.",
+   "text": "five는 숫자로 몇일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, five에서 멈춰 봐.",
    "answer": 5,
    "word": "FIVE"
   },
   {
-   "id": "fan-l-072",
+   "id": "fan-c-191",
    "kind": "ENGLISH",
    "dial": "FAN",
    "age": "CAPTAIN",
-   "text": "six는 숫자로 몇일까? 그 수만큼 송풍 바람 세기를 맞춰 줘!",
-   "hint": "영어로 수를 세어 보면서 이 단어가 몇인지 손가락으로 찾아봐.",
-   "answer": 6,
-   "word": "SIX"
-  },
-  {
-   "id": "fan-l-024",
-   "kind": "ENGLISH",
-   "dial": "FAN",
-   "age": "CAPTAIN",
-   "text": "seven은 숫자로 몇일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "영어로 숫자를 처음부터 세고 그 말에서 멈춰 손가락을 세어 봐.",
-   "answer": 7,
-   "word": "SEVEN"
-  },
-  {
-   "id": "fan-l-049",
-   "kind": "ENGLISH",
-   "dial": "FAN",
-   "age": "CAPTAIN",
-   "text": "eight은 숫자로 몇일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "영어로 숫자를 하나부터 차례로 말하며 손가락을 펴 봐!",
-   "answer": 8,
-   "word": "EIGHT"
-  },
-  {
-   "id": "fan-d-101",
-   "kind": "ENGLISH",
-   "dial": "FAN",
-   "age": "DETECTIVE",
-   "text": "six 빼기 five는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "text": "six 빼기 five는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
    "answer": 1,
    "expr": "SIX-FIVE"
   },
   {
-   "id": "fan-d-088",
+   "id": "fan-c-192",
    "kind": "ENGLISH",
    "dial": "FAN",
-   "age": "DETECTIVE",
-   "text": "seven 빼기 five는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "age": "CAPTAIN",
+   "text": "seven 빼기 five는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
    "answer": 2,
    "expr": "SEVEN-FIVE"
+  },
+  {
+   "id": "fan-c-193",
+   "kind": "ENGLISH",
+   "dial": "FAN",
+   "age": "CAPTAIN",
+   "text": "seven 빼기 four는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 3,
+   "expr": "SEVEN-FOUR"
+  },
+  {
+   "id": "fan-c-194",
+   "kind": "ENGLISH",
+   "dial": "FAN",
+   "age": "CAPTAIN",
+   "text": "ten 빼기 six는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 4,
+   "expr": "TEN-SIX"
+  },
+  {
+   "id": "fan-c-195",
+   "kind": "ENGLISH",
+   "dial": "FAN",
+   "age": "CAPTAIN",
+   "text": "two 더하기 three는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 5,
+   "expr": "TWO+THREE"
+  },
+  {
+   "id": "fan-c-196",
+   "kind": "ENGLISH",
+   "dial": "FAN",
+   "age": "CAPTAIN",
+   "text": "four 더하기 two는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 6,
+   "expr": "FOUR+TWO"
+  },
+  {
+   "id": "fan-c-197",
+   "kind": "ENGLISH",
+   "dial": "FAN",
+   "age": "CAPTAIN",
+   "text": "three 더하기 four는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 7,
+   "expr": "THREE+FOUR"
+  },
+  {
+   "id": "fan-c-198",
+   "kind": "ENGLISH",
+   "dial": "FAN",
+   "age": "CAPTAIN",
+   "text": "ten 빼기 two는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 8,
+   "expr": "TEN-TWO"
+  },
+  {
+   "id": "fan-d-102",
+   "kind": "ENGLISH",
+   "dial": "FAN",
+   "age": "DETECTIVE",
+   "text": "three 곱하기 four 빼기 eleven은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "영어 숫자를 우리말 숫자로 바꾸고, 곱셈을 먼저 한 다음 빼 봐.",
+   "answer": 1,
+   "expr": "THREE*FOUR-ELEVEN"
+  },
+  {
+   "id": "fan-d-103",
+   "kind": "ENGLISH",
+   "dial": "FAN",
+   "age": "DETECTIVE",
+   "text": "five 더하기 nine 빼기 twelve는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 2,
+   "expr": "FIVE+NINE-TWELVE"
   },
   {
    "id": "fan-d-019",
    "kind": "ENGLISH",
    "dial": "FAN",
    "age": "DETECTIVE",
-   "text": "two 곱하기 four 빼기 five는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "text": "two 곱하기 four 빼기 five는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "영어 숫자를 우리말 숫자로 바꾸고, 곱셈을 먼저 한 다음 빼 봐.",
    "answer": 3,
    "expr": "TWO*FOUR-FIVE"
@@ -596,7 +646,7 @@
    "kind": "ENGLISH",
    "dial": "FAN",
    "age": "DETECTIVE",
-   "text": "nine 빼기 three 빼기 two는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "text": "nine 빼기 three 빼기 two는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
    "answer": 4,
    "expr": "NINE-THREE-TWO"
@@ -606,47 +656,47 @@
    "kind": "ENGLISH",
    "dial": "FAN",
    "age": "DETECTIVE",
-   "text": "six 더하기 eight 빼기 nine은 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!",
+   "text": "six 더하기 eight 빼기 nine은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
    "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
    "answer": 5,
    "expr": "SIX+EIGHT-NINE"
   },
   {
-   "id": "fan-d-022",
+   "id": "fan-d-104",
    "kind": "ENGLISH",
    "dial": "FAN",
    "age": "DETECTIVE",
-   "text": "banana, 바나나를 영어로 쓰면 몇 글자일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "바나나의 영어 철자를 떠올리며 알파벳을 하나씩 손가락으로 세어 봐.",
+   "text": "nine 곱하기 two 빼기 twelve는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "영어 숫자를 우리말 숫자로 바꾸고, 곱셈을 먼저 한 다음 빼 봐.",
    "answer": 6,
-   "word": "BANANA"
+   "expr": "NINE*TWO-TWELVE"
   },
   {
-   "id": "fan-d-084",
+   "id": "fan-d-105",
    "kind": "ENGLISH",
    "dial": "FAN",
    "age": "DETECTIVE",
-   "text": "chicken, 닭을 영어로 쓰면 몇 글자일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "닭을 영어로 쓴다고 생각하고 알파벳을 하나씩 손가락을 접으며 세어 봐.",
+   "text": "three 곱하기 six 빼기 eleven은 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "영어 숫자를 우리말 숫자로 바꾸고, 곱셈을 먼저 한 다음 빼 봐.",
    "answer": 7,
-   "word": "CHICKEN"
+   "expr": "THREE*SIX-ELEVEN"
   },
   {
-   "id": "fan-d-067",
+   "id": "fan-d-106",
    "kind": "ENGLISH",
    "dial": "FAN",
    "age": "DETECTIVE",
-   "text": "elephant, 코끼리를 영어로 쓰면 몇 글자일까? 그 수만큼 바람 세기를 맞춰 줘!",
-   "hint": "코끼리의 영어 철자를 천천히 떠올리며 알파벳마다 손가락을 하나씩 접어 봐.",
+   "text": "four 곱하기 five 빼기 twelve는 얼마일까? 그 수만큼 풍량을 맞춰 줘!",
+   "hint": "영어 숫자를 우리말 숫자로 바꾸고, 곱셈을 먼저 한 다음 빼 봐.",
    "answer": 8,
-   "word": "ELEPHANT"
+   "expr": "FOUR*FIVE-TWELVE"
   },
   {
    "id": "fan-l-050",
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "바람 세기를 4단, 3단, 2단 다음 단으로 맞춰 줘!",
+   "text": "풍량을 4단, 3단, 2단 다음 단으로 맞춰 줘!",
    "hint": "수가 하나씩 작아지고 있어, 거꾸로 세어 봐!",
    "answer": 1,
    "terms": [
@@ -660,7 +710,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "바람 세기를 5단, 4단, 3단 다음 단으로 맞춰 줘!",
+   "text": "풍량을 5단, 4단, 3단 다음 단으로 맞춰 줘!",
    "hint": "수가 하나씩 작아지고 있으니 거꾸로 세어 봐.",
    "answer": 2,
    "terms": [
@@ -674,7 +724,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "바람 세기를 0단, 1단, 2단 다음 단으로 맞춰 줘!",
+   "text": "풍량을 0단, 1단, 2단 다음 단으로 맞춰 줘!",
    "hint": "수가 하나씩 커지고 있어, 이어서 세어 봐.",
    "answer": 3,
    "terms": [
@@ -688,7 +738,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "바람 세기를 7단, 6단, 5단 다음 단으로 맞춰 줘!",
+   "text": "풍량을 7단, 6단, 5단 다음 단으로 맞춰 줘!",
    "hint": "수가 하나씩 작아지고 있어, 거꾸로 세듯이 이어서 말해 봐.",
    "answer": 4,
    "terms": [
@@ -702,7 +752,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "바람 세기를 8단, 7단, 6단 다음 단으로 맞춰 줘!",
+   "text": "풍량을 8단, 7단, 6단 다음 단으로 맞춰 줘!",
    "hint": "수가 하나씩 작아지고 있어, 손가락을 하나씩 접으며 세어 봐.",
    "answer": 5,
    "terms": [
@@ -716,7 +766,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "바람 세기를 3단, 4단, 5단 다음 단으로 맞춰 줘!",
+   "text": "풍량을 3단, 4단, 5단 다음 단으로 맞춰 줘!",
    "hint": "수가 하나씩 커지고 있어, 이어서 세어 봐!",
    "answer": 6,
    "terms": [
@@ -730,7 +780,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "바람 세기를 10단, 9단, 8단 다음 단으로 맞춰 줘!",
+   "text": "풍량을 10단, 9단, 8단 다음 단으로 맞춰 줘!",
    "hint": "수가 하나씩 줄어들고 있어, 큰 수부터 거꾸로 세어 봐.",
    "answer": 7,
    "terms": [
@@ -744,7 +794,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "LITTLE",
-   "text": "송풍 바람을 5단, 6단, 7단 다음 단으로 맞춰 줘!",
+   "text": "풍량을 5단, 6단, 7단 다음 단으로 맞춰 줘!",
    "hint": "수가 하나씩 커지고 있으니 계속 이어서 세어 봐.",
    "answer": 8,
    "terms": [
@@ -758,7 +808,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "CAPTAIN",
-   "text": "바람 세기를 7단, 5단, 3단 다음 단으로 맞춰 줘!",
+   "text": "풍량을 7단, 5단, 3단 다음 단으로 맞춰 줘!",
    "hint": "수가 얼마씩 작아지는지 살펴보고 똑같이 한 번 더 빼 봐.",
    "answer": 1,
    "terms": [
@@ -772,7 +822,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "CAPTAIN",
-   "text": "바람 세기를 8단, 6단, 4단 다음 단으로 맞춰 줘!",
+   "text": "풍량을 8단, 6단, 4단 다음 단으로 맞춰 줘!",
    "hint": "수가 얼마씩 작아지는지 살펴봐.",
    "answer": 2,
    "terms": [
@@ -786,7 +836,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "CAPTAIN",
-   "text": "바람 세기를 6단, 5단, 4단 다음 단으로 맞춰 줘!",
+   "text": "풍량을 6단, 5단, 4단 다음 단으로 맞춰 줘!",
    "hint": "수가 얼마씩 작아지는지 보고 한 번 더 작아지게 해 봐.",
    "answer": 3,
    "terms": [
@@ -800,7 +850,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "CAPTAIN",
-   "text": "바람 세기를 1단, 2단, 3단 다음 단으로 맞춰 줘!",
+   "text": "풍량을 1단, 2단, 3단 다음 단으로 맞춰 줘!",
    "hint": "수가 얼마씩 커지는지 살펴봐!",
    "answer": 4,
    "terms": [
@@ -814,7 +864,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "CAPTAIN",
-   "text": "송풍 바람을 2단, 3단, 4단 다음 단으로 맞춰 줘!",
+   "text": "풍량을 2단, 3단, 4단 다음 단으로 맞춰 줘!",
    "hint": "수가 얼마씩 커지는지 살펴보고 그만큼 한 번 더 키워 봐.",
    "answer": 5,
    "terms": [
@@ -828,7 +878,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "CAPTAIN",
-   "text": "바람 세기를 0단, 2단, 4단 다음 단으로 맞춰 줘!",
+   "text": "풍량을 0단, 2단, 4단 다음 단으로 맞춰 줘!",
    "hint": "수가 얼마씩 커지는지 손가락으로 세어 봐.",
    "answer": 6,
    "terms": [
@@ -842,7 +892,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "CAPTAIN",
-   "text": "바람 세기를 1단, 3단, 5단 다음 단으로 맞춰 줘!",
+   "text": "풍량을 1단, 3단, 5단 다음 단으로 맞춰 줘!",
    "hint": "수가 얼마씩 커지는지 살펴보고 똑같이 한 번 더 더해 봐.",
    "answer": 7,
    "terms": [
@@ -856,7 +906,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "CAPTAIN",
-   "text": "송풍 바람을 2단, 4단, 6단 다음 단으로 맞춰 줘!",
+   "text": "풍량을 2단, 4단, 6단 다음 단으로 맞춰 줘!",
    "hint": "수가 얼마씩 커지는지 살펴보고 똑같이 한 번 더 늘려 봐.",
    "answer": 8,
    "terms": [
@@ -870,7 +920,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "DETECTIVE",
-   "text": "바람 세기를 10, 7, 4 다음 수의 단으로 맞춰 줘!",
+   "text": "풍량을 10, 7, 4 다음 수의 단으로 맞춰 줘!",
    "hint": "수가 얼마씩 줄어드는지 살펴보고 같은 만큼 한 번 더 빼 봐.",
    "answer": 1,
    "terms": [
@@ -884,7 +934,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "DETECTIVE",
-   "text": "바람 세기를 11, 8, 5 다음 수의 단으로 맞춰 줘!",
+   "text": "풍량을 11, 8, 5 다음 수의 단으로 맞춰 줘!",
    "hint": "앞의 수와 뒤의 수가 얼마나 차이 나는지 세어 봐.",
    "answer": 2,
    "terms": [
@@ -898,7 +948,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "DETECTIVE",
-   "text": "바람 세기를 12, 9, 6 다음 수의 단으로 맞춰 줘!",
+   "text": "풍량을 12, 9, 6 다음 수의 단으로 맞춰 줘!",
    "hint": "수가 몇씩 작아지는지 찾아서 그만큼 한 번 더 줄여 봐.",
    "answer": 3,
    "terms": [
@@ -912,7 +962,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "DETECTIVE",
-   "text": "바람 세기를 10, 8, 6 다음 수의 단으로 맞춰 줘!",
+   "text": "풍량을 10, 8, 6 다음 수의 단으로 맞춰 줘!",
    "hint": "수가 똑같이 줄어들고 있어, 얼마씩 줄어드는지 찾아봐.",
    "answer": 4,
    "terms": [
@@ -926,7 +976,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "DETECTIVE",
-   "text": "바람 세기를 11단, 9단, 7단 다음 단으로 맞춰 줘!",
+   "text": "풍량을 11단, 9단, 7단 다음 단으로 맞춰 줘!",
    "hint": "수가 얼마씩 줄어드는지 찾아서 같은 만큼 한 번 더 빼 봐.",
    "answer": 5,
    "terms": [
@@ -940,7 +990,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "DETECTIVE",
-   "text": "바람 세기를 15, 12, 9 다음 수의 단으로 맞춰 줘!",
+   "text": "풍량을 15, 12, 9 다음 수의 단으로 맞춰 줘!",
    "hint": "수가 얼마씩 줄어드는지 살펴보고 똑같이 한 번 더 줄여 봐.",
    "answer": 6,
    "terms": [
@@ -954,7 +1004,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "DETECTIVE",
-   "text": "바람 세기를 16, 13, 10 다음 수의 단으로 맞춰 줘!",
+   "text": "풍량을 16, 13, 10 다음 수의 단으로 맞춰 줘!",
    "hint": "수가 얼마씩 작아지는지 살펴보고 똑같이 빼 봐.",
    "answer": 7,
    "terms": [
@@ -968,7 +1018,7 @@
    "kind": "PATTERN",
    "dial": "FAN",
    "age": "DETECTIVE",
-   "text": "바람 세기를 14, 12, 10 다음 수의 단으로 맞춰 줘!",
+   "text": "풍량을 14, 12, 10 다음 수의 단으로 맞춰 줘!",
    "hint": "수가 얼마씩 작아지는지 살펴보고 같은 만큼 한 번 더 빼 봐.",
    "answer": 8,
    "terms": [
@@ -988,14 +1038,14 @@
    "expr": "3-2"
   },
   {
-   "id": "temp_up-l-002",
+   "id": "temp_up-l-010",
    "kind": "MATH",
    "dial": "TEMP_UP",
    "age": "LITTLE",
-   "text": "5 빼기 4는 얼마일까? 추우니까 그 수만큼 온도를 올려 줘!",
-   "hint": "손가락 다섯 개를 펴고 네 개를 접어 봐.",
+   "text": "4 빼기 3은 얼마일까? 그 수만큼 온도를 올려 줘!",
+   "hint": "손가락 네 개를 펴고 세 개를 접어 봐.",
    "answer": 1,
-   "expr": "5-4"
+   "expr": "4-3"
   },
   {
    "id": "temp_up-l-003",
@@ -1038,124 +1088,124 @@
    "expr": "4-1"
   },
   {
-   "id": "temp_up-c-002",
+   "id": "temp_up-c-015",
    "kind": "MATH",
    "dial": "TEMP_UP",
    "age": "CAPTAIN",
-   "text": "8 빼기 7은 얼마일까? 그 수만큼 온도를 올려 줘!",
-   "hint": "여덟 개에서 일곱 개를 빼면 몇 개가 남는지 세어 봐.",
-   "answer": 1,
-   "expr": "8-7"
-  },
-  {
-   "id": "temp_up-c-014",
-   "kind": "MATH",
-   "dial": "TEMP_UP",
-   "age": "CAPTAIN",
-   "text": "6 빼기 5는 얼마일까? 추우니까 그 수만큼 온도를 올려 줘!",
-   "hint": "손가락 여섯 개를 펴고 다섯 개를 접은 뒤 남은 손가락을 세어 봐.",
-   "answer": 1,
-   "expr": "6-5"
-  },
-  {
-   "id": "temp_up-c-003",
-   "kind": "MATH",
-   "dial": "TEMP_UP",
-   "age": "CAPTAIN",
-   "text": "1 더하기 1은 얼마일까? 그 수만큼 온도를 올려 줘!",
-   "hint": "양손에 손가락을 하나씩 펴고 모두 세어 봐.",
-   "answer": 2,
-   "expr": "1+1"
-  },
-  {
-   "id": "temp_up-c-004",
-   "kind": "MATH",
-   "dial": "TEMP_UP",
-   "age": "CAPTAIN",
-   "text": "9 빼기 7은 얼마일까? 따뜻하게 그 수만큼 온도를 올려 줘!",
-   "hint": "아홉에서 거꾸로 일곱 번 세어 내려가 봐.",
-   "answer": 2,
-   "expr": "9-7"
-  },
-  {
-   "id": "temp_up-c-005",
-   "kind": "MATH",
-   "dial": "TEMP_UP",
-   "age": "CAPTAIN",
-   "text": "1 더하기 2는 얼마일까? 그 수만큼 온도를 올려 줘!",
-   "hint": "손가락 하나를 펴고 두 개를 더 펴서 모두 세어 봐.",
-   "answer": 3,
-   "expr": "1+2"
-  },
-  {
-   "id": "temp_up-c-006",
-   "kind": "MATH",
-   "dial": "TEMP_UP",
-   "age": "CAPTAIN",
-   "text": "10 빼기 7은 얼마일까? 추워, 그 수만큼 온도를 올려 줘!",
-   "hint": "열 손가락을 펴고 일곱 개를 접어서 남은 걸 세어 봐.",
-   "answer": 3,
-   "expr": "10-7"
-  },
-  {
-   "id": "temp_up-d-001",
-   "kind": "MATH",
-   "dial": "TEMP_UP",
-   "age": "DETECTIVE",
-   "text": "12 빼기 5 빼기 6은 얼마일까? 그 수만큼 온도를 올려 줘!",
+   "text": "14 빼기 6 빼기 7은 얼마일까? 그 수만큼 온도를 올려 줘!",
    "hint": "앞에서부터 차례대로 하나씩 빼 보면 돼.",
    "answer": 1,
-   "expr": "12-5-6"
+   "expr": "14-6-7"
   },
   {
-   "id": "temp_up-d-002",
+   "id": "temp_up-c-016",
    "kind": "MATH",
    "dial": "TEMP_UP",
-   "age": "DETECTIVE",
-   "text": "2 곱하기 4 빼기 7은 얼마일까? 그 수만큼 온도를 올려 줘!",
-   "hint": "곱셈을 먼저 하고 그 수에서 빼 봐.",
+   "age": "CAPTAIN",
+   "text": "9 더하기 3 빼기 11은 얼마일까? 그 수만큼 온도를 올려 줘!",
+   "hint": "앞의 두 수를 먼저 더한 다음, 그 결과에서 남은 수를 빼 봐.",
    "answer": 1,
-   "expr": "2*4-7"
+   "expr": "9+3-11"
   },
   {
-   "id": "temp_up-d-003",
+   "id": "temp_up-c-017",
    "kind": "MATH",
    "dial": "TEMP_UP",
-   "age": "DETECTIVE",
-   "text": "3 곱하기 4 빼기 10은 얼마일까? 그 수만큼 온도를 올려 줘!",
-   "hint": "곱셈을 먼저 계산한 다음에 빼기를 해 봐.",
+   "age": "CAPTAIN",
+   "text": "11 빼기 9는 얼마일까? 그 수만큼 온도를 올려 줘!",
+   "hint": "빼는 수에서 시작해 앞의 수까지 하나씩 세면서 손가락을 펴 봐.",
    "answer": 2,
-   "expr": "3*4-10"
+   "expr": "11-9"
   },
   {
-   "id": "temp_up-d-004",
+   "id": "temp_up-c-018",
    "kind": "MATH",
    "dial": "TEMP_UP",
-   "age": "DETECTIVE",
-   "text": "9 빼기 4 빼기 3은 얼마일까? 그 수만큼 온도를 올려 줘!",
-   "hint": "손가락을 접으면서 앞에서부터 차례로 빼 봐.",
+   "age": "CAPTAIN",
+   "text": "15 빼기 8 빼기 5는 얼마일까? 그 수만큼 온도를 올려 줘!",
+   "hint": "앞에서부터 차례대로 하나씩 빼 보면 돼.",
    "answer": 2,
-   "expr": "9-4-3"
+   "expr": "15-8-5"
   },
   {
-   "id": "temp_up-d-005",
+   "id": "temp_up-c-019",
+   "kind": "MATH",
+   "dial": "TEMP_UP",
+   "age": "CAPTAIN",
+   "text": "11 빼기 8은 얼마일까? 그 수만큼 온도를 올려 줘!",
+   "hint": "빼는 수에서 시작해 앞의 수까지 하나씩 세면서 손가락을 펴 봐.",
+   "answer": 3,
+   "expr": "11-8"
+  },
+  {
+   "id": "temp_up-c-020",
+   "kind": "MATH",
+   "dial": "TEMP_UP",
+   "age": "CAPTAIN",
+   "text": "7 더하기 8 빼기 12는 얼마일까? 그 수만큼 온도를 올려 줘!",
+   "hint": "앞의 두 수를 먼저 더한 다음, 그 결과에서 남은 수를 빼 봐.",
+   "answer": 3,
+   "expr": "7+8-12"
+  },
+  {
+   "id": "temp_up-d-103",
    "kind": "MATH",
    "dial": "TEMP_UP",
    "age": "DETECTIVE",
-   "text": "4 곱하기 2 빼기 5는 얼마일까? 그 수만큼 온도를 올려 줘!",
-   "hint": "곱하기를 먼저 하고 남은 수를 빼 봐.",
-   "answer": 3,
-   "expr": "4*2-5"
+   "text": "4 곱하기 9 빼기 35는 얼마일까? 그 수만큼 온도를 올려 줘!",
+   "hint": "먼저 곱셈을 하고 그 수에서 빼 봐.",
+   "answer": 1,
+   "expr": "4*9-35"
   },
   {
-   "id": "temp_up-d-006",
+   "id": "temp_up-d-104",
    "kind": "MATH",
    "dial": "TEMP_UP",
    "age": "DETECTIVE",
-   "text": "11 빼기 6 빼기 2는 얼마일까? 그 수만큼 온도를 올려 줘!",
-   "hint": "두 번 빼야 하니까 한 번씩 천천히 계산해 봐.",
+   "text": "63 나누기 7 빼기 8은 얼마일까? 그 수만큼 온도를 올려 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에서 빼 봐.",
+   "answer": 1,
+   "expr": "63/7-8"
+  },
+  {
+   "id": "temp_up-d-105",
+   "kind": "MATH",
+   "dial": "TEMP_UP",
+   "age": "DETECTIVE",
+   "text": "7 곱하기 8 빼기 54는 얼마일까? 그 수만큼 온도를 올려 줘!",
+   "hint": "곱셈을 먼저 하고 그 결과에서 빼 봐.",
+   "answer": 2,
+   "expr": "7*8-54"
+  },
+  {
+   "id": "temp_up-d-106",
+   "kind": "MATH",
+   "dial": "TEMP_UP",
+   "age": "DETECTIVE",
+   "text": "63 나누기 9 빼기 5는 얼마일까? 그 수만큼 온도를 올려 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에서 빼 봐.",
+   "answer": 2,
+   "expr": "63/9-5"
+  },
+  {
+   "id": "temp_up-d-107",
+   "kind": "MATH",
+   "dial": "TEMP_UP",
+   "age": "DETECTIVE",
+   "text": "48 나누기 6 빼기 5는 얼마일까? 그 수만큼 온도를 올려 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에서 빼 봐.",
    "answer": 3,
-   "expr": "11-6-2"
+   "expr": "48/6-5"
+  },
+  {
+   "id": "temp_up-d-108",
+   "kind": "MATH",
+   "dial": "TEMP_UP",
+   "age": "DETECTIVE",
+   "text": "31에서 7을 뺀 수를 8로 나누면 얼마일까? 그 수만큼 온도를 올려 줘!",
+   "hint": "먼저 뺀 수를 구하고, 구구단을 떠올려 그 수를 나눠 봐.",
+   "answer": 3,
+   "expr": "(31-7)/8"
   },
   {
    "id": "temp_up-l-007",
@@ -1163,7 +1213,7 @@
    "dial": "TEMP_UP",
    "age": "LITTLE",
    "text": "one은 숫자로 몇일까? 그 수만큼 온도를 올려 줘!",
-   "hint": "영어로 숫자를 말하는 단어야, 우리말 숫자로 바꿔 봐.",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, one에서 멈춰 봐.",
    "answer": 1,
    "word": "ONE"
   },
@@ -1173,7 +1223,7 @@
    "dial": "TEMP_UP",
    "age": "LITTLE",
    "text": "two는 숫자로 몇일까? 따뜻하게 그 수만큼 온도를 올려 줘!",
-   "hint": "영어 숫자 노래를 떠올리며 우리말 숫자로 바꿔 봐.",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, two에서 멈춰 봐.",
    "answer": 2,
    "word": "TWO"
   },
@@ -1183,9 +1233,39 @@
    "dial": "TEMP_UP",
    "age": "LITTLE",
    "text": "three는 숫자로 몇일까? 추우니까 그 수만큼 온도를 올려 줘!",
-   "hint": "영어 숫자를 손가락으로 세며 우리말로 바꿔 봐.",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, three에서 멈춰 봐.",
    "answer": 3,
    "word": "THREE"
+  },
+  {
+   "id": "temp_up-c-021",
+   "kind": "ENGLISH",
+   "dial": "TEMP_UP",
+   "age": "CAPTAIN",
+   "text": "five 빼기 four는 얼마일까? 그 수만큼 온도를 올려 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 1,
+   "expr": "FIVE-FOUR"
+  },
+  {
+   "id": "temp_up-c-022",
+   "kind": "ENGLISH",
+   "dial": "TEMP_UP",
+   "age": "CAPTAIN",
+   "text": "ten 빼기 eight은 얼마일까? 그 수만큼 온도를 올려 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 2,
+   "expr": "TEN-EIGHT"
+  },
+  {
+   "id": "temp_up-c-023",
+   "kind": "ENGLISH",
+   "dial": "TEMP_UP",
+   "age": "CAPTAIN",
+   "text": "eight 빼기 five는 얼마일까? 그 수만큼 온도를 올려 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 3,
+   "expr": "EIGHT-FIVE"
   },
   {
    "id": "temp_up-d-101",
@@ -1198,14 +1278,14 @@
    "expr": "THREE*THREE-EIGHT"
   },
   {
-   "id": "temp_up-d-018",
+   "id": "temp_up-d-102",
    "kind": "ENGLISH",
    "dial": "TEMP_UP",
    "age": "DETECTIVE",
-   "text": "ten 빼기 eight은 얼마일까? 그 수만큼 온도를 올려 줘!",
+   "text": "seven 더하기 seven 빼기 twelve는 얼마일까? 그 수만큼 온도를 올려 줘!",
    "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
    "answer": 2,
-   "expr": "TEN-EIGHT"
+   "expr": "SEVEN+SEVEN-TWELVE"
   },
   {
    "id": "temp_up-d-009",
@@ -1231,7 +1311,7 @@
    "kind": "REASON",
    "dial": "TEMP_UP",
    "age": "CAPTAIN",
-   "text": "담요를 덮어도 몸이 으슬으슬해서 차 안 공기가 조금 포근해지면 좋겠어. 바람 세기는 그대로 두고 알맞은 차량 버튼을 찾아 나를 도와줘!",
+   "text": "담요를 덮어도 몸이 으슬으슬해서 차 안 공기가 조금 포근해지면 좋겠어. 풍량은 그대로 두고 알맞은 차량 버튼을 찾아 나를 도와줘!",
    "hint": "바람은 그대로여도 덥고 추운 정도를 정하는 숫자는 바꿀 수 있어.",
    "answer": 1
   },
@@ -1249,7 +1329,7 @@
    "kind": "REASON",
    "dial": "TEMP_UP",
    "age": "DETECTIVE",
-   "text": "내 몸이 으슬으슬 떨려서 차 안 공기 전체가 조금 포근해져야 해. 의자만 따뜻한 건 안 되고, 바람 세기는 그대로 둬야 내가 잠을 잘 잘 수 있어. 알맞은 차량 버튼을 찾아 나를 도와줘!",
+   "text": "내 몸이 으슬으슬 떨려서 차 안 공기 전체가 조금 포근해져야 해. 의자만 따뜻한 건 안 되고, 풍량은 그대로 둬야 내가 잠을 잘 잘 수 있어. 알맞은 차량 버튼을 찾아 나를 도와줘!",
    "hint": "앉는 곳도 바람도 아니라면 차 안 전체를 바꾸는 숫자를 떠올려 봐.",
    "answer": 1
   },
@@ -1258,7 +1338,7 @@
    "kind": "REASON",
    "dial": "TEMP_UP",
    "age": "DETECTIVE",
-   "text": "담요를 덮어도 몸이 덜덜 떨려서 차 안 공기가 조금 따뜻해져야 해. 의자 말고 차 안 공기여야 하고, 바람 세기는 그대로 둬야 그림 지도가 날아가지 않아. 알맞은 차량 버튼을 찾아 나를 도와줘!",
+   "text": "담요를 덮어도 몸이 덜덜 떨려서 차 안 공기가 조금 따뜻해져야 해. 의자 말고 차 안 공기여야 하고, 풍량은 그대로 둬야 그림 지도가 날아가지 않아. 알맞은 차량 버튼을 찾아 나를 도와줘!",
    "hint": "덥고 추운 정도를 정하는 숫자가 있어, 안전 지킴이에게 그 숫자를 올려 달라고 해 봐.",
    "answer": 1
   },
@@ -1267,7 +1347,7 @@
    "kind": "REASON",
    "dial": "TEMP_UP",
    "age": "DETECTIVE",
-   "text": "종이 접기를 하는데 몸이 바들바들 떨려서 자꾸 삐뚤어져. 바람이 세지면 종이가 날아가니까 바람 세기는 그대로 두고, 의자 말고 차 안 공기를 포근하게 해야 해. 알맞은 차량 버튼을 찾아 나를 도와줘!",
+   "text": "종이 접기를 하는데 몸이 바들바들 떨려서 자꾸 삐뚤어져. 바람이 세지면 종이가 날아가니까 풍량은 그대로 두고, 의자 말고 차 안 공기를 포근하게 해야 해. 알맞은 차량 버튼을 찾아 나를 도와줘!",
    "hint": "숫자가 커지면 차 안이 따뜻해져, 안전 지킴이에게 숫자를 올려 달라고 해 봐.",
    "answer": 1
   },
@@ -1282,24 +1362,14 @@
    "expr": "3-2"
   },
   {
-   "id": "temp_down-l-002",
+   "id": "temp_down-l-010",
    "kind": "MATH",
    "dial": "TEMP_DOWN",
    "age": "LITTLE",
-   "text": "5 빼기 4는 얼마일까? 시원하게 그 수만큼 온도를 내려 줘!",
-   "hint": "손가락 다섯 개를 펴고 네 개를 접어 봐.",
+   "text": "4 빼기 3은 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "hint": "손가락 네 개를 펴고 세 개를 접어 봐.",
    "answer": 1,
-   "expr": "5-4"
-  },
-  {
-   "id": "temp_down-l-003",
-   "kind": "MATH",
-   "dial": "TEMP_DOWN",
-   "age": "LITTLE",
-   "text": "1 더하기 1은 얼마일까? 그 수만큼 온도를 내려 줘!",
-   "hint": "손가락 하나를 펴고 하나를 더 펴 봐.",
-   "answer": 2,
-   "expr": "1+1"
+   "expr": "4-3"
   },
   {
    "id": "temp_down-l-004",
@@ -1310,6 +1380,16 @@
    "hint": "손가락 다섯 개를 펴고 세 개를 접어 봐.",
    "answer": 2,
    "expr": "5-3"
+  },
+  {
+   "id": "temp_down-l-011",
+   "kind": "MATH",
+   "dial": "TEMP_DOWN",
+   "age": "LITTLE",
+   "text": "3 빼기 1은 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "hint": "손가락 세 개를 펴고 한 개를 접어 봐.",
+   "answer": 2,
+   "expr": "3-1"
   },
   {
    "id": "temp_down-l-005",
@@ -1332,114 +1412,124 @@
    "expr": "4-1"
   },
   {
-   "id": "temp_down-c-003",
+   "id": "temp_down-c-021",
    "kind": "MATH",
    "dial": "TEMP_DOWN",
    "age": "CAPTAIN",
-   "text": "9 빼기 8은 얼마일까? 시원해지게 그 수만큼 온도를 내려 줘!",
-   "hint": "8에서 몇을 더하면 9가 되는지 생각해 봐.",
-   "answer": 1,
-   "expr": "9-8"
-  },
-  {
-   "id": "temp_down-c-020",
-   "kind": "MATH",
-   "dial": "TEMP_DOWN",
-   "age": "CAPTAIN",
-   "text": "6 빼기 5는 얼마일까? 더워서 그 수만큼 온도를 내려 줘!",
-   "hint": "손가락 여섯 개를 펴고 다섯 개를 접으면 몇 개가 남는지 세어 봐.",
-   "answer": 1,
-   "expr": "6-5"
-  },
-  {
-   "id": "temp_down-c-005",
-   "kind": "MATH",
-   "dial": "TEMP_DOWN",
-   "age": "CAPTAIN",
-   "text": "8 빼기 6은 얼마일까? 더우니까 그 수만큼 온도를 내려 줘!",
-   "hint": "6에서 하나씩 세면서 8까지 가려면 몇 번 세야 하는지 알아봐.",
-   "answer": 2,
-   "expr": "8-6"
-  },
-  {
-   "id": "temp_down-c-006",
-   "kind": "MATH",
-   "dial": "TEMP_DOWN",
-   "age": "CAPTAIN",
-   "text": "2 더하기 1은 얼마일까? 그 수만큼 온도를 내려 줘!",
-   "hint": "손가락 두 개를 펴고 하나를 더 펴서 모두 세어 봐.",
-   "answer": 3,
-   "expr": "2+1"
-  },
-  {
-   "id": "temp_down-c-007",
-   "kind": "MATH",
-   "dial": "TEMP_DOWN",
-   "age": "CAPTAIN",
-   "text": "7 빼기 4는 얼마일까? 시원하게 그 수만큼 온도를 내려 줘!",
-   "hint": "4에서 하나씩 세면서 7까지 가려면 몇 번 세야 하는지 알아봐.",
-   "answer": 3,
-   "expr": "7-4"
-  },
-  {
-   "id": "temp_down-d-002",
-   "kind": "MATH",
-   "dial": "TEMP_DOWN",
-   "age": "DETECTIVE",
-   "text": "2 곱하기 3 빼기 5는 얼마일까? 그 수만큼 온도를 내려 줘!",
-   "hint": "먼저 곱셈을 하고, 그 수에서 5를 빼 봐.",
-   "answer": 1,
-   "expr": "2*3-5"
-  },
-  {
-   "id": "temp_down-d-020",
-   "kind": "MATH",
-   "dial": "TEMP_DOWN",
-   "age": "DETECTIVE",
-   "text": "3 더하기 4 빼기 6은 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "text": "8 더하기 5 빼기 12는 얼마일까? 그 수만큼 온도를 내려 줘!",
    "hint": "앞의 두 수를 먼저 더한 다음, 그 결과에서 남은 수를 빼 봐.",
    "answer": 1,
-   "expr": "3+4-6"
+   "expr": "8+5-12"
   },
   {
-   "id": "temp_down-d-003",
+   "id": "temp_down-c-022",
    "kind": "MATH",
    "dial": "TEMP_DOWN",
-   "age": "DETECTIVE",
-   "text": "10 빼기 4 빼기 4는 얼마일까? 그 수만큼 온도를 내려 줘!",
-   "hint": "10에서 4를 한 번 빼고, 남은 수에서 4를 또 빼 봐.",
+   "age": "CAPTAIN",
+   "text": "15 빼기 9 빼기 5는 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "hint": "앞에서부터 차례대로 하나씩 빼 보면 돼.",
+   "answer": 1,
+   "expr": "15-9-5"
+  },
+  {
+   "id": "temp_down-c-023",
+   "kind": "MATH",
+   "dial": "TEMP_DOWN",
+   "age": "CAPTAIN",
+   "text": "11 빼기 9는 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "hint": "빼는 수에서 시작해 앞의 수까지 하나씩 세면서 손가락을 펴 봐.",
    "answer": 2,
-   "expr": "10-4-4"
+   "expr": "11-9"
   },
   {
-   "id": "temp_down-d-004",
+   "id": "temp_down-c-024",
    "kind": "MATH",
    "dial": "TEMP_DOWN",
-   "age": "DETECTIVE",
-   "text": "3 곱하기 4 빼기 10은 얼마일까? 그 수만큼 온도를 내려 줘!",
-   "hint": "3을 네 번 더한 수를 구한 다음 10을 빼 봐.",
+   "age": "CAPTAIN",
+   "text": "13 빼기 4 빼기 7은 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "hint": "앞에서부터 차례대로 하나씩 빼 보면 돼.",
    "answer": 2,
-   "expr": "3*4-10"
+   "expr": "13-4-7"
   },
   {
-   "id": "temp_down-d-005",
+   "id": "temp_down-c-025",
+   "kind": "MATH",
+   "dial": "TEMP_DOWN",
+   "age": "CAPTAIN",
+   "text": "12 빼기 9는 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "hint": "빼는 수에서 시작해 앞의 수까지 하나씩 세면서 손가락을 펴 봐.",
+   "answer": 3,
+   "expr": "12-9"
+  },
+  {
+   "id": "temp_down-c-026",
+   "kind": "MATH",
+   "dial": "TEMP_DOWN",
+   "age": "CAPTAIN",
+   "text": "9 더하기 5 빼기 11은 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "hint": "앞의 두 수를 먼저 더한 다음, 그 결과에서 남은 수를 빼 봐.",
+   "answer": 3,
+   "expr": "9+5-11"
+  },
+  {
+   "id": "temp_down-d-105",
    "kind": "MATH",
    "dial": "TEMP_DOWN",
    "age": "DETECTIVE",
-   "text": "12 빼기 4 빼기 5는 얼마일까? 그 수만큼 온도를 내려 줘!",
-   "hint": "12에서 4를 빼고, 남은 수에서 다시 5를 빼 봐.",
-   "answer": 3,
-   "expr": "12-4-5"
+   "text": "8 곱하기 6 빼기 47은 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "hint": "먼저 곱셈을 하고 그 수에서 빼 봐.",
+   "answer": 1,
+   "expr": "8*6-47"
   },
   {
-   "id": "temp_down-d-006",
+   "id": "temp_down-d-106",
    "kind": "MATH",
    "dial": "TEMP_DOWN",
    "age": "DETECTIVE",
-   "text": "4 곱하기 2 빼기 5는 얼마일까? 그 수만큼 온도를 내려 줘!",
-   "hint": "4를 두 번 더한 수를 먼저 구하고 거기서 5를 빼 봐.",
+   "text": "54 나누기 6 빼기 8은 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에서 빼 봐.",
+   "answer": 1,
+   "expr": "54/6-8"
+  },
+  {
+   "id": "temp_down-d-107",
+   "kind": "MATH",
+   "dial": "TEMP_DOWN",
+   "age": "DETECTIVE",
+   "text": "42 나누기 6 빼기 5는 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에서 빼 봐.",
+   "answer": 2,
+   "expr": "42/6-5"
+  },
+  {
+   "id": "temp_down-d-108",
+   "kind": "MATH",
+   "dial": "TEMP_DOWN",
+   "age": "DETECTIVE",
+   "text": "30에서 12를 뺀 수를 9로 나누면 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "hint": "먼저 뺀 수를 구하고, 구구단을 떠올려 그 수를 나눠 봐.",
+   "answer": 2,
+   "expr": "(30-12)/9"
+  },
+  {
+   "id": "temp_down-d-109",
+   "kind": "MATH",
+   "dial": "TEMP_DOWN",
+   "age": "DETECTIVE",
+   "text": "9 곱하기 7 빼기 60은 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "hint": "먼저 곱셈을 하고 그 수에서 빼 봐.",
    "answer": 3,
-   "expr": "4*2-5"
+   "expr": "9*7-60"
+  },
+  {
+   "id": "temp_down-d-110",
+   "kind": "MATH",
+   "dial": "TEMP_DOWN",
+   "age": "DETECTIVE",
+   "text": "72 나누기 8 빼기 6은 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에서 빼 봐.",
+   "answer": 3,
+   "expr": "72/8-6"
   },
   {
    "id": "temp_down-l-007",
@@ -1447,7 +1537,7 @@
    "dial": "TEMP_DOWN",
    "age": "LITTLE",
    "text": "one은 숫자로 몇일까? 그 수만큼 온도를 내려 줘!",
-   "hint": "ONE이 우리말로 어떤 수인지 떠올려 봐.",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, one에서 멈춰 봐.",
    "answer": 1,
    "word": "ONE"
   },
@@ -1457,7 +1547,7 @@
    "dial": "TEMP_DOWN",
    "age": "LITTLE",
    "text": "two는 숫자로 몇일까? 시원하게 그 수만큼 온도를 내려 줘!",
-   "hint": "TWO가 우리말로 어떤 수인지 생각해 봐.",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, two에서 멈춰 봐.",
    "answer": 2,
    "word": "TWO"
   },
@@ -1467,19 +1557,49 @@
    "dial": "TEMP_DOWN",
    "age": "LITTLE",
    "text": "three는 숫자로 몇일까? 더우니까 그 수만큼 온도를 내려 줘!",
-   "hint": "THREE가 우리말로 어떤 수인지 떠올려 봐.",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, three에서 멈춰 봐.",
    "answer": 3,
    "word": "THREE"
   },
   {
-   "id": "temp_down-d-101",
+   "id": "temp_down-c-027",
    "kind": "ENGLISH",
    "dial": "TEMP_DOWN",
-   "age": "DETECTIVE",
+   "age": "CAPTAIN",
    "text": "eight 빼기 seven은 얼마일까? 그 수만큼 온도를 내려 줘!",
    "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
    "answer": 1,
    "expr": "EIGHT-SEVEN"
+  },
+  {
+   "id": "temp_down-c-028",
+   "kind": "ENGLISH",
+   "dial": "TEMP_DOWN",
+   "age": "CAPTAIN",
+   "text": "six 빼기 four는 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 2,
+   "expr": "SIX-FOUR"
+  },
+  {
+   "id": "temp_down-c-029",
+   "kind": "ENGLISH",
+   "dial": "TEMP_DOWN",
+   "age": "CAPTAIN",
+   "text": "nine 빼기 six는 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 3,
+   "expr": "NINE-SIX"
+  },
+  {
+   "id": "temp_down-d-103",
+   "kind": "ENGLISH",
+   "dial": "TEMP_DOWN",
+   "age": "DETECTIVE",
+   "text": "two 곱하기 six 빼기 eleven은 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "hint": "영어 숫자를 우리말 숫자로 바꾸고, 곱셈을 먼저 한 다음 빼 봐.",
+   "answer": 1,
+   "expr": "TWO*SIX-ELEVEN"
   },
   {
    "id": "temp_down-d-102",
@@ -1492,14 +1612,14 @@
    "expr": "FOUR+FIVE-SEVEN"
   },
   {
-   "id": "temp_down-d-009",
+   "id": "temp_down-d-104",
    "kind": "ENGLISH",
    "dial": "TEMP_DOWN",
    "age": "DETECTIVE",
-   "text": "nine 빼기 six는 얼마일까? 그 수만큼 온도를 내려 줘!",
-   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "text": "seven 곱하기 two 빼기 eleven은 얼마일까? 그 수만큼 온도를 내려 줘!",
+   "hint": "영어 숫자를 우리말 숫자로 바꾸고, 곱셈을 먼저 한 다음 빼 봐.",
    "answer": 3,
-   "expr": "NINE-SIX"
+   "expr": "SEVEN*TWO-ELEVEN"
   },
   {
    "id": "temp-down-c-r01",
@@ -1556,16 +1676,6 @@
    "answer": 1
   },
   {
-   "id": "lights-l-022",
-   "kind": "MATH",
-   "dial": "LIGHTS",
-   "age": "LITTLE",
-   "text": "5 빼기 4는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "손가락 다섯 개를 펴고 네 개를 접어 봐.",
-   "answer": 1,
-   "expr": "5-4"
-  },
-  {
    "id": "lights-l-041",
    "kind": "MATH",
    "dial": "LIGHTS",
@@ -1576,14 +1686,14 @@
    "expr": "3-2"
   },
   {
-   "id": "lights-l-023",
+   "id": "lights-l-043",
    "kind": "MATH",
    "dial": "LIGHTS",
    "age": "LITTLE",
-   "text": "1 더하기 1은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "양손에 손가락을 하나씩 펴고 모두 세어 봐.",
-   "answer": 2,
-   "expr": "1+1"
+   "text": "4 빼기 3은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "손가락 네 개를 펴고 세 개를 접어 봐.",
+   "answer": 1,
+   "expr": "4-3"
   },
   {
    "id": "lights-l-024",
@@ -1594,6 +1704,16 @@
    "hint": "손가락 다섯 개를 펴고 세 개를 접어 봐.",
    "answer": 2,
    "expr": "5-3"
+  },
+  {
+   "id": "lights-l-044",
+   "kind": "MATH",
+   "dial": "LIGHTS",
+   "age": "LITTLE",
+   "text": "3 빼기 1은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "손가락 세 개를 펴고 한 개를 접어 봐.",
+   "answer": 2,
+   "expr": "3-1"
   },
   {
    "id": "lights-l-025",
@@ -1636,164 +1756,164 @@
    "expr": "5-1"
   },
   {
-   "id": "lights-c-001",
+   "id": "lights-c-042",
    "kind": "MATH",
    "dial": "LIGHTS",
    "age": "CAPTAIN",
-   "text": "4 빼기 3은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "손가락 네 개를 펴고 세 개를 접어 봐.",
+   "text": "12 빼기 4 빼기 7은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "앞에서부터 차례대로 하나씩 빼 보면 돼.",
    "answer": 1,
-   "expr": "4-3"
+   "expr": "12-4-7"
   },
   {
-   "id": "lights-c-002",
+   "id": "lights-c-043",
    "kind": "MATH",
    "dial": "LIGHTS",
    "age": "CAPTAIN",
-   "text": "10 빼기 9는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "열 개에서 아홉 개를 빼면 몇 개가 남는지 세어 봐.",
+   "text": "9 더하기 6 빼기 14는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "앞의 두 수를 먼저 더한 다음, 그 결과에서 남은 수를 빼 봐.",
    "answer": 1,
-   "expr": "10-9"
+   "expr": "9+6-14"
   },
   {
-   "id": "lights-c-004",
+   "id": "lights-c-044",
    "kind": "MATH",
    "dial": "LIGHTS",
    "age": "CAPTAIN",
-   "text": "7 빼기 5는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "일곱에서 하나씩 다섯 번 거꾸로 세어 봐.",
+   "text": "11 빼기 9는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "빼는 수에서 시작해 앞의 수까지 하나씩 세면서 손가락을 펴 봐.",
    "answer": 2,
-   "expr": "7-5"
+   "expr": "11-9"
   },
   {
-   "id": "lights-c-031",
+   "id": "lights-c-045",
    "kind": "MATH",
    "dial": "LIGHTS",
    "age": "CAPTAIN",
-   "text": "8 빼기 6은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "손가락 여덟 개를 펴고 여섯 개를 접어 보면 남은 손가락이 답이야.",
+   "text": "7 더하기 6 빼기 11은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "앞의 두 수를 먼저 더한 다음, 그 결과에서 남은 수를 빼 봐.",
    "answer": 2,
-   "expr": "8-6"
+   "expr": "7+6-11"
   },
   {
-   "id": "lights-c-005",
+   "id": "lights-c-046",
    "kind": "MATH",
    "dial": "LIGHTS",
    "age": "CAPTAIN",
-   "text": "2 더하기 1은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "손가락 두 개에 하나를 더 펴고 세어 봐.",
+   "text": "11 빼기 8은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "빼는 수에서 시작해 앞의 수까지 하나씩 세면서 손가락을 펴 봐.",
    "answer": 3,
-   "expr": "2+1"
+   "expr": "11-8"
   },
   {
-   "id": "lights-c-006",
+   "id": "lights-c-047",
    "kind": "MATH",
    "dial": "LIGHTS",
    "age": "CAPTAIN",
-   "text": "9 빼기 6은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "아홉에서 하나씩 여섯 번 거꾸로 세어 봐.",
+   "text": "14 빼기 5 빼기 6은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "앞에서부터 차례대로 하나씩 빼 보면 돼.",
    "answer": 3,
-   "expr": "9-6"
+   "expr": "14-5-6"
   },
   {
-   "id": "lights-c-007",
+   "id": "lights-c-048",
    "kind": "MATH",
    "dial": "LIGHTS",
    "age": "CAPTAIN",
-   "text": "3 더하기 1은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "손가락 세 개에 하나를 더 펴고 세어 봐.",
+   "text": "12 빼기 8은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "빼는 수에서 시작해 앞의 수까지 하나씩 세면서 손가락을 펴 봐.",
    "answer": 4,
-   "expr": "3+1"
+   "expr": "12-8"
   },
   {
-   "id": "lights-c-008",
+   "id": "lights-c-049",
    "kind": "MATH",
    "dial": "LIGHTS",
    "age": "CAPTAIN",
-   "text": "6 빼기 2는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "여섯에서 하나씩 두 번 거꾸로 세어 봐.",
+   "text": "13 빼기 6 빼기 3은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "앞에서부터 차례대로 하나씩 빼 보면 돼.",
    "answer": 4,
-   "expr": "6-2"
+   "expr": "13-6-3"
   },
   {
-   "id": "lights-d-002",
+   "id": "lights-d-103",
    "kind": "MATH",
    "dial": "LIGHTS",
    "age": "DETECTIVE",
-   "text": "2 곱하기 3 빼기 5는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "곱셈을 먼저 하고 그다음에 빼 봐.",
+   "text": "72 나누기 9 빼기 7은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에서 빼 봐.",
    "answer": 1,
-   "expr": "2*3-5"
+   "expr": "72/9-7"
   },
   {
-   "id": "lights-d-021",
+   "id": "lights-d-104",
    "kind": "MATH",
    "dial": "LIGHTS",
    "age": "DETECTIVE",
-   "text": "3 곱하기 3 빼기 8은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "text": "8 곱하기 7 빼기 55는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
    "hint": "곱셈을 먼저 하고 그 결과에서 빼 봐.",
    "answer": 1,
-   "expr": "3*3-8"
+   "expr": "8*7-55"
   },
   {
-   "id": "lights-d-004",
+   "id": "lights-d-105",
    "kind": "MATH",
    "dial": "LIGHTS",
    "age": "DETECTIVE",
-   "text": "4 곱하기 3 빼기 10은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "먼저 곱한 수를 구하고 거기서 빼 봐.",
+   "text": "56 나누기 7 빼기 6은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에서 빼 봐.",
    "answer": 2,
-   "expr": "4*3-10"
+   "expr": "56/7-6"
   },
   {
-   "id": "lights-d-022",
+   "id": "lights-d-106",
    "kind": "MATH",
    "dial": "LIGHTS",
    "age": "DETECTIVE",
-   "text": "5 더하기 3 빼기 6은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "앞에서부터 차례대로 더하고 빼 봐.",
+   "text": "26에서 8을 뺀 수를 9로 나누면 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "먼저 뺀 수를 구하고, 구구단을 떠올려 그 수를 나눠 봐.",
    "answer": 2,
-   "expr": "5+3-6"
+   "expr": "(26-8)/9"
   },
   {
-   "id": "lights-d-005",
+   "id": "lights-d-107",
    "kind": "MATH",
    "dial": "LIGHTS",
    "age": "DETECTIVE",
-   "text": "12 빼기 9는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "손가락으로 거꾸로 세면서 빼 봐.",
+   "text": "6 곱하기 7 빼기 39는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "먼저 곱셈을 하고 그 수에서 빼 봐.",
    "answer": 3,
-   "expr": "12-9"
+   "expr": "6*7-39"
   },
   {
-   "id": "lights-d-023",
+   "id": "lights-d-108",
    "kind": "MATH",
    "dial": "LIGHTS",
    "age": "DETECTIVE",
-   "text": "5 곱하기 2 빼기 7은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "먼저 곱한 다음 그 수에서 빼면 돼.",
+   "text": "64 나누기 8 빼기 5는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에서 빼 봐.",
    "answer": 3,
-   "expr": "5*2-7"
+   "expr": "64/8-5"
   },
   {
-   "id": "lights-d-007",
+   "id": "lights-d-109",
    "kind": "MATH",
    "dial": "LIGHTS",
    "age": "DETECTIVE",
-   "text": "11 빼기 7은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "작은 수에서 큰 수까지 몇 칸인지 세어 봐.",
+   "text": "54 나누기 9 빼기 2는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에서 빼 봐.",
    "answer": 4,
-   "expr": "11-7"
+   "expr": "54/9-2"
   },
   {
-   "id": "lights-d-024",
+   "id": "lights-d-110",
    "kind": "MATH",
    "dial": "LIGHTS",
    "age": "DETECTIVE",
-   "text": "12 빼기 5 빼기 3은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "큰 수에서 두 수를 하나씩 차례로 빼 봐.",
+   "text": "8 곱하기 6 빼기 44는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "먼저 곱셈을 하고 그 수에서 빼 봐.",
    "answer": 4,
-   "expr": "12-5-3"
+   "expr": "8*6-44"
   },
   {
    "id": "lights-l-029",
@@ -1801,7 +1921,7 @@
    "dial": "LIGHTS",
    "age": "LITTLE",
    "text": "one은 숫자로 몇일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "영어로 수를 세는 노래를 떠올려 봐.",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, one에서 멈춰 봐.",
    "answer": 1,
    "word": "ONE"
   },
@@ -1811,7 +1931,7 @@
    "dial": "LIGHTS",
    "age": "LITTLE",
    "text": "two는 숫자로 몇일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "영어로 하나, 둘, 셋을 세는 말을 떠올려 보고 그만큼 불을 켜 봐.",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, two에서 멈춰 봐.",
    "answer": 2,
    "word": "TWO"
   },
@@ -1821,7 +1941,7 @@
    "dial": "LIGHTS",
    "age": "LITTLE",
    "text": "three는 숫자로 몇일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "손가락을 펴면서 영어로 수를 세어 봐.",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, three에서 멈춰 봐.",
    "answer": 3,
    "word": "THREE"
   },
@@ -1831,9 +1951,49 @@
    "dial": "LIGHTS",
    "age": "LITTLE",
    "text": "four는 숫자로 몇일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
-   "hint": "엄마 아빠와 영어로 수를 차례로 세어 봐.",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, four에서 멈춰 봐.",
    "answer": 4,
    "word": "FOUR"
+  },
+  {
+   "id": "lights-c-050",
+   "kind": "ENGLISH",
+   "dial": "LIGHTS",
+   "age": "CAPTAIN",
+   "text": "seven 빼기 six는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 1,
+   "expr": "SEVEN-SIX"
+  },
+  {
+   "id": "lights-c-051",
+   "kind": "ENGLISH",
+   "dial": "LIGHTS",
+   "age": "CAPTAIN",
+   "text": "ten 빼기 eight은 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 2,
+   "expr": "TEN-EIGHT"
+  },
+  {
+   "id": "lights-c-052",
+   "kind": "ENGLISH",
+   "dial": "LIGHTS",
+   "age": "CAPTAIN",
+   "text": "eight 빼기 five는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 3,
+   "expr": "EIGHT-FIVE"
+  },
+  {
+   "id": "lights-c-053",
+   "kind": "ENGLISH",
+   "dial": "LIGHTS",
+   "age": "CAPTAIN",
+   "text": "nine 빼기 five는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 4,
+   "expr": "NINE-FIVE"
   },
   {
    "id": "lights-d-101",
@@ -1856,14 +2016,14 @@
    "expr": "THREE*FOUR-TEN"
   },
   {
-   "id": "lights-d-011",
+   "id": "lights-d-102",
    "kind": "ENGLISH",
    "dial": "LIGHTS",
    "age": "DETECTIVE",
-   "text": "eight 빼기 five는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
+   "text": "six 더하기 nine 빼기 twelve는 얼마일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!",
    "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
    "answer": 3,
-   "expr": "EIGHT-FIVE"
+   "expr": "SIX+NINE-TWELVE"
   },
   {
    "id": "lights-d-012",
@@ -2034,47 +2194,47 @@
    "kind": "MATH",
    "dial": "SEAT_HEAT",
    "age": "LITTLE",
-   "text": "4 빼기 3은 얼마일까? 시트 열선을 그 수와 같은 단으로 맞춰 줘!",
+   "text": "4 빼기 3은 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
    "hint": "손가락을 펴고 빼는 수만큼 접은 뒤 남은 손가락을 세어 봐.",
    "answer": 1,
    "expr": "4-3"
   },
   {
-   "id": "seat_heat-l-014",
+   "id": "seat_heat-l-015",
    "kind": "MATH",
    "dial": "SEAT_HEAT",
    "age": "LITTLE",
-   "text": "5 빼기 4는 얼마일까? 운전석 시트 열선을 그 수와 같은 단으로 맞춰 줘!",
-   "hint": "손가락 다섯 개를 펴고 네 개를 접어 봐, 남은 만큼 맞추면 돼!",
+   "text": "3 빼기 2는 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "손가락 세 개를 펴고 두 개를 접어 봐.",
    "answer": 1,
-   "expr": "5-4"
-  },
-  {
-   "id": "seat_heat-l-003",
-   "kind": "MATH",
-   "dial": "SEAT_HEAT",
-   "age": "LITTLE",
-   "text": "1 더하기 1은 얼마일까? 엉덩이 열선을 그 수와 같은 단으로 맞춰 줘!",
-   "hint": "양손에서 손가락을 하나씩 펴고 모두 몇 개인지 세어 봐.",
-   "answer": 2,
-   "expr": "1+1"
+   "expr": "3-2"
   },
   {
    "id": "seat_heat-l-004",
    "kind": "MATH",
    "dial": "SEAT_HEAT",
    "age": "LITTLE",
-   "text": "5 빼기 3은 얼마일까? 운전석 의자 열선을 그 수와 같은 단으로 맞춰 줘!",
+   "text": "5 빼기 3은 얼마일까? 운전석 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
    "hint": "한 손을 다 펴고 빼는 수만큼 접은 뒤 남은 손가락을 세어 봐.",
    "answer": 2,
    "expr": "5-3"
+  },
+  {
+   "id": "seat_heat-l-016",
+   "kind": "MATH",
+   "dial": "SEAT_HEAT",
+   "age": "LITTLE",
+   "text": "3 빼기 1은 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "손가락 세 개를 펴고 한 개를 접어 봐.",
+   "answer": 2,
+   "expr": "3-1"
   },
   {
    "id": "seat_heat-l-005",
    "kind": "MATH",
    "dial": "SEAT_HEAT",
    "age": "LITTLE",
-   "text": "2 더하기 1은 얼마일까? 시트 열선을 그 수와 같은 단으로 맞춰 줘!",
+   "text": "2 더하기 1은 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
    "hint": "두 수만큼 손가락을 펴서 모두 합쳐 세어 봐.",
    "answer": 3,
    "expr": "2+1"
@@ -2084,138 +2244,138 @@
    "kind": "MATH",
    "dial": "SEAT_HEAT",
    "age": "LITTLE",
-   "text": "4 빼기 1은 얼마일까? 엉덩이가 따뜻하게 의자 열선을 그 수와 같은 단으로 맞춰 줘!",
+   "text": "4 빼기 1은 얼마일까? 엉덩이가 따뜻하게 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
    "hint": "손가락을 펴고 빼는 수만큼 접은 뒤 남은 손가락을 세어 봐.",
    "answer": 3,
    "expr": "4-1"
   },
   {
-   "id": "seat_heat-c-002",
+   "id": "seat_heat-c-030",
    "kind": "MATH",
    "dial": "SEAT_HEAT",
    "age": "CAPTAIN",
-   "text": "7 빼기 6은 얼마일까? 시트 열선을 그 수와 같은 단으로 맞춰 줘!",
-   "hint": "일곱에서 여섯을 빼면 얼마가 남는지 손가락으로 세어 봐.",
+   "text": "6 더하기 7 빼기 12는 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "앞의 두 수를 먼저 더한 다음, 그 결과에서 남은 수를 빼 봐.",
    "answer": 1,
-   "expr": "7-6"
+   "expr": "6+7-12"
   },
   {
-   "id": "seat_heat-c-014",
+   "id": "seat_heat-c-031",
    "kind": "MATH",
    "dial": "SEAT_HEAT",
    "age": "CAPTAIN",
-   "text": "8 빼기 7은 얼마일까? 의자 열선을 그 수와 같은 단으로 맞춰 줘!",
-   "hint": "손가락 여덟 개를 펴고 일곱 개를 접으면 몇 개가 남는지 세어 봐.",
+   "text": "16 빼기 8 빼기 7은 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "앞에서부터 차례대로 하나씩 빼 보면 돼.",
    "answer": 1,
-   "expr": "8-7"
+   "expr": "16-8-7"
   },
   {
-   "id": "seat_heat-c-003",
+   "id": "seat_heat-c-032",
    "kind": "MATH",
    "dial": "SEAT_HEAT",
    "age": "CAPTAIN",
-   "text": "10 빼기 8은 얼마일까? 의자 열선을 그 수와 같은 단으로 맞춰 줘!",
-   "hint": "열 손가락을 다 펴고 여덟 개를 접어 봐.",
+   "text": "11 빼기 9는 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "빼는 수에서 시작해 앞의 수까지 하나씩 세면서 손가락을 펴 봐.",
    "answer": 2,
-   "expr": "10-8"
+   "expr": "11-9"
   },
   {
-   "id": "seat_heat-c-029",
+   "id": "seat_heat-c-033",
    "kind": "MATH",
    "dial": "SEAT_HEAT",
    "age": "CAPTAIN",
-   "text": "9 빼기 7은 얼마일까? 의자 열선을 그 수와 같은 단으로 맞춰 줘!",
-   "hint": "손가락 아홉 개를 펴고 일곱 개를 접은 뒤 남은 손가락을 세어 봐.",
+   "text": "14 빼기 7 빼기 5는 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "앞에서부터 차례대로 하나씩 빼 보면 돼.",
    "answer": 2,
-   "expr": "9-7"
+   "expr": "14-7-5"
   },
   {
-   "id": "seat_heat-c-005",
+   "id": "seat_heat-c-034",
    "kind": "MATH",
    "dial": "SEAT_HEAT",
    "age": "CAPTAIN",
-   "text": "9 빼기 6은 얼마일까? 시트 열선을 그 수와 같은 단으로 맞춰 줘!",
-   "hint": "아홉 손가락을 펴고 여섯 개를 접으면 몇 개가 남는지 봐.",
+   "text": "12 빼기 9는 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "빼는 수에서 시작해 앞의 수까지 하나씩 세면서 손가락을 펴 봐.",
    "answer": 3,
-   "expr": "9-6"
+   "expr": "12-9"
   },
   {
-   "id": "seat_heat-c-024",
+   "id": "seat_heat-c-035",
    "kind": "MATH",
    "dial": "SEAT_HEAT",
    "age": "CAPTAIN",
-   "text": "5 빼기 2는 얼마일까? 엉덩이가 따뜻하게 시트 열선을 그 수와 같은 단으로 맞춰 줘!",
-   "hint": "손가락 다섯 개를 펴고 두 개를 접은 다음 남은 손가락을 세어 봐.",
+   "text": "8 더하기 6 빼기 11은 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "앞의 두 수를 먼저 더한 다음, 그 결과에서 남은 수를 빼 봐.",
    "answer": 3,
-   "expr": "5-2"
+   "expr": "8+6-11"
   },
   {
-   "id": "seat_heat-d-001",
+   "id": "seat_heat-d-104",
    "kind": "MATH",
    "dial": "SEAT_HEAT",
    "age": "DETECTIVE",
-   "text": "2 곱하기 4 빼기 7은 얼마일까? 의자 열선을 그 수와 같은 단으로 맞춰 줘!",
-   "hint": "먼저 곱셈을 하고 그 수에서 빼 봐.",
+   "text": "45 나누기 5 빼기 8은 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에서 빼 봐.",
    "answer": 1,
-   "expr": "2*4-7"
+   "expr": "45/5-8"
   },
   {
-   "id": "seat_heat-d-002",
+   "id": "seat_heat-d-105",
    "kind": "MATH",
    "dial": "SEAT_HEAT",
    "age": "DETECTIVE",
-   "text": "6 더하기 4 빼기 9는 얼마일까? 시트 열선을 그 수와 같은 단으로 맞춰 줘!",
-   "hint": "앞에서부터 차례로 더하고 빼 봐.",
+   "text": "7 곱하기 7 빼기 48은 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "곱셈을 먼저 하고 그 결과에서 빼 봐.",
    "answer": 1,
-   "expr": "6+4-9"
+   "expr": "7*7-48"
   },
   {
-   "id": "seat_heat-d-003",
+   "id": "seat_heat-d-106",
    "kind": "MATH",
    "dial": "SEAT_HEAT",
    "age": "DETECTIVE",
-   "text": "3 곱하기 4 빼기 10은 얼마일까? 엉덩이 열선을 그 수와 같은 단으로 맞춰 줘!",
-   "hint": "곱셈을 먼저 하고 그다음에 빼 봐.",
+   "text": "9 곱하기 6 빼기 52는 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "곱셈을 먼저 하고 그 결과에서 빼 봐.",
    "answer": 2,
-   "expr": "3*4-10"
+   "expr": "9*6-52"
   },
   {
-   "id": "seat_heat-d-004",
+   "id": "seat_heat-d-107",
    "kind": "MATH",
    "dial": "SEAT_HEAT",
    "age": "DETECTIVE",
-   "text": "11 빼기 5 빼기 4는 얼마일까? 운전석 의자 열선을 그 수와 같은 단으로 맞춰 줘!",
-   "hint": "손가락으로 세면서 두 번 차례로 빼 봐.",
+   "text": "64 나누기 8 빼기 6은 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에서 빼 봐.",
    "answer": 2,
-   "expr": "11-5-4"
+   "expr": "64/8-6"
   },
   {
-   "id": "seat_heat-d-005",
+   "id": "seat_heat-d-108",
    "kind": "MATH",
    "dial": "SEAT_HEAT",
    "age": "DETECTIVE",
-   "text": "5 곱하기 2 빼기 7은 얼마일까? 시트 열선을 그 수와 같은 단으로 맞춰 줘!",
-   "hint": "곱한 값을 먼저 구하고 그 수에서 빼 봐.",
+   "text": "63 나누기 9 빼기 4는 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "구구단을 떠올려 나눗셈을 먼저 하고, 그 수에서 빼 봐.",
    "answer": 3,
-   "expr": "5*2-7"
+   "expr": "63/9-4"
   },
   {
-   "id": "seat_heat-d-006",
+   "id": "seat_heat-d-109",
    "kind": "MATH",
    "dial": "SEAT_HEAT",
    "age": "DETECTIVE",
-   "text": "12 빼기 4 빼기 5는 얼마일까? 엉덩이가 따뜻하게 열선을 그 수와 같은 단으로 맞춰 줘!",
-   "hint": "큰 수에서 하나씩 차례로 빼 봐.",
+   "text": "35에서 8을 뺀 수를 9로 나누면 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "먼저 뺀 수를 구하고, 구구단을 떠올려 그 수를 나눠 봐.",
    "answer": 3,
-   "expr": "12-4-5"
+   "expr": "(35-8)/9"
   },
   {
    "id": "seat_heat-l-007",
    "kind": "ENGLISH",
    "dial": "SEAT_HEAT",
    "age": "LITTLE",
-   "text": "one은 숫자로 몇일까? 의자 열선을 그 수와 같은 단으로 맞춰 줘!",
-   "hint": "영어로 숫자를 세는 노래를 떠올려 봐.",
+   "text": "one은 숫자로 몇일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, one에서 멈춰 봐.",
    "answer": 1,
    "word": "ONE"
   },
@@ -2224,8 +2384,8 @@
    "kind": "ENGLISH",
    "dial": "SEAT_HEAT",
    "age": "LITTLE",
-   "text": "two는 숫자로 몇일까? 시트 열선을 그 수와 같은 단으로 맞춰 줘!",
-   "hint": "영어로 숫자를 하나씩 세면서 이 단어를 찾아봐.",
+   "text": "two는 숫자로 몇일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, two에서 멈춰 봐.",
    "answer": 2,
    "word": "TWO"
   },
@@ -2234,37 +2394,67 @@
    "kind": "ENGLISH",
    "dial": "SEAT_HEAT",
    "age": "LITTLE",
-   "text": "three는 숫자로 몇일까? 엉덩이 열선을 그 수와 같은 단으로 맞춰 줘!",
-   "hint": "손가락을 하나씩 펴면서 영어로 숫자를 세어 봐.",
+   "text": "three는 숫자로 몇일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "원, 투, 쓰리, 포, 파이브 하고 세면서 손가락을 하나씩 펴다가, three에서 멈춰 봐.",
    "answer": 3,
    "word": "THREE"
   },
   {
-   "id": "seat_heat-d-101",
+   "id": "seat_heat-c-036",
    "kind": "ENGLISH",
    "dial": "SEAT_HEAT",
-   "age": "DETECTIVE",
-   "text": "ten 빼기 nine은 얼마일까? 의자 열선을 그 수와 같은 단으로 맞춰 줘!",
+   "age": "CAPTAIN",
+   "text": "ten 빼기 nine은 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
    "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
    "answer": 1,
    "expr": "TEN-NINE"
   },
   {
-   "id": "seat_heat-d-019",
+   "id": "seat_heat-c-037",
    "kind": "ENGLISH",
    "dial": "SEAT_HEAT",
-   "age": "DETECTIVE",
-   "text": "nine 빼기 seven은 얼마일까? 의자 열선을 그 수와 같은 단으로 맞춰 줘!",
+   "age": "CAPTAIN",
+   "text": "nine 빼기 seven은 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
    "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
    "answer": 2,
    "expr": "NINE-SEVEN"
+  },
+  {
+   "id": "seat_heat-c-038",
+   "kind": "ENGLISH",
+   "dial": "SEAT_HEAT",
+   "age": "CAPTAIN",
+   "text": "ten 빼기 seven은 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 3,
+   "expr": "TEN-SEVEN"
+  },
+  {
+   "id": "seat_heat-d-102",
+   "kind": "ENGLISH",
+   "dial": "SEAT_HEAT",
+   "age": "DETECTIVE",
+   "text": "five 곱하기 two 빼기 nine은 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "영어 숫자를 우리말 숫자로 바꾸고, 곱셈을 먼저 한 다음 빼 봐.",
+   "answer": 1,
+   "expr": "FIVE*TWO-NINE"
+  },
+  {
+   "id": "seat_heat-d-103",
+   "kind": "ENGLISH",
+   "dial": "SEAT_HEAT",
+   "age": "DETECTIVE",
+   "text": "six 더하기 eight 빼기 twelve는 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
+   "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
+   "answer": 2,
+   "expr": "SIX+EIGHT-TWELVE"
   },
   {
    "id": "seat_heat-d-009",
    "kind": "ENGLISH",
    "dial": "SEAT_HEAT",
    "age": "DETECTIVE",
-   "text": "five 더하기 five 빼기 seven은 얼마일까? 의자 열선을 그 수와 같은 단으로 맞춰 줘!",
+   "text": "five 더하기 five 빼기 seven은 얼마일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!",
    "hint": "영어 숫자를 하나씩 우리말 숫자로 바꾼 다음 앞에서부터 차례로 계산해 봐.",
    "answer": 3,
    "expr": "FIVE+FIVE-SEVEN"
@@ -2373,7 +2563,7 @@
    "kind": "REASON",
    "dial": "AC",
    "age": "CAPTAIN",
-   "text": "종이를 접어 부채질해도 땀이 멈추지 않아, 바람은 나오는데 시원하지가 않거든. 바람 세기는 그대로 두고 알맞은 차량 버튼을 찾아 나를 도와줘!",
+   "text": "종이를 접어 부채질해도 땀이 멈추지 않아, 바람은 나오는데 시원하지가 않거든. 풍량은 그대로 두고 알맞은 차량 버튼을 찾아 나를 도와줘!",
    "hint": "바람을 더 세게 하는 게 아니라 차갑게 만드는 버튼이 필요해.",
    "answer": 1
   },
@@ -2383,7 +2573,7 @@
    "dial": "AC",
    "age": "DETECTIVE",
    "text": "나 이가 딱딱 부딪힐 만큼 추운데 더울 때 켜는 시원한 바람이 아직 켜져 있어. 온도 숫자는 그대로 두고, 바람은 계속 나와도 돼. 알맞은 차량 버튼을 찾아 나를 도와줘!",
-   "hint": "바람 세기도 온도도 아니라면 남은 건 바람을 차갑게 하는 버튼이야.",
+   "hint": "풍량도 온도도 아니라면 남은 건 바람을 차갑게 하는 버튼이야.",
    "answer": 0
   },
   {
@@ -2391,7 +2581,7 @@
    "kind": "REASON",
    "dial": "AC",
    "age": "DETECTIVE",
-   "text": "나 퍼즐 조각을 맞추는데 몸이 떨려서 자꾸 떨어뜨려. 더울 때 켜는 시원한 바람이 아직 켜져 있는 게 문제야. 온도 숫자와 바람 세기는 그대로 두고 알맞은 차량 버튼을 찾아 나를 도와줘!",
+   "text": "나 퍼즐 조각을 맞추는데 몸이 떨려서 자꾸 떨어뜨려. 더울 때 켜는 시원한 바람이 아직 켜져 있는 게 문제야. 온도 숫자와 풍량은 그대로 두고 알맞은 차량 버튼을 찾아 나를 도와줘!",
    "hint": "숫자도 세기도 그대로라면 남은 건 바람을 차갑게 하는 버튼이야.",
    "answer": 0
   },
@@ -2418,7 +2608,7 @@
    "kind": "REASON",
    "dial": "AC",
    "age": "DETECTIVE",
-   "text": "종이 부채로 아무리 부채질해도 더위가 안 가셔. 차에서 바람은 나오는데 하나도 시원하지 않아. 바람 세기도 온도 숫자도 그대로 두고 알맞은 차량 버튼을 찾아 나를 도와줘!",
+   "text": "종이 부채로 아무리 부채질해도 더위가 안 가셔. 차에서 바람은 나오는데 하나도 시원하지 않아. 풍량도 온도 숫자도 그대로 두고 알맞은 차량 버튼을 찾아 나를 도와줘!",
    "hint": "바람의 양이 아니라 바람의 차가움을 바꾸는 버튼을 떠올려 봐.",
    "answer": 1
   },
@@ -2427,7 +2617,7 @@
    "kind": "REASON",
    "dial": "AC",
    "age": "DETECTIVE",
-   "text": "얼굴이 화끈화끈하고 땀이 송골송골 맺혔어. 바람은 나오는데 시원한 느낌이 전혀 없어. 창문은 닫아 둔 채로, 바람 세기는 그대로 두고 알맞은 차량 버튼을 찾아 나를 도와줘!",
+   "text": "얼굴이 화끈화끈하고 땀이 송골송골 맺혔어. 바람은 나오는데 시원한 느낌이 전혀 없어. 창문은 닫아 둔 채로, 풍량은 그대로 두고 알맞은 차량 버튼을 찾아 나를 도와줘!",
    "hint": "더울 때 켜서 나오는 바람을 차갑게 만드는 버튼을 찾아봐.",
    "answer": 1
   },
@@ -2490,7 +2680,7 @@
    "kind": "REASON",
    "dial": "RECIRC",
    "age": "DETECTIVE",
-   "text": "같은 공기만 맴돌아서 숨이 답답하고 힘이 쭉 빠져. 창문은 닫아 둔 채로, 바람 세기는 그대로 두고 바깥의 새 공기를 데려와야 해. 알맞은 차량 버튼을 찾아 나를 도와줘!",
+   "text": "같은 공기만 맴돌아서 숨이 답답하고 힘이 쭉 빠져. 창문은 닫아 둔 채로, 풍량은 그대로 두고 바깥의 새 공기를 데려와야 해. 알맞은 차량 버튼을 찾아 나를 도와줘!",
    "hint": "바람이 세져도 같은 공기면 소용없으니 공기가 어디서 오는지 화살표 그림을 봐.",
    "answer": 0
   },
@@ -2499,7 +2689,7 @@
    "kind": "REASON",
    "dial": "RECIRC",
    "age": "DETECTIVE",
-   "text": "차 안에 남은 냄새가 빠지지 않고 빙글빙글 맴돌기만 해. 바람 세기는 그대로 두고, 창문도 닫아 둔 채로 냄새를 빼야 해. 알맞은 차량 버튼을 찾아 나를 도와줘!",
+   "text": "차 안에 남은 냄새가 빠지지 않고 빙글빙글 맴돌기만 해. 풍량은 그대로 두고, 창문도 닫아 둔 채로 냄새를 빼야 해. 알맞은 차량 버튼을 찾아 나를 도와줘!",
    "hint": "냄새가 안 빠지는 건 바람이 약해서가 아니라 공기가 차 안에서만 돌아서일지도 몰라.",
    "answer": 0
   },
@@ -2508,7 +2698,7 @@
    "kind": "REASON",
    "dial": "RECIRC",
    "age": "DETECTIVE",
-   "text": "공기가 텁텁해서 하품이 자꾸 나와. 창문은 닫아 둔 채로, 바람 세기도 그대로 두고 새 공기로 바꿔야 해. 알맞은 차량 버튼을 찾아 나를 도와줘!",
+   "text": "공기가 텁텁해서 하품이 자꾸 나와. 창문은 닫아 둔 채로, 풍량도 그대로 두고 새 공기로 바꿔야 해. 알맞은 차량 버튼을 찾아 나를 도와줘!",
    "hint": "새 공기는 차 밖에서 와야 하니, 그 길을 막고 켜져 있는 화살표 버튼을 찾아봐.",
    "answer": 0
   },
@@ -2823,7 +3013,7 @@
    "kind": "REASON",
    "dial": "SEAT_HEAT_ON",
    "age": "DETECTIVE",
-   "text": "안전 지킴이 의자가 차가워졌어. 차 안 공기는 딱 좋으니 온도 숫자랑 바람 세기는 그대로 두고 알맞은 차량 버튼을 찾아 안전 지킴이를 도와줘!",
+   "text": "안전 지킴이 의자가 차가워졌어. 차 안 공기는 딱 좋으니 온도 숫자랑 풍량은 그대로 두고 알맞은 차량 버튼을 찾아 안전 지킴이를 도와줘!",
    "hint": "공기도 바람도 아니라면 몸이 닿는 의자를 데워 주는 버튼을 떠올려 봐.",
    "answer": 1
   },
@@ -2923,7 +3113,7 @@
    "dial": "LIGHT_CHILD",
    "age": "LITTLE",
    "text": "그림 지도가 개미만큼 작아서 잘 안 보여. 네 자리가 더 밝으면 좋겠어. 알맞은 차량 버튼을 찾아 나를 도와줘!",
-   "hint": "네 머리 위 작은 불을 찾아봐, 벨트는 맨 채로 눌러 봐.",
+   "hint": "네 머리 위 독서등을 찾아봐, 벨트는 맨 채로 눌러 봐.",
    "answer": 1
   },
   {
@@ -2932,7 +3122,7 @@
    "dial": "LIGHT_CHILD",
    "age": "LITTLE",
    "text": "쪽지 그림이 콩알만큼 작아서 잘 안 보여. 네 자리가 더 밝으면 좋겠어. 알맞은 차량 버튼을 찾아 나를 도와줘!",
-   "hint": "고개를 들어 네 머리 위 작은 불을 찾아봐, 벨트는 맨 채로야.",
+   "hint": "고개를 들어 네 머리 위 독서등을 찾아봐, 벨트는 맨 채로야.",
    "answer": 1
   },
   {
@@ -2941,7 +3131,7 @@
    "dial": "LIGHT_CHILD",
    "age": "LITTLE",
    "text": "내가 붙인 스티커가 점처럼 작아서 잘 안 보여. 네 자리가 더 밝으면 좋겠어. 알맞은 차량 버튼을 찾아 나를 도와줘!",
-   "hint": "책 볼 때 켜는 네 머리 위 작은 불을 찾아봐, 벨트는 맨 채로야.",
+   "hint": "책 볼 때 켜는 네 머리 위 독서등을 찾아봐, 벨트는 맨 채로야.",
    "answer": 1
   },
   {
@@ -2950,7 +3140,7 @@
    "dial": "LIGHT_CHILD",
    "age": "CAPTAIN",
    "text": "내가 준 보물 지도의 길이 개미만큼 작아서 네 자리에 빛이 더 있어야 잘 보여. 차 안 공기는 딱 좋으니 알맞은 차량 버튼을 찾아 나를 도와줘!",
-   "hint": "공기는 괜찮으니 네 머리 위 작은 불을 가리켜 봐, 벨트는 맨 채로 눌러 봐.",
+   "hint": "공기는 괜찮으니 네 머리 위 독서등을 가리켜 봐, 벨트는 맨 채로 눌러 봐.",
    "answer": 1
   },
   {
@@ -2959,7 +3149,7 @@
    "dial": "LIGHT_CHILD",
    "age": "CAPTAIN",
    "text": "내가 쓴 편지의 글씨가 깨알만큼 작아서 네 자리에 빛이 더 있어야 읽을 수 있어. 창문은 깨끗하니 알맞은 차량 버튼을 찾아 나를 도와줘!",
-   "hint": "창문 말고 네 머리 위 작은 불을 가리켜 봐, 손이 닿으면 벨트를 맨 채로 눌러 봐.",
+   "hint": "창문 말고 네 머리 위 독서등을 가리켜 봐, 손이 닿으면 벨트를 맨 채로 눌러 봐.",
    "answer": 1
   },
   {
@@ -2977,7 +3167,7 @@
    "dial": "LIGHT_CHILD",
    "age": "DETECTIVE",
    "text": "내가 준 요리책 글씨가 개미만큼 작아서 네 자리에 빛이 더 있어야 읽을 수 있어. 창문은 깨끗하고 차 안 공기도 딱 좋아. 알맞은 차량 버튼을 찾아 나를 도와줘!",
-   "hint": "창문과 공기는 괜찮으니 네 머리 위 작은 불을 가리켜 봐, 벨트 맨 채로 눌러 봐.",
+   "hint": "창문과 공기는 괜찮으니 네 머리 위 독서등을 가리켜 봐, 벨트 맨 채로 눌러 봐.",
    "answer": 1
   },
   {
@@ -2986,7 +3176,7 @@
    "dial": "LIGHT_CHILD",
    "age": "DETECTIVE",
    "text": "내가 그려 준 보물 지도에 개미만 한 표시가 숨어 있어서 네 자리에 빛이 더 있어야 찾을 수 있어. 창문은 깨끗하고 차 안 공기도 딱 좋아. 알맞은 차량 버튼을 찾아 나를 도와줘!",
-   "hint": "유리와 공기 말고 지도에 모자란 것을 떠올리고 네 머리 위 작은 불을 가리켜 봐.",
+   "hint": "유리와 공기 말고 지도에 모자란 것을 떠올리고 네 머리 위 독서등을 가리켜 봐.",
    "answer": 1
   },
   {
@@ -2995,7 +3185,7 @@
    "dial": "LIGHT_CHILD",
    "age": "DETECTIVE",
    "text": "내 일기장 글씨가 깨알만큼 작아서 네 자리에 빛이 더 있어야 읽어 줄 수 있어. 네 몸은 춥지도 덥지도 않고 창문도 깨끗해. 알맞은 차량 버튼을 찾아 나를 도와줘!",
-   "hint": "몸과 창문은 괜찮으니 네 머리 위 작은 불을 가리켜 봐, 벨트 맨 채로 눌러 봐.",
+   "hint": "몸과 창문은 괜찮으니 네 머리 위 독서등을 가리켜 봐, 벨트 맨 채로 눌러 봐.",
    "answer": 1
   },
   {
@@ -3003,8 +3193,8 @@
    "kind": "REASON",
    "dial": "LIGHTS_OFF",
    "age": "CAPTAIN",
-   "text": "나 야광 별 스티커를 보고 싶은데 작은 불이 하나라도 켜져 있으면 안 보여. 하나만 끄지 말고 하나도 안 켜져 있게 알맞은 차량 버튼을 찾아 나를 도와줘!",
-   "hint": "하나 끈 다음에도 한 번 더 둘러보고 켜진 작은 불을 전부 찾아봐.",
+   "text": "나 야광 별 스티커를 보고 싶은데 독서등이 하나라도 켜져 있으면 안 보여. 하나만 끄지 말고 하나도 안 켜져 있게 알맞은 차량 버튼을 찾아 나를 도와줘!",
+   "hint": "하나 끈 다음에도 한 번 더 둘러보고 켜진 독서등을 전부 찾아봐.",
    "answer": 0
   },
   {
@@ -3012,7 +3202,7 @@
    "kind": "REASON",
    "dial": "LIGHTS_OFF",
    "age": "CAPTAIN",
-   "text": "나 눈을 감고 조용히 쉬고 싶어. 바람 소리는 괜찮으니까 작은 불이 하나도 안 켜져 있게 알맞은 차량 버튼을 찾아 나를 도와줘!",
+   "text": "나 눈을 감고 조용히 쉬고 싶어. 바람 소리는 괜찮으니까 독서등이 하나도 안 켜져 있게 알맞은 차량 버튼을 찾아 나를 도와줘!",
    "hint": "바람 버튼 말고 전구 그림 버튼을 찾아봐, 벨트는 맨 채로야.",
    "answer": 0
   },
@@ -3021,8 +3211,8 @@
    "kind": "REASON",
    "dial": "LIGHTS_OFF",
    "age": "CAPTAIN",
-   "text": "나 자장가를 들으며 쉬고 싶은데 작은 불이 켜져 있으면 잠이 안 와. 바람은 그대로 두고 작은 불이 하나도 안 켜져 있게 알맞은 차량 버튼을 찾아 나를 도와줘!",
-   "hint": "켜진 작은 불을 전부 찾고, 손이 안 닿는 불은 안전 지킴이에게 부탁해 봐.",
+   "text": "나 자장가를 들으며 쉬고 싶은데 독서등이 켜져 있으면 잠이 안 와. 바람은 그대로 두고 독서등이 하나도 안 켜져 있게 알맞은 차량 버튼을 찾아 나를 도와줘!",
+   "hint": "켜진 독서등을 전부 찾고, 손이 안 닿는 불은 안전 지킴이에게 부탁해 봐.",
    "answer": 0
   },
   {
@@ -3030,8 +3220,8 @@
    "kind": "REASON",
    "dial": "LIGHTS_OFF",
    "age": "DETECTIVE",
-   "text": "나 모자에 붙인 야광 별 스티커를 보고 싶어. 작은 불이 하나라도 켜져 있으면 별빛이 안 보이고, 하나만 끄는 건 소용없어. 작은 불이 하나도 안 켜져 있게 알맞은 차량 버튼을 찾아 나를 도와줘!",
-   "hint": "켜져 있는 작은 불을 전부 찾아보고, 손이 안 닿는 불은 안전 지킴이에게 부탁해 봐.",
+   "text": "나 모자에 붙인 야광 별 스티커를 보고 싶어. 독서등이 하나라도 켜져 있으면 별빛이 안 보이고, 하나만 끄는 건 소용없어. 독서등이 하나도 안 켜져 있게 알맞은 차량 버튼을 찾아 나를 도와줘!",
+   "hint": "켜져 있는 독서등을 전부 찾아보고, 손이 안 닿는 불은 안전 지킴이에게 부탁해 봐.",
    "answer": 0
   },
   {
@@ -3039,8 +3229,8 @@
    "kind": "REASON",
    "dial": "LIGHTS_OFF",
    "age": "DETECTIVE",
-   "text": "나 담요를 덮고 눈을 쉬려고 해. 춥거나 더운 건 괜찮고 불 하나만 끄는 걸로는 부족해. 작은 불이 하나도 안 켜져 있게 알맞은 차량 버튼을 찾아 나를 도와줘!",
-   "hint": "춥고 더운 건 상관없으니 켜져 있는 작은 불을 전부 다 찾아봐, 벨트는 맨 채로야.",
+   "text": "나 담요를 덮고 눈을 쉬려고 해. 춥거나 더운 건 괜찮고 불 하나만 끄는 걸로는 부족해. 독서등이 하나도 안 켜져 있게 알맞은 차량 버튼을 찾아 나를 도와줘!",
+   "hint": "춥고 더운 건 상관없으니 켜져 있는 독서등을 전부 다 찾아봐, 벨트는 맨 채로야.",
    "answer": 0
   },
   {
@@ -3048,7 +3238,7 @@
    "kind": "REASON",
    "dial": "LIGHTS_OFF",
    "age": "DETECTIVE",
-   "text": "나 야광 펜으로 그린 그림을 보고 싶어. 덥거나 추운 건 상관없고, 작은 불이 하나라도 남아 있으면 그림이 안 보여. 작은 불이 하나도 안 켜져 있게 알맞은 차량 버튼을 찾아 나를 도와줘!",
+   "text": "나 야광 펜으로 그린 그림을 보고 싶어. 덥거나 추운 건 상관없고, 독서등이 하나라도 남아 있으면 그림이 안 보여. 독서등이 하나도 안 켜져 있게 알맞은 차량 버튼을 찾아 나를 도와줘!",
    "hint": "전구 그림 버튼을 떠올리고 하나도 빠짐없이 찾아봐, 벨트는 맨 채로야.",
    "answer": 0
   }

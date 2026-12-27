@@ -129,7 +129,7 @@ class QuestionBankTest {
         assertTrue(scene.speech.endsWith(own.first.text))
         assertFalse(scene.speech.contains("안전 지킴이에게"))
         assertNull(Lines.card(own.first))
-        assertEquals("에어컨 켜기", scene.answer)
+        assertNull(Lines.why(p, own.first))
     }
 
     // ------------------------------------------------------------ the bank the app ships
@@ -187,11 +187,11 @@ class QuestionBankTest {
     @Test
     fun aShippedEnglishSumIsWrittenOnTheCard() {
         val all = (0 until shippedJson.length()).map { shippedJson.getJSONObject(it) }
-        val o = all.first { it.getString("id") == "fan-d-088" }
+        val o = all.first { it.optString("expr") == "SEVEN-FIVE" && it.getString("dial") == "FAN" }
         val q = Question(QuizKind.ENGLISH, o.getString("text"), expr = o.optString("expr"), word = o.optString("word"))
-        assertEquals("seven 빼기 five는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!", q.text)
+        assertEquals("seven 빼기 five는 얼마일까? 그 수만큼 풍량을 맞춰 줘!", q.text)
         assertEquals("SEVEN - FIVE = ?", Lines.card(q))
-        assertEquals("풍량 2단 (SEVEN - FIVE = 2)", Lines.answer(Puzzle.Quiz(QuizKind.ENGLISH, Dial.FAN, 2), q))
+        assertEquals("SEVEN - FIVE = 2", Lines.why(Puzzle.Quiz(QuizKind.ENGLISH, Dial.FAN, 2), q))
         assertFalse(Lines.countsLetters(q))
         // every English sum in the bank gets its card
         val sums = all.filter { it.getString("kind") == "ENGLISH" && it.optString("expr").isNotBlank() }
@@ -229,14 +229,13 @@ class QuestionBankTest {
 
     @Test
     fun noShippedLetterCountShowsItsWordToTheChild() {
+        // the bank ships no letter count now (a spelling is not a matter of age); one added later is held to this
         val list = shippedJson
-        var counted = 0
         for (i in 0 until list.length()) {
             val o = list.getJSONObject(i)
             if (o.optString("kind") != "ENGLISH") continue
             val q = Question(QuizKind.ENGLISH, o.getString("text"), word = o.optString("word", ""))
             if (!Lines.countsLetters(q)) continue
-            counted++
             val p = Puzzle.Quiz(QuizKind.ENGLISH, Dial.valueOf(o.getString("dial")), o.getInt("answer"))
             val scene = Lines.scene(p, q to o.getString("hint"))
             val word = q.word.trim()
@@ -245,7 +244,6 @@ class QuestionBankTest {
             for (s in seen) assertFalse("${o.getString("id")}: $s", Regex("(?<![A-Za-z])$word(?![A-Za-z])", RegexOption.IGNORE_CASE).containsMatchIn(s))
             assertTrue(o.getString("id"), Lines.card(q)!!.endsWith("→ 영어 몇 글자?"))
         }
-        assertTrue(counted > 0)
     }
 
     @Test

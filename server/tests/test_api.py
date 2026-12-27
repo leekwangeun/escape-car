@@ -44,7 +44,7 @@ def test_the_writer_is_shown_the_picked_questions(tmp_path):
     w = FakeWriter(draft(KEYS))
     client(w, tmp_path).post("/v1/episode", json=BODY)
     assert f"«{SUM.text}»" in w.messages[0] and f"«{FOG.text}»" in w.messages[0]
-    assert "정답 조작: 앞 유리 성에 제거 켜기" in w.messages[0] and FOG.hint not in w.messages[0]
+    assert "정답 조작: 앞유리 서리 제거 켜기" in w.messages[0] and FOG.hint not in w.messages[0]
 
 
 def test_second_draft_is_used_when_the_first_gives_the_answer_away(tmp_path):

@@ -72,15 +72,15 @@ def values(kind: str, dial: str) -> tuple[int, int]:
 REASON_ACTIONS = {
     ("AC", 1): "에어컨 켜기",
     ("AC", 0): "에어컨 끄기",
-    ("RECIRC", 1): "내기 순환 켜기",
-    ("RECIRC", 0): "내기 순환 끄기",
-    ("DEFROST", 1): "앞 유리 성에 제거 켜기",
+    ("RECIRC", 1): "내기/외기 선택을 실내 순환으로",
+    ("RECIRC", 0): "내기/외기 선택을 외기 유입으로",
+    ("DEFROST", 1): "앞유리 서리 제거 켜기",
     ("TEMP_UP", 1): "온도 올리기",
     ("TEMP_DOWN", 1): "온도 내리기",
-    ("FAN_UP", 1): "바람 세게 하기",
-    ("FAN_DOWN", 1): "바람 약하게 하기",
-    ("SEAT_HEAT_ON", 1): "운전석 열선 켜기",
-    ("SEAT_HEAT_OFF", 0): "운전석 열선 끄기",
+    ("FAN_UP", 1): "풍량 올리기",
+    ("FAN_DOWN", 1): "풍량 내리기",
+    ("SEAT_HEAT_ON", 1): "운전석 열선 시트 켜기",
+    ("SEAT_HEAT_OFF", 0): "운전석 열선 시트 끄기",
     ("LIGHT_CHILD", 1): "뒷자리 독서등 켜기",
     ("LIGHTS_OFF", 0): "독서등 모두 끄기",
 }
@@ -90,15 +90,15 @@ REASON_ACTIONS = {
 REASON_WHEN = {
     ("AC", 1): "에어컨이 꺼져 있고 바람이 1단 이상이며 운전석 온도가 26도 이하일 때",
     ("AC", 0): "에어컨이 켜져 있고 바람이 1단 이상이며 운전석 온도가 22도 미만일 때",
-    ("RECIRC", 1): "내기 순환이 꺼져 있고 바람이 1단 이상일 때",
-    ("RECIRC", 0): "내기 순환이 켜져 있고 바람이 1단 이상일 때",
-    ("DEFROST", 1): "앞 유리 성에 제거가 꺼져 있을 때",
+    ("RECIRC", 1): "외기 유입 상태이고 바람이 1단 이상일 때",
+    ("RECIRC", 0): "실내 순환 상태이고 바람이 1단 이상일 때",
+    ("DEFROST", 1): "앞유리 서리 제거가 꺼져 있을 때",
     ("TEMP_UP", 1): "에어컨이 꺼져 있고 바람이 1단 이상이며 운전석 온도가 22도 미만일 때",
     ("TEMP_DOWN", 1): "에어컨이 켜져 있고 바람이 1단 이상이며 운전석 온도가 22도 이상일 때",
-    ("FAN_UP", 1): "바람 세기가 1~3단일 때",
-    ("FAN_DOWN", 1): "바람 세기가 6단 이상일 때",
-    ("SEAT_HEAT_ON", 1): "운전석 열선이 꺼져 있을 때",
-    ("SEAT_HEAT_OFF", 0): "운전석 열선이 켜져 있을 때",
+    ("FAN_UP", 1): "풍량이 1~3단일 때",
+    ("FAN_DOWN", 1): "풍량이 6단 이상일 때",
+    ("SEAT_HEAT_ON", 1): "운전석 열선 시트가 꺼져 있을 때",
+    ("SEAT_HEAT_OFF", 0): "운전석 열선 시트가 켜져 있을 때",
     ("LIGHT_CHILD", 1): "뒷자리 독서등이 모두 꺼져 있을 때",
     ("LIGHTS_OFF", 0): "독서등이 하나라도 켜져 있을 때",
 }
@@ -109,16 +109,16 @@ REASON_WHEN = {
 REASON_NOT_LITTLE = ("RECIRC", "TEMP_DOWN", "TEMP_UP", "DEFROST", "LIGHTS_OFF")
 
 # a situation never says the name of its own button; another button's name may only stand in a clue that rules it
-# out ("에어컨은 켜져 있는데도")
+# out ("에어컨은 켜져 있는데도"). Every reading light off says its name: the thought is that all of them must go off
 REASON_OWN = {
-    "AC": ("에어컨",), "RECIRC": ("내기", "외기", "순환"), "DEFROST": ("성에",), "TEMP_UP": ("온도", "히터"),
+    "AC": ("에어컨",), "RECIRC": ("내기", "외기", "순환"), "DEFROST": ("성에", "서리 제거"), "TEMP_UP": ("온도", "히터"),
     "TEMP_DOWN": ("온도", "히터"), "FAN_UP": ("풍량", "바람 세기"), "FAN_DOWN": ("풍량", "바람 세기"),
-    "SEAT_HEAT_ON": ("열선",), "SEAT_HEAT_OFF": ("열선",), "LIGHT_CHILD": ("독서등",), "LIGHTS_OFF": ("독서등",),
+    "SEAT_HEAT_ON": ("열선",), "SEAT_HEAT_OFF": ("열선",), "LIGHT_CHILD": ("독서등",), "LIGHTS_OFF": (),
 }
 
 # the car's button and control names: a story around a situation never says them, the child works the function out from the trouble
 BUTTON_NAMES = (
-    "내기 순환", "외기", "순환", "성에 제거", "성에", "풍량", "바람 세기", "풍향", "송풍", "공조",
+    "내기 순환", "외기", "순환", "성에 제거", "성에", "서리 제거", "풍량", "바람 세기", "풍향", "송풍", "공조",
     "열선", "독서등", "에어컨", "히터", "온도", "버튼", "스위치", "다이얼",
 )
 # direct operation instructions a situation's story must not tell before the question ("켜기", "시원한 바람을 켜 줘", "눌러 봐"...)
@@ -143,11 +143,11 @@ def action_words(text: str) -> list[str]:
 # a bank question is an instruction to the car with the amount as a little puzzle ("one은 숫자로 몇일까? 그 수만큼 온도를 내려 줘!"): the
 # child works out the amount and puts it in by doing it. It names the device and says what to do with it
 INSTRUCTION = {
-    "FAN": (("바람",), ("맞춰 줘", "맞춰줘", "해 줘", "해줘")),
+    "FAN": (("풍량",), ("맞춰 줘", "맞춰줘", "해 줘", "해줘")),
     "TEMP_UP": (("온도",), ("올려 줘", "올려줘")),
     "TEMP_DOWN": (("온도",), ("내려 줘", "내려줘")),
     "LIGHTS": (("독서등",), ("되게 해 줘", "되게 해줘")),
-    "SEAT_HEAT": (("열선",), ("맞춰 줘", "맞춰줘", "올려 줘", "올려줘")),
+    "SEAT_HEAT": (("열선 시트",), ("맞춰 줘", "맞춰줘", "올려 줘", "올려줘")),
 }
 
 # a bank number question is about its device: one of these words is in it (car Lines.kt asks the same devices)
@@ -211,18 +211,22 @@ class Level:
     step_down: bool
     ratio: bool
     max_term: int
-    # sums said with English number words ("seven 빼기 five"), for the oldest only
+    # sums said with English number words ("seven 빼기 five"), from 7 up
     english_sums: bool = False
 
 
 LEVELS = {
     # counting down by one is allowed too: counting up from 0 can never end at 1 or 2
-    # heard aloud in a car, one small step is plenty: the youngest add or take away once, the oldest at most twice
-    # number words: one~five for the youngest, up to ten after that; letter counts: 3 letters, 4~5, 6~8
-    "LITTLE": Level("덧셈이나 뺄셈 한 번, 5 이하의 수", frozenset("+-"), 1, 5, 0, 5, (3, 3), 1, True, False, 10),
-    "CAPTAIN": Level("덧셈이나 뺄셈 한 번, 10 이하의 수", frozenset("+-"), 1, 10, 0, 10, (4, 5), 2, True, False, 10),
-    "DETECTIVE": Level("덧셈, 뺄셈, 곱셈 두 번까지, 12 이하의 수(곱하는 수는 5 이하)",
-                       frozenset("+-*"), 2, 12, 5, 10, (6, 8), 3, True, False, 20, english_sums=True),
+    # what an average child of each age works out in their head: the youngest on one hand; at 7~9 past ten, or three
+    # numbers in a row (초등 1~2학년); at 10~12 the times tables both ways and one more step (3~6학년). The sum is on the
+    # screen as well, so the older ages may take two steps. These are the upper limits; bank.age_problems keeps the lower
+    # number words: one~five for the youngest, then ten, then twelve; letter counts: 3 letters, 4~5, 6~8
+    "LITTLE": Level("덧셈이나 뺄셈 한 번, 5 이하의 수(셋까지만 더하거나 빼고, 같은 수끼리는 넷까지)",
+                    frozenset("+-"), 1, 5, 0, 5, (3, 3), 1, True, False, 10),
+    "CAPTAIN": Level("덧셈이나 뺄셈 두 번까지, 20 이하의 수(10보다 큰 수가 하나는 들어 있음)",
+                     frozenset("+-"), 2, 20, 0, 10, (4, 5), 2, True, False, 10, english_sums=True),
+    "DETECTIVE": Level("곱셈이나 나눗셈이 든 두 번 셈, 구구단 안의 수(곱하거나 나누는 수는 9 이하)",
+                       frozenset("+-*/"), 2, 81, 9, 12, (6, 8), 3, True, False, 20, english_sums=True),
 }
 
 PATTERN_RULE = {
@@ -525,7 +529,7 @@ _TROUBLE = {
     "FAN": "바람이 필요한 까닭이 생긴다(예: 바람개비를 돌려야 한다)",
     "TEMP_UP": "차 안 공기를 조금 따뜻하게 해야 하는 까닭이 생긴다",
     "TEMP_DOWN": "차 안 공기를 조금 시원하게 해야 하는 까닭이 생긴다",
-    "LIGHTS": "작은 불빛이 필요한 까닭이 생긴다",
+    "LIGHTS": "불빛이 필요한 까닭이 생긴다",
     "SEAT_HEAT": "안전 지킴이 의자를 데워야 하는 까닭이 생긴다",
 }
 
@@ -543,7 +547,7 @@ _REASON_TROUBLE = {
     ("SEAT_HEAT_ON", 1): "안전 지킴이 의자만 차갑다",
     ("SEAT_HEAT_OFF", 0): "안전 지킴이 의자가 계속 데워져서 뜨끈뜨끈하다",
     ("LIGHT_CHILD", 1): "내가 준 그림 지도가 작아서 뒷자리가 더 밝아야 잘 보인다",
-    ("LIGHTS_OFF", 0): "작은 불이 하나라도 켜져 있으면 마음이 안 놓인다",
+    ("LIGHTS_OFF", 0): "불이 하나라도 켜져 있으면 마음이 안 놓인다",
 }
 
 
@@ -558,11 +562,11 @@ def what_the_answer_does(q: QuizKey) -> str:
     if q.kind == "REASON":
         return f"아이가 상황을 듣고 알맞은 차 기능을 스스로 찾아 '{REASON_ACTIONS[(q.dial, q.value)]}'를 한다"
     return {
-        "FAN": "답만큼 바람 세기(풍량)를 맞춘다",
+        "FAN": "답만큼 풍량을 맞춘다",
         "TEMP_UP": "답만큼 온도를 올린다",
         "TEMP_DOWN": "답만큼 온도를 내린다",
-        "LIGHTS": "켜진 독서등(자리 위 작은 불)이 모두 답의 수가 되게 한다",
-        "SEAT_HEAT": "의자 열선을 답의 단계로 맞춘다",
+        "LIGHTS": "켜진 독서등이 모두 답의 수가 되게 한다",
+        "SEAT_HEAT": "열선 시트를 답의 단계로 맞춘다",
     }[q.dial]
 
 

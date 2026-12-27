@@ -21,27 +21,27 @@ enum class QuizKind(val label: String) {
  * quiz.KINDS_FOR). [label] starts a number puzzle's title, which has to fit one line on the parent's panel.
  */
 enum class Dial(val label: String, val device: Device, val range: IntRange, val kinds: List<QuizKind>) {
-    FAN("바람 세기", Device.FAN_SPEED, 1..8, listOf(QuizKind.MATH, QuizKind.ENGLISH, QuizKind.PATTERN)),
+    FAN("풍량", Device.FAN_SPEED, 1..8, listOf(QuizKind.MATH, QuizKind.ENGLISH, QuizKind.PATTERN)),
     // answers of 1~3 are too small for a number sequence that reads naturally
     TEMP_UP("온도", Device.TEMPERATURE, 1..3, listOf(QuizKind.MATH, QuizKind.ENGLISH, QuizKind.REASON)),
     TEMP_DOWN("온도", Device.TEMPERATURE, 1..3, listOf(QuizKind.MATH, QuizKind.ENGLISH, QuizKind.REASON)),
     LIGHTS("독서등", Device.READING_LIGHT, 1..4, listOf(QuizKind.MATH, QuizKind.ENGLISH, QuizKind.PATTERN)),
-    SEAT_HEAT("열선", Device.SEAT_HEAT, 1..3, listOf(QuizKind.MATH, QuizKind.ENGLISH)),
+    SEAT_HEAT("열선 시트", Device.SEAT_HEAT, 1..3, listOf(QuizKind.MATH, QuizKind.ENGLISH)),
 
     // the situation devices: their answer is which way a function goes, never an amount
 
     /** 1 is on, 0 is off. */
     AC("에어컨", Device.AC, 0..1, listOf(QuizKind.REASON)),
-    /** 1 keeps the outside air out (내기 순환 on), 0 lets it in. */
-    RECIRC("내기 순환", Device.RECIRCULATION, 0..1, listOf(QuizKind.REASON)),
+    /** 1 keeps the outside air out (실내 순환), 0 lets it in. */
+    RECIRC("내기/외기 선택", Device.RECIRCULATION, 0..1, listOf(QuizKind.REASON)),
     /** The front window defroster, switched on. */
-    DEFROST("성에 제거", Device.DEFROST, 1..1, listOf(QuizKind.REASON)),
+    DEFROST("앞유리 서리 제거", Device.DEFROST, 1..1, listOf(QuizKind.REASON)),
     /** The fan stronger, or weaker but still blowing, than when the puzzle began. */
-    FAN_UP("바람 세기", Device.FAN_SPEED, 1..1, listOf(QuizKind.REASON)),
-    FAN_DOWN("바람 세기", Device.FAN_SPEED, 1..1, listOf(QuizKind.REASON)),
+    FAN_UP("풍량", Device.FAN_SPEED, 1..1, listOf(QuizKind.REASON)),
+    FAN_DOWN("풍량", Device.FAN_SPEED, 1..1, listOf(QuizKind.REASON)),
     /** The driver seat's heat on (any step) or off. */
-    SEAT_HEAT_ON("열선", Device.SEAT_HEAT, 1..1, listOf(QuizKind.REASON)),
-    SEAT_HEAT_OFF("열선", Device.SEAT_HEAT, 0..0, listOf(QuizKind.REASON)),
+    SEAT_HEAT_ON("열선 시트", Device.SEAT_HEAT, 1..1, listOf(QuizKind.REASON)),
+    SEAT_HEAT_OFF("열선 시트", Device.SEAT_HEAT, 0..0, listOf(QuizKind.REASON)),
     /** The reading light over the child's seat on, or every reading light off. */
     LIGHT_CHILD("독서등", Device.READING_LIGHT, 1..1, listOf(QuizKind.REASON)),
     LIGHTS_OFF("독서등", Device.READING_LIGHT, 0..0, listOf(QuizKind.REASON));
@@ -53,14 +53,14 @@ enum class Dial(val label: String, val device: Device, val range: IntRange, val 
     /** What the child does to solve a situation with this answer, as the parent reads it (server quiz.REASON_ACTIONS). */
     fun action(value: Int): String = when (this) {
         AC -> if (value == 1) "에어컨 켜기" else "에어컨 끄기"
-        RECIRC -> if (value == 1) "내기 순환 켜기" else "내기 순환 끄기"
-        DEFROST -> "앞 유리 성에 제거 켜기"
+        RECIRC -> if (value == 1) "내기/외기 선택을 실내 순환으로" else "내기/외기 선택을 외기 유입으로"
+        DEFROST -> "앞유리 서리 제거 켜기"
         TEMP_UP -> "온도 올리기"
         TEMP_DOWN -> "온도 내리기"
-        FAN_UP -> "바람 세게 하기"
-        FAN_DOWN -> "바람 약하게 하기"
-        SEAT_HEAT_ON -> "운전석 열선 켜기"
-        SEAT_HEAT_OFF -> "운전석 열선 끄기"
+        FAN_UP -> "풍량 올리기"
+        FAN_DOWN -> "풍량 내리기"
+        SEAT_HEAT_ON -> "운전석 열선 시트 켜기"
+        SEAT_HEAT_OFF -> "운전석 열선 시트 끄기"
         LIGHT_CHILD -> "뒷자리 독서등 켜기"
         LIGHTS_OFF -> "독서등 모두 끄기"
         FAN, LIGHTS, SEAT_HEAT -> label
@@ -73,7 +73,7 @@ enum class Dial(val label: String, val device: Device, val range: IntRange, val 
  */
 sealed class Puzzle(val title: String, val devices: Set<Device>) {
     /**
-     * What kind of puzzle it is, without its answer ("추론하기", not "추론: 내기 순환 켜기"): the name the screens show,
+     * What kind of puzzle it is, without its answer ("추론하기", not "추론: 에어컨 켜기"): the name the screens show,
      * since the child may see the parent's side too.
      */
     val category: String
