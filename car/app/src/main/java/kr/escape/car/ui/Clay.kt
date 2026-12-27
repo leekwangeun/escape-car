@@ -45,6 +45,8 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
@@ -54,10 +56,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import kotlin.math.cos
+import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /**
@@ -78,12 +83,13 @@ object Clay {
     val SunLip = Color(0xFFE0A30F)
     val Coral = Color(0xFFFF7A59)
     val CoralLip = Color(0xFFD9583A)
+    val CoralSoft = Color(0xFFFFE8E0)
     val Mint = Color(0xFF2EC4A6)
     val MintLip = Color(0xFF1E9E85)
     val MintDeep = Color(0xFF1E7A66)
     val MintSoft = Color(0xFFDFF5EE)
     val Disabled = Color(0xFFE9E2D3)
-    val DisabledText = Color(0xFFA7A08F)
+    val DisabledText = Color(0xFF857D6A)
 }
 
 /** Jua ships in assets (OFL, assets/fonts/Jua-OFL.txt); until [load] runs the system font stands in. */
@@ -107,15 +113,18 @@ fun KidText(
     /** Wrapped only between words, its lines about the same length (subtitles, the friend's bubble). */
     balanced: Boolean = false,
 ) = Text(
-    if (balanced) keepWords(text) else text, modifier = modifier, color = color, fontSize = size, fontFamily = Fonts.jua,
+    if (balanced) keepWords(text) else text, modifier = modifier.jua(size), color = color, fontSize = size, fontFamily = Fonts.jua,
     lineHeight = size * 1.2f, textAlign = textAlign, maxLines = maxLines, style = balancedStyle(balanced),
 )
+
+/** Jua stands high in its line: let down a little, so its words are in the middle of a button or a tile. */
+private fun Modifier.jua(size: TextUnit) = offset { IntOffset(0, (size.toPx() * .07f).roundToInt()) }
 
 @Composable
 fun BodyText(
     text: String,
     modifier: Modifier = Modifier,
-    size: TextUnit = 22.sp,
+    size: TextUnit = 24.sp,
     color: Color = Clay.Sub,
     weight: FontWeight = FontWeight.Normal,
     textAlign: TextAlign? = null,
@@ -152,8 +161,10 @@ fun rememberAsset(name: String): ImageBitmap? {
     val context = LocalContext.current
     return remember(name) {
         runCatching {
-            if (name.startsWith("file:")) BitmapFactory.decodeFile(name.removePrefix("file:"))?.asImageBitmap()
-            else context.assets.open("img/$name.webp").use { BitmapFactory.decodeStream(it).asImageBitmap() }
+            val bitmap = if (name.startsWith("file:")) BitmapFactory.decodeFile(name.removePrefix("file:"))
+            else context.assets.open("img/$name.webp").use { BitmapFactory.decodeStream(it) }
+            // a face is drawn at a fifth of its size: without the smaller copies its edges come out ragged
+            bitmap?.apply { setHasMipMap(true) }?.asImageBitmap()
         }.getOrNull()
     }
 }
@@ -251,7 +262,7 @@ fun ClayButton(
 /** The thicker bottom edge of a deep cream tile, so it still reads as a pressable piece of clay without an outline. */
 val CreamLip = Color(0xFFE2D3B8)
 
-/** A choice tile (age, waiting time): sun when chosen, deep cream otherwise, each on its bottom lip. No outline. */
+/** A choice tile (age, play time): sun when chosen, deep cream otherwise, each on its bottom lip. No outline. */
 @Composable
 fun ChoiceTile(big: String, small: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(24.dp)
@@ -263,8 +274,8 @@ fun ChoiceTile(big: String, small: String, selected: Boolean, modifier: Modifier
                 .selectable(selected, role = Role.RadioButton, onClick = onClick).padding(vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            KidText(big, 34.sp)
-            BodyText(small, size = 17.sp, color = if (selected) Clay.Ink else Clay.Sub, weight = FontWeight.Medium)
+            KidText(big, 32.sp)
+            BodyText(small, size = 22.sp, color = if (selected) Clay.Ink else Clay.Sub, weight = FontWeight.Medium)
         }
     }
 }
@@ -273,7 +284,7 @@ fun ChoiceTile(big: String, small: String, selected: Boolean, modifier: Modifier
 @Composable
 fun Badge(text: String) {
     Text(
-        text, color = Clay.Cream, fontSize = 19.sp, fontWeight = FontWeight.Bold,
+        text, color = Clay.Cream, fontSize = 22.sp, fontWeight = FontWeight.Bold,
         modifier = Modifier.clip(RoundedCornerShape(50)).background(Clay.Ink).padding(horizontal = 18.dp, vertical = 8.dp),
     )
 }
@@ -291,7 +302,7 @@ fun StatusChip(label: String, ok: Boolean) {
             ClayGlyph(if (ok) ClayIcon.CHECK else ClayIcon.ALERT, Color.White, Modifier.size(18.dp))
         }
         Spacer(Modifier.width(10.dp))
-        Text(label, color = Clay.Cream, fontSize = 22.sp, fontWeight = FontWeight.Medium)
+        Text(label, color = Clay.Cream, fontSize = 24.sp, fontWeight = FontWeight.Medium)
     }
 }
 
@@ -302,13 +313,13 @@ fun CheckLabel(label: String, ok: Boolean) {
         Box(Modifier.size(22.dp).clip(CircleShape).background(if (ok) Clay.Mint else Clay.Coral), contentAlignment = Alignment.Center) {
             ClayGlyph(if (ok) ClayIcon.CHECK else ClayIcon.ALERT, Color.White, Modifier.size(14.dp))
         }
-        Text(label, color = if (ok) Clay.Ink else Clay.CoralLip, fontSize = 19.sp, fontWeight = FontWeight.Medium)
+        Text(label, color = if (ok) Clay.Ink else Clay.CoralLip, fontSize = 22.sp, fontWeight = FontWeight.Medium)
     }
 }
 
 // ---------- line icons ----------
 
-enum class ClayIcon { CHECK, ALERT, PAUSE, HINT, SPEAKER, EYE, STAR, GIFT, WAVE, HEART, DICE, HISTORY }
+enum class ClayIcon { CHECK, ALERT, PAUSE, HINT, SPEAKER, EYE, STAR, GIFT, WAVE, HEART, HISTORY }
 
 /** Simple rounded line icons drawn in code, so they take any color and need no resources. */
 @Composable
@@ -330,9 +341,16 @@ fun ClayGlyph(icon: ClayIcon, color: Color, modifier: Modifier = Modifier) {
                 drawLine(color, Offset(w * 0.6f, w * 0.33f), Offset(w * 0.6f, w * 0.67f), w * 0.12f, StrokeCap.Round)
             }
             ClayIcon.HINT -> {
-                drawCircle(color, w * 0.28f, Offset(w / 2, w * 0.38f), style = s)
-                drawLine(color, Offset(w * 0.4f, w * 0.72f), Offset(w * 0.6f, w * 0.72f), w * 0.1f, StrokeCap.Round)
-                drawLine(color, Offset(w * 0.43f, w * 0.88f), Offset(w * 0.57f, w * 0.88f), w * 0.1f, StrokeCap.Round)
+                // a bulb: a round glass that narrows into its neck, and the foot under it
+                drawPath(Path().apply {
+                    moveTo(w * 0.36f, w * 0.7f)
+                    cubicTo(w * 0.36f, w * 0.58f, w * 0.22f, w * 0.54f, w * 0.22f, w * 0.36f)
+                    cubicTo(w * 0.22f, w * 0.2f, w * 0.34f, w * 0.08f, w * 0.5f, w * 0.08f)
+                    cubicTo(w * 0.66f, w * 0.08f, w * 0.78f, w * 0.2f, w * 0.78f, w * 0.36f)
+                    cubicTo(w * 0.78f, w * 0.54f, w * 0.64f, w * 0.58f, w * 0.64f, w * 0.7f)
+                    close()
+                }, color, style = s)
+                drawLine(color, Offset(w * 0.4f, w * 0.9f), Offset(w * 0.6f, w * 0.9f), s.width, StrokeCap.Round)
             }
             ClayIcon.SPEAKER -> {
                 drawPath(Path().apply {
@@ -353,13 +371,6 @@ fun ClayGlyph(icon: ClayIcon, color: Color, modifier: Modifier = Modifier) {
             }
             ClayIcon.WAVE -> wave(color, w)
             ClayIcon.HEART -> drawPath(heartPath(w), color)
-            // a die showing five, for "pick one for me"
-            ClayIcon.DICE -> {
-                drawRoundRect(color, Offset(w * 0.12f, w * 0.12f), Size(w * 0.76f, w * 0.76f), CornerRadius(w * 0.18f), style = s)
-                val pip = w * 0.075f
-                listOf(0.33f to 0.33f, 0.67f to 0.33f, 0.5f to 0.5f, 0.33f to 0.67f, 0.67f to 0.67f)
-                    .forEach { (x, y) -> drawCircle(color, pip, Offset(w * x, w * y)) }
-            }
             // a clock turned back, for "what was said before": an open circle ending in an arrow at its upper left,
             // and the hands
             ClayIcon.HISTORY -> {
@@ -387,20 +398,39 @@ private fun DrawScope.wave(color: Color, w: Float) {
     }
 }
 
+/** A plump heart with a shallow dip and a round tip, so it still reads as one at the size of a letter. */
 fun heartPath(w: Float): Path = Path().apply {
-    moveTo(w * 0.5f, w * 0.88f)
-    cubicTo(w * 0.12f, w * 0.62f, w * 0.02f, w * 0.38f, w * 0.14f, w * 0.22f)
-    cubicTo(w * 0.28f, w * 0.06f, w * 0.46f, w * 0.12f, w * 0.5f, w * 0.28f)
-    cubicTo(w * 0.54f, w * 0.12f, w * 0.72f, w * 0.06f, w * 0.86f, w * 0.22f)
-    cubicTo(w * 0.98f, w * 0.38f, w * 0.88f, w * 0.62f, w * 0.5f, w * 0.88f)
+    moveTo(w * 0.5f, w * 0.255f)
+    cubicTo(w * 0.555f, w * 0.165f, w * 0.635f, w * 0.12f, w * 0.725f, w * 0.12f)
+    cubicTo(w * 0.875f, w * 0.12f, w * 0.97f, w * 0.235f, w * 0.97f, w * 0.375f)
+    cubicTo(w * 0.97f, w * 0.5f, w * 0.9f, w * 0.59f, w * 0.8f, w * 0.69f)
+    cubicTo(w * 0.72f, w * 0.77f, w * 0.64f, w * 0.84f, w * 0.565f, w * 0.905f)
+    cubicTo(w * 0.527f, w * 0.94f, w * 0.473f, w * 0.94f, w * 0.435f, w * 0.905f)
+    cubicTo(w * 0.36f, w * 0.84f, w * 0.28f, w * 0.77f, w * 0.2f, w * 0.69f)
+    cubicTo(w * 0.1f, w * 0.59f, w * 0.03f, w * 0.5f, w * 0.03f, w * 0.375f)
+    cubicTo(w * 0.03f, w * 0.235f, w * 0.125f, w * 0.12f, w * 0.275f, w * 0.12f)
+    cubicTo(w * 0.365f, w * 0.12f, w * 0.445f, w * 0.165f, w * 0.5f, w * 0.255f)
     close()
 }
 
-/** [count] of [max] hearts: full ones in coral, the rest in [empty]. */
+/** [count] of [max] hearts: full ones in coral, the rest in [empty]. While [act] runs the last full one fills up. */
 @Composable
-fun Hearts(count: Int, max: Int, size: Dp, empty: Color = Clay.Line) {
+fun Hearts(count: Int, max: Int, size: Dp, empty: Color = Clay.Line, act: Act? = null) {
     Row(horizontalArrangement = Arrangement.spacedBy(size / 6)) {
-        repeat(max) { i -> ClayGlyph(ClayIcon.HEART, if (i < count) Clay.Coral else empty, Modifier.size(size)) }
+        repeat(max) { i ->
+            val filling = act?.takeIf { i == count - 1 && it.show == Show.HEART && it.running }
+            if (filling == null) ClayGlyph(ClayIcon.HEART, if (i < count) Clay.Coral else empty, Modifier.size(size))
+            else Canvas(
+                Modifier.size(size).zIndex(1f).graphicsLayer {
+                    scaleX = HeartShow.swell(filling.ms)
+                    scaleY = scaleX
+                },
+            ) {
+                val heart = heartPath(this.size.width)
+                drawPath(heart, empty)
+                clipRect(top = this.size.height * (1f - HeartShow.fill(filling.ms))) { drawPath(heart, Clay.Coral) }
+            }
+        }
     }
 }
 

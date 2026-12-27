@@ -89,7 +89,7 @@ object Terms {
         Item(
             "개인정보 수집, 이용",
             listOf(
-                "이야기를 만들 때 아이 나이대, 고른 친구, 소원(장소와 이야기 종류)을 이야기 서버로 보내요.",
+                "이야기를 만들 때 아이 연령대, 고른 친구, 소원(장소와 이야기 종류)을 이야기 서버로 보내요.",
                 "아이 이름, 사는 곳, 얼굴, 목소리는 받지 않아요.",
                 "만든 이야기와 그림은 서비스를 고치는 데 쓰려고 서버에 보관해요. 진행 기록과 친구 하트는 이 차에만 저장돼요.",
             ),
@@ -213,7 +213,7 @@ private fun BoxScope.TermsSheet(
             Spacer(Modifier.height(22.dp))
             KidText("시작하기 전에 확인해 주세요", 38.sp)
             Spacer(Modifier.height(4.dp))
-            BodyText("보호자가 읽고 체크해 주세요. 모두 필수예요", size = 20.sp, weight = FontWeight.Medium)
+            BodyText("보호자가 읽고 체크해 주세요. 모두 필수예요", size = 23.sp, weight = FontWeight.Medium)
             Spacer(Modifier.height(22.dp))
             Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Clay.CreamDeep)
@@ -238,10 +238,10 @@ private fun BoxScope.TermsSheet(
                             Spacer(Modifier.width(18.dp))
                             BodyText(item.title, size = 23.sp, color = Clay.Ink, weight = FontWeight.SemiBold)
                             Spacer(Modifier.width(8.dp))
-                            BodyText("(필수)", size = 19.sp, color = Clay.CoralLip, weight = FontWeight.Medium)
+                            BodyText("(필수)", size = 22.sp, color = Clay.CoralLip, weight = FontWeight.Medium)
                         }
                         Text(
-                            if (reading == i) "접기" else "보기", color = Clay.Sub, fontSize = 20.sp, fontWeight = FontWeight.Medium,
+                            if (reading == i) "접기" else "보기", color = Clay.Sub, fontSize = 23.sp, fontWeight = FontWeight.Medium,
                             textDecoration = TextDecoration.Underline,
                             modifier = Modifier.clip(RoundedCornerShape(50)).clickable { reading = if (reading == i) -1 else i }
                                 .padding(horizontal = 18.dp, vertical = 16.dp),
@@ -256,7 +256,7 @@ private fun BoxScope.TermsSheet(
                                 Row {
                                     Box(Modifier.padding(top = 12.dp).size(8.dp).clip(CircleShape).background(Clay.SunLip))
                                     Spacer(Modifier.width(14.dp))
-                                    BodyText(line, size = 21.sp, color = Clay.Ink, balanced = true)
+                                    BodyText(line, size = 23.sp, color = Clay.Ink, balanced = true)
                                 }
                             }
                         }

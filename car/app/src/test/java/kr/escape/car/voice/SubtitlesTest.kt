@@ -14,7 +14,7 @@ class SubtitlesTest {
         // second or so after a short breath, which is where the piece used to turn
         val line = "산호 광장에서 보물 지도 첫 조각을 찾는데, 안전 지킴이 의자에만 차가운 바닷물 방울이 톡톡 떨어졌어. " +
             "함께 온 친구 자리가 차가우면 내 마음이 쓰이니까, 내가 먼저 데워 주고 싶어! 9 빼기 6은 얼마일까? " +
-            "시트 열선을 그 수와 같은 단으로 맞춰 줘! 어떻게 하면 되는지 안전 지킴이에게 말해 줘!"
+            "열선 시트를 그 수와 같은 단으로 맞춰 줘! 어떻게 하면 되는지 안전 지킴이에게 말해 줘!"
         val timeline = Pauses.Timeline(
             40, 26520,
             gaps(
@@ -44,15 +44,15 @@ class SubtitlesTest {
 
     @Test
     fun aLetterCountShowsOnlyTheKoreanMeaning() {
-        val line = "새싹이 목말라. apple, 사과를 영어로 쓰면 몇 글자일까? 그 수만큼 바람 세기를 맞춰 줘!"
-        assertEquals("새싹이 목말라. 사과를 영어로 쓰면 몇 글자일까? 그 수만큼 바람 세기를 맞춰 줘!", Subtitles.clean(line))
+        val line = "새싹이 목말라. apple, 사과를 영어로 쓰면 몇 글자일까? 그 수만큼 풍량을 맞춰 줘!"
+        assertEquals("새싹이 목말라. 사과를 영어로 쓰면 몇 글자일까? 그 수만큼 풍량을 맞춰 줘!", Subtitles.clean(line))
         assertTrue(Subtitles.pieces(line).none { it.contains("apple", ignoreCase = true) })
         // in capitals, a closed meaning (닭을), and the word said again elsewhere in the line
         assertEquals("닭을 영어로 쓰면 몇 글자일까? 닭 친구도 기다려!",
             Subtitles.clean("CHICKEN, 닭을 영어로 쓰면 몇 글자일까? chicken 친구도 기다려!"))
         assertEquals(listOf("cat" to "고양이"), Subtitles.spelled("cat, 고양이를 영어로 쓰면 몇 글자일까?"))
         // a number word or a sum is meant to be seen
-        assertEquals("two는 숫자로 몇일까? 그 수만큼 바람 세기를 맞춰 줘!", Subtitles.clean("two는 숫자로 몇일까? 그 수만큼 바람 세기를 맞춰 줘!"))
+        assertEquals("two는 숫자로 몇일까? 그 수만큼 풍량을 맞춰 줘!", Subtitles.clean("two는 숫자로 몇일까? 그 수만큼 풍량을 맞춰 줘!"))
         assertEquals("seven 빼기 five는 얼마일까?", Subtitles.clean("seven 빼기 five는 얼마일까?"))
         assertEquals("와, 해냈어!", Subtitles.clean("와, 해냈어!"))
     }

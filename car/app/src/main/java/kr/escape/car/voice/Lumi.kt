@@ -20,7 +20,7 @@ data class Said(val text: String, val part: String? = null)
  * with no recording (no server, no key, every key refused) is shown at reading pace and [noSound] says so.
  * The screen shows "말하는 중" while [speaking] is true and offers [repeat] for the parent.
  */
-class Lumi(private val cache: VoiceCache?) : Voice {
+class Lumi(private val cache: VoiceCache?, private val chimes: Chimes? = null) : Voice {
     private val main = Handler(Looper.getMainLooper())
     /** say() fetches here, one line at a time; prefetch() has its own thread so it never holds a line up. */
     private val now = Executors.newSingleThreadExecutor()
@@ -61,6 +61,15 @@ class Lumi(private val cache: VoiceCache?) : Voice {
 
     /** Says [text] like [say], but 다시 듣기 still repeats the line before it (the puzzle, not "다시 생각해 볼까?"). */
     override fun aside(text: String) = speak(text, keepLast = false)
+
+    override fun cheer(text: String, chime: Chime) {
+        stop()
+        // a pause before the line starts still leaves it to 다시 듣기
+        last = text
+        val mine = turn
+        chimes?.play(chime)
+        main.postDelayed({ if (mine == turn) say(text) }, steps, chime.lineAfterMs)
+    }
 
     private fun speak(text: String, keepLast: Boolean) {
         val afterSilent = if (keepLast) null else last?.let { Subtitles.pieces(it).lastOrNull() }
@@ -105,6 +114,7 @@ class Lumi(private val cache: VoiceCache?) : Voice {
     override fun stop() {
         turn++
         stopPlayer()
+        chimes?.stop()
         main.removeCallbacksAndMessages(steps)
         _speaking.value = false
         _subtitle.value = null

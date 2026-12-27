@@ -12,6 +12,9 @@ object Places {
         "과자 마을", "정글 탐험 기지", "사막 오아시스", "달나라 기지", "꽃 정원 마을", "등대 마을",
     )
 
-    /** A place other than [current], so every press shows something new. */
-    fun next(current: String, rnd: Random = Random.Default): String = ALL.filter { it != current.trim() }.random(rnd)
+    /** How many places fly past in one throw of the dice. */
+    const val ROLLED = 7
+
+    /** The places that fly past as the dice rolls, each once and none of them [current]; the last one is the one picked. */
+    fun roll(current: String, rnd: Random = Random.Default): List<String> = ALL.filter { it != current.trim() }.shuffled(rnd).take(ROLLED)
 }

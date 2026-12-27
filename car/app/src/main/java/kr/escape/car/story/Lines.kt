@@ -19,7 +19,6 @@ data class Scene(
     val hint: String,
     val pictures: List<String>,
     val buttons: List<String>,
-    val answer: String,
     val question: Question? = null,
     val result: String = "",
 )
@@ -40,6 +39,17 @@ object Lines {
     const val DRAWING = "잠깐만! 다음 장면을 그리고 있어."
 
     /**
+     * The friend's bubble while the car is put back as it was. [left]: the car still has something different, so the
+     * friend never says it is all done while a heated seat stays on.
+     */
+    fun puttingBack(restoring: Boolean, tried: Boolean, left: Boolean): String = when {
+        restoring -> "차를 처음처럼 정리하는 중!"
+        !left -> "정리 끝! 다음에 또 만나"
+        tried -> "잠깐! 아직 정리할 게 남았어"
+        else -> "처음 설정으로 돌려 놓자"
+    }
+
+    /**
      * The story server refused the family's wish (any rule, any word): said once as the setup screen comes back, next to
      * the parent's notice that tells why.
      */
@@ -50,7 +60,7 @@ object Lines {
      * itself, which the app cannot read. Lumi says it in Korean letters so the speech engine does not spell it out.
      */
     const val AUTO_OFF = "안전 지킴이, 공조 오토를 꺼 주세요."
-    const val AUTO_OFF_PARENT = "공조 AUTO를 꺼 주세요.\nAUTO가 바람, 에어컨, 내기 순환을 저절로 바꿔요"
+    const val AUTO_OFF_PARENT = "공조 AUTO를 꺼 주세요.\nAUTO가 풍량, 에어컨, 내기/외기 선택을 저절로 바꿔요"
 
     fun intro(f: Friend) = "안녕, 탐험대장! 나는 ${isName(f.label)}. 오늘 밤 별 축제에 가야 하는데 별빛 기차 칸 곳곳이 고장 났대. " +
         "나랑 같이 문제를 풀어서 기차를 고쳐 보자! 답을 찾으면, 그 답으로 버튼을 어떻게 바꿀지 안전 지킴이에게 알려 줘."
@@ -120,9 +130,9 @@ object Lines {
             bubble = "탐험대장, 벨트를 딸깍!",
             speech = "다음 곳으로 가기 전에 준비! 탐험대장, 벨트를 딸깍! 이미 매고 있다면 버클을 짚고 딸깍 확인!",
             hint = "벨트를 버클에 끝까지 넣으면 딸깍 소리가 나!",
-            pictures = listOf("scene_belt"),
+            // the friend picked, in its own clubhouse, until the story server has drawn it in the child seat
+            pictures = listOf(HOME),
             buttons = emptyList(),
-            answer = "아이가 스스로 매면 확인 버튼",
         )
     }
 
@@ -141,8 +151,7 @@ object Lines {
             speech = spoken(lead, q, p),
             hint = if (writes(hint)) Lines.hint(p, q) else hint,
             pictures = listOf(picture(p)),
-            buttons = listOf(button(p.dial)),
-            answer = answer(p, q),
+            buttons = listOf(CarKey.of(p.dial).label),
             question = q,
         )
     }
@@ -170,38 +179,48 @@ object Lines {
         }
     }
 
-    /** The parent's 정답 보기: what to set, and how the question works out to it. */
-    fun answer(p: Puzzle.Quiz, q: Question): String {
-        val reason = p.kind == QuizKind.REASON
-        val how = when (p.dial) {
-            Dial.FAN -> "풍량 ${p.value}단"
-            Dial.TEMP_UP -> if (reason) "운전석 온도를 퍼즐 시작 때보다 올리기" else "운전석 온도를 퍼즐 시작 때보다 ${p.value}도 올리기"
-            Dial.TEMP_DOWN -> if (reason) "운전석 온도를 퍼즐 시작 때보다 내리기" else "운전석 온도를 퍼즐 시작 때보다 ${p.value}도 내리기"
-            Dial.LIGHTS -> "독서등 모두 ${p.value}개 켜기"
-            Dial.SEAT_HEAT -> "운전석 열선 ${p.value}단"
-            Dial.AC -> if (p.value == 1) "에어컨 켜기" else "에어컨 끄기"
-            Dial.RECIRC -> if (p.value == 1) "내기 순환 켜기" else "내기 순환 끄기 (외기 유입)"
-            Dial.DEFROST -> "앞 유리 성에 제거 켜기"
-            Dial.FAN_UP -> "풍량을 퍼즐 시작 때보다 세게"
-            Dial.FAN_DOWN -> "풍량을 퍼즐 시작 때보다 약하게 (끄지 않기)"
-            Dial.SEAT_HEAT_ON -> "운전석 열선 켜기 (몇 단이든)"
-            Dial.SEAT_HEAT_OFF -> "운전석 열선 끄기"
-            Dial.LIGHT_CHILD -> "뒷자리 독서등 켜기"
-            Dial.LIGHTS_OFF -> "독서등 모두 끄기"
-        }
-        val why = when (p.kind) {
-            QuizKind.MATH -> q.expr.takeIf { it.isNotBlank() }?.let { "${pretty(it)} = ${p.value}" }
-            // the parent may see the word; only the child's screen never does
-            QuizKind.ENGLISH -> englishSum(q.expr)?.let { "$it = ${p.value}" }
-                ?: q.word.takeIf { it.isNotBlank() }?.trim()?.uppercase()?.let {
-                    englishSum(it)?.let { sum -> "$sum = ${p.value}" }
-                        ?: if (it in NUMBER_WORDS) "$it = ${p.value}" else "$it, ${it.length}글자"
+    /**
+     * The parent's 정답 보기, next to the name of the button: what to do with it. An answer that goes up or down counts
+     * [from] where the car was as the puzzle started, and says so, since the parent may have turned it already.
+     */
+    fun todo(p: Puzzle.Quiz, from: Float? = null): String {
+        val start = from?.let(CarKey::degrees)
+        return when (p.dial) {
+            Dial.FAN -> "${p.value}단으로 맞춰 주세요"
+            Dial.TEMP_UP, Dial.TEMP_DOWN -> {
+                val way = if (p.dial == Dial.TEMP_UP) "올려" else "내려"
+                when {
+                    p.kind == QuizKind.REASON -> "운전석 온도를 ${start?.let { "${it}도" } ?: "지금"}보다 $way 주세요"
+                    from == null -> "운전석 온도를 ${p.value}도 $way 주세요"
+                    else -> "운전석 온도를 ${start}도에서 ${CarKey.degrees(p.tempTarget(from))}도로 $way 주세요"
                 }
-            QuizKind.PATTERN -> q.terms.takeIf { it.isNotEmpty() }?.let { "${it.joinToString(", ")} 다음은 ${p.value}" }
-            // nothing to work out: the child finds the function from the trouble
-            QuizKind.REASON -> null
+            }
+            Dial.FAN_UP -> "${start?.let { "${it}단" } ?: "지금"}보다 세게 올려 주세요"
+            Dial.FAN_DOWN -> "${start?.let { "${it}단" } ?: "지금"}보다 약하게 내려 주세요\n끄지는 마세요"
+            Dial.LIGHTS -> "모두 ${p.value}개가 켜지게 해 주세요"
+            Dial.SEAT_HEAT -> "운전석 열선 시트를 ${p.value}단으로 맞춰 주세요"
+            Dial.SEAT_HEAT_ON -> "운전석 열선 시트를 켜 주세요\n몇 단이든 좋아요"
+            Dial.SEAT_HEAT_OFF -> "운전석 열선 시트를 꺼 주세요"
+            Dial.AC -> if (p.value == 1) "켜 주세요" else "꺼 주세요"
+            Dial.RECIRC -> if (p.value == 1) "실내 순환으로 바꿔 주세요" else "외기 유입으로 바꿔 주세요"
+            Dial.DEFROST -> "켜 주세요"
+            Dial.LIGHT_CHILD -> "뒷자리 독서등을 하나 켜 주세요"
+            Dial.LIGHTS_OFF -> "모두 꺼 주세요"
         }
-        return if (why == null) how else "$how ($why)"
+    }
+
+    /** How the question works out to the answer, for the parent; null for a situation, where nothing is worked out. */
+    fun why(p: Puzzle.Quiz, q: Question): String? = when (p.kind) {
+        QuizKind.MATH -> q.expr.takeIf { it.isNotBlank() }?.let { "${pretty(it)} = ${p.value}" }
+        // the parent may see the word; only the child's screen never does
+        QuizKind.ENGLISH -> englishSum(q.expr)?.let { "$it = ${p.value}" }
+            ?: q.word.takeIf { it.isNotBlank() }?.trim()?.uppercase()?.let {
+                englishSum(it)?.let { sum -> "$sum = ${p.value}" }
+                    ?: if (it in NUMBER_WORDS) "$it = ${p.value}" else "$it, ${it.length}글자"
+            }
+        QuizKind.PATTERN -> q.terms.takeIf { it.isNotEmpty() }?.let { "${it.joinToString(", ")} 다음은 ${p.value}" }
+        // nothing to work out: the child finds the function from the trouble
+        QuizKind.REASON -> null
     }
 
     /**
@@ -245,6 +264,9 @@ object Lines {
         .replace("*", " × ").replace("/", " ÷ ").replace("+", " + ").replace("-", " - ")
         .replace(Regex("\\s+"), " ").replace("( ", "(").replace(" )", ")").trim()
 
+    /** The picked friend's own picture: the stage puts the friend's name after it ("home_konyang"). */
+    const val HOME = "home"
+
     /** The same scene with its friend helped, after the puzzle is solved. */
     fun successPicture(p: Puzzle?): String = when (p) {
         is Puzzle.Quiz -> when (picture(p)) {
@@ -258,7 +280,7 @@ object Lines {
             "scene_dust_ok" -> "scene_rooms_ok"
             else -> "scene_dust_ok"
         }
-        Puzzle.BeltMission -> "scene_belt_ok"
+        Puzzle.BeltMission -> HOME
         null -> "ending_bante"
     }
 
@@ -313,17 +335,17 @@ object Lines {
         Dial.SEAT_HEAT_ON -> "안전 지킴이 의자가 차가워졌어. 차 안 공기 말고 의자를 데우게 알맞은 차량 버튼을 찾아 안전 지킴이를 도와줘!"
         Dial.SEAT_HEAT_OFF -> "안전 지킴이 의자가 찐빵처럼 계속 뜨끈해. 의자가 그만 데워지게 알맞은 차량 버튼을 찾아 안전 지킴이를 도와줘!"
         Dial.LIGHT_CHILD -> "그림 지도가 개미만큼 작아서 네 자리에 빛이 더 있어야 잘 보여. 창문은 깨끗해, 알맞은 차량 버튼을 찾아 나를 도와줘!"
-        Dial.LIGHTS_OFF -> "나 반짝 별 스티커를 보고 싶어. 하나만 말고 작은 불이 하나도 안 켜져 있게 알맞은 차량 버튼을 찾아 나를 도와줘!"
+        Dial.LIGHTS_OFF -> "나 반짝 별 스티커를 보고 싶어. 하나만 말고 독서등이 하나도 안 켜져 있게 알맞은 차량 버튼을 찾아 나를 도와줘!"
         Dial.FAN, Dial.LIGHTS, Dial.SEAT_HEAT -> "알맞은 차량 버튼을 찾아 나를 도와줘!"
     }
 
     /** The car instruction after a question asked first, the amount as "그 수": "그 수만큼 온도를 내려 줘!". */
     fun thatMany(d: Dial): String = when (d) {
-        Dial.FAN -> "그 수만큼 바람 세기를 맞춰 줘!"
+        Dial.FAN -> "그 수만큼 풍량을 맞춰 줘!"
         Dial.TEMP_UP -> "그 수만큼 온도를 올려 줘!"
         Dial.TEMP_DOWN -> "그 수만큼 온도를 내려 줘!"
         Dial.LIGHTS -> "켜진 독서등이 모두 그 수만큼 되게 해 줘!"
-        Dial.SEAT_HEAT -> "의자 열선을 그 수와 같은 단으로 맞춰 줘!"
+        Dial.SEAT_HEAT -> "열선 시트를 그 수와 같은 단으로 맞춰 줘!"
         // a situation has no amount
         else -> ""
     }
@@ -337,11 +359,11 @@ object Lines {
 
     /** The car instruction with the amount as a little puzzle: "3, 4, 5 다음 수만큼 온도를 내려 줘!". */
     fun instruction(d: Dial, amount: String): String = when (d) {
-        Dial.FAN -> "바람 세기를 ${amount}단으로 맞춰 줘!"
+        Dial.FAN -> "풍량을 ${amount}단으로 맞춰 줘!"
         Dial.TEMP_UP -> "${amount}만큼 온도를 올려 줘!"
         Dial.TEMP_DOWN -> "${amount}만큼 온도를 내려 줘!"
         Dial.LIGHTS -> "켜진 독서등이 모두 ${amount}개가 되게 해 줘!"
-        Dial.SEAT_HEAT -> "의자 열선을 ${amount}단으로 맞춰 줘!"
+        Dial.SEAT_HEAT -> "열선 시트를 ${amount}단으로 맞춰 줘!"
         // a situation has no amount
         else -> amount
     }
@@ -354,7 +376,7 @@ object Lines {
             Dial.FAN -> "내가 키우는 새싹이 목말라서 축 늘어졌어. 문제를 풀면 바람을 보내 줄 수 있어!"
             Dial.TEMP_DOWN -> "여기가 너무 더워서 내가 땀을 뻘뻘 흘려! 문제를 풀면 시원하게 할 수 있어."
             Dial.TEMP_UP -> "여기가 너무 추워서 내가 덜덜 떨고 있어! 문제를 풀면 조금 따뜻하게 할 수 있어."
-            Dial.LIGHTS -> "여기가 깜깜해서 내가 길을 못 찾고 있어! 문제를 풀면 작은 불을 밝힐 수 있어."
+            Dial.LIGHTS -> "여기가 깜깜해서 내가 길을 못 찾고 있어! 문제를 풀면 독서등을 밝힐 수 있어."
             // the seat heat is the driver's seat
             else -> "안전 지킴이 의자가 얼음처럼 차가워! 문제를 풀면 의자를 따끈하게 데울 수 있어."
         }
@@ -408,15 +430,5 @@ object Lines {
         Dial.DEFROST -> "scene_fog"
         Dial.SEAT_HEAT, Dial.SEAT_HEAT_ON -> "scene_dust_in"
         Dial.SEAT_HEAT_OFF -> "scene_ac_on"
-    }
-
-    private fun button(d: Dial): String = when (d) {
-        Dial.FAN, Dial.FAN_UP, Dial.FAN_DOWN -> "풍량"
-        Dial.TEMP_UP, Dial.TEMP_DOWN -> "운전석 온도"
-        Dial.LIGHTS, Dial.LIGHT_CHILD, Dial.LIGHTS_OFF -> "독서등"
-        Dial.SEAT_HEAT, Dial.SEAT_HEAT_ON, Dial.SEAT_HEAT_OFF -> "시트 열선"
-        Dial.AC -> "에어컨"
-        Dial.RECIRC -> "내기 순환"
-        Dial.DEFROST -> "앞 유리 성에 제거"
     }
 }

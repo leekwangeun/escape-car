@@ -90,7 +90,7 @@ object Guide {
     val SETUP = listOf(
         GuideStep("차를 꼭 정차하고 진행해 주세요", "기어 P, 문 닫기, 운전석 착석, 공조 전원 켜기", listOf(Spot.STATUS), Side.BELOW),
         GuideStep("친구는 아이가 골라요", "하트 5개를 채우면 새로운 친구가 열려요", listOf(Spot.FRIENDS), Side.ABOVE),
-        GuideStep("나이와 시간을 골라요", "난이도와 퍼즐 수가 정해져요", listOf(Spot.AGE, Spot.TIME)),
+        GuideStep("연령과 플레이 시간을 골라요", "난이도와 퍼즐 수가 정해져요", listOf(Spot.AGE, Spot.TIME)),
         GuideStep("소원을 빌면 시작해요", "장소와 이야기 종류를 고르고 소원 빌기를 눌러요", listOf(Spot.WISH, Spot.WISH_BUTTON)),
     )
 
@@ -211,7 +211,7 @@ private fun GuideCard(step: GuideStep, index: Int, count: Int, onSkip: () -> Uni
             StepDots(index, count)
             Spacer(Modifier.weight(1f))
             if (!last) Text(
-                "건너뛰기", fontSize = 20.sp, color = Clay.Muted, fontWeight = FontWeight.Medium,
+                "건너뛰기", fontSize = 23.sp, color = Clay.Sub, fontWeight = FontWeight.Medium,
                 textDecoration = TextDecoration.Underline,
                 modifier = Modifier.clickable(onClick = onSkip).padding(vertical = 8.dp, horizontal = 4.dp),
             )

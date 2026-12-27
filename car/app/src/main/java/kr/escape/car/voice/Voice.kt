@@ -12,6 +12,9 @@ interface Voice {
     /** Says [text] like [say], but [repeat] still repeats the line before it. */
     fun aside(text: String)
 
+    /** Plays [chime] and says [text] after its first notes; anything said or stopped meanwhile takes the line's place. */
+    fun cheer(text: String, chime: Chime) = say(text)
+
     /** 다시 듣기. */
     fun repeat()
 
