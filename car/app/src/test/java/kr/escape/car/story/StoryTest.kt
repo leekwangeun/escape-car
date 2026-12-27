@@ -155,7 +155,7 @@ class StoryTest {
         assertEquals("바람이 필요해!", scene.bubble)
         assertEquals("손가락으로 세어 봐!", scene.hint)
         assertEquals("잠수함 새싹이 시들었어. 조개 2개에 3개를 더하면 몇 개일까? " + Lines.ask(fan, q), scene.speech)
-        assertEquals("풍량 5단 (2 + 3 = 5)", scene.answer)
+        assertEquals("2 + 3 = 5", Lines.why(fan, q))
         assertEquals(base.pictures, scene.pictures)
         assertEquals(base.buttons, scene.buttons)
     }
@@ -170,8 +170,8 @@ class StoryTest {
         assertEquals("앞 유리를 맑게 하는 버튼!", scene.hint)
         // the situation already asks for help with a car button, so the app adds no instruction of its own
         assertEquals("잠수함 창이 흐려졌어. 펭귄 선장의 입김에 앞 유리 안쪽이 뿌예지려고 해. 알맞은 차량 버튼을 찾아 펭귄 선장을 도와줘!", scene.speech)
-        assertEquals("앞 유리 성에 제거 켜기", scene.answer)
-        assertEquals(listOf("앞 유리 성에 제거"), scene.buttons)
+        assertNull(Lines.why(defrost, q))
+        assertEquals(listOf("앞유리 서리 제거"), scene.buttons)
         assertNull(Lines.card(q))
     }
 
@@ -377,7 +377,7 @@ class StoryTest {
         Dial.TEMP_UP to listOf("온도", "히터"), Dial.TEMP_DOWN to listOf("온도", "히터"),
         Dial.FAN_UP to listOf("풍량", "바람 세기"), Dial.FAN_DOWN to listOf("풍량", "바람 세기"),
         Dial.SEAT_HEAT_ON to listOf("열선"), Dial.SEAT_HEAT_OFF to listOf("열선"),
-        Dial.LIGHT_CHILD to listOf("독서등"), Dial.LIGHTS_OFF to listOf("독서등"),
+        Dial.LIGHT_CHILD to listOf("독서등"), Dial.LIGHTS_OFF to emptyList(),
     )
 
     @Test
@@ -402,7 +402,7 @@ class StoryTest {
 
     @Test
     fun noLineUsesAMiddleDot() {
-        val lines = everyQuiz.flatMap { p -> Lines.scene(p).let { listOf(p.title, it.bubble, it.speech, it.hint, it.answer) + it.buttons } } +
+        val lines = everyQuiz.flatMap { p -> Lines.scene(p).let { listOf(p.title, it.bubble, it.speech, it.hint, Lines.todo(p, 22f)) + it.buttons } } +
             listOf(Lines.AUTO_OFF, Lines.AUTO_OFF_PARENT)
         for (line in lines) assertFalse(line, line.contains('·'))
     }
@@ -420,14 +420,14 @@ class StoryTest {
     @Test
     fun theAppsOwnQuestionsAskFirstThenSayTheInstruction() {
         val fan = Lines.question(Puzzle.Quiz(QuizKind.MATH, Dial.FAN, 1))
-        assertEquals("3 빼기 2는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!", fan.text)
+        assertEquals("3 빼기 2는 얼마일까? 그 수만큼 풍량을 맞춰 줘!", fan.text)
         val up = Lines.question(Puzzle.Quiz(QuizKind.MATH, Dial.TEMP_UP, 3))
         val (a, b) = up.expr.split("+").map(String::toInt)
         assertEquals("$a 더하기 $b${if (b == 1) "은" else "는"} 얼마일까? 그 수만큼 온도를 올려 줘!", up.text)
         assertEquals("one은 숫자로 몇일까? 그 수만큼 온도를 내려 줘!", Lines.question(Puzzle.Quiz(QuizKind.ENGLISH, Dial.TEMP_DOWN, 1)).text)
         assertEquals("two는 숫자로 몇일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!", Lines.question(Puzzle.Quiz(QuizKind.ENGLISH, Dial.LIGHTS, 2)).text)
-        assertEquals("seven은 숫자로 몇일까? 그 수만큼 바람 세기를 맞춰 줘!", Lines.question(Puzzle.Quiz(QuizKind.ENGLISH, Dial.FAN, 7)).text)
-        assertEquals("three는 숫자로 몇일까? 의자 열선을 그 수와 같은 단으로 맞춰 줘!", Lines.question(Puzzle.Quiz(QuizKind.ENGLISH, Dial.SEAT_HEAT, 3)).text)
+        assertEquals("seven은 숫자로 몇일까? 그 수만큼 풍량을 맞춰 줘!", Lines.question(Puzzle.Quiz(QuizKind.ENGLISH, Dial.FAN, 7)).text)
+        assertEquals("three는 숫자로 몇일까? 열선 시트를 그 수와 같은 단으로 맞춰 줘!", Lines.question(Puzzle.Quiz(QuizKind.ENGLISH, Dial.SEAT_HEAT, 3)).text)
         // the particle follows the sound: 원은, 투는, 세븐은, 에잇은, 텐은
         val particles = listOf("은", "는", "는", "는", "는", "는", "은", "은", "은", "은")
         Lines.NUMBER_WORDS.take(10).zip(particles).forEach { (w, p) -> assertEquals(w, p, Lines.englishTopic(w)) }
@@ -441,7 +441,7 @@ class StoryTest {
     @Test
     fun aLetterCountsWordIsNeverOnTheChildsScreen() {
         val p = Puzzle.Quiz(QuizKind.ENGLISH, Dial.FAN, 5)
-        val q = Question(QuizKind.ENGLISH, "apple, 사과를 영어로 쓰면 몇 글자일까? 그 수만큼 바람 세기를 맞춰 줘!", word = "APPLE")
+        val q = Question(QuizKind.ENGLISH, "apple, 사과를 영어로 쓰면 몇 글자일까? 그 수만큼 풍량을 맞춰 줘!", word = "APPLE")
         // a bubble or a hint that writes the word gives way to the app's own
         val scene = Lines.quizScene(p, "APPLE이 먹고 싶어!", "새싹이 목말라.", "APPLE은 A부터 시작해!", q)
         assertTrue(Lines.countsLetters(q))
@@ -454,7 +454,7 @@ class StoryTest {
         assertFalse(shown, shown.contains("apple", ignoreCase = true))
         assertTrue(shown, shown.contains("사과를 영어로 쓰면 몇 글자일까?"))
         // the parent's 정답 보기 may show it
-        assertEquals("풍량 5단 (APPLE, 5글자)", scene.answer)
+        assertEquals("APPLE, 5글자", Lines.why(p, q))
         // words that do not write it stay as written
         val kept = Lines.quizScene(p, "새콤달콤!", "", "알파벳을 세어 봐!", q)
         assertEquals("새콤달콤!", kept.bubble)
@@ -466,60 +466,75 @@ class StoryTest {
         val q = Question(QuizKind.REASON, "수달 요리사가 매운 걸 먹고 헥헥, 바람은 나오는데 안 시원하대. 알맞은 차량 버튼을 찾아 수달 요리사를 도와줘!")
         assertEquals("", Lines.ask(ac, q))
         assertEquals("부엌이 시끌벅적해. ${q.text}", Lines.spoken(" 부엌이 시끌벅적해. ", q, ac))
-        assertEquals("에어컨 켜기", Lines.answer(ac, q))
+        assertEquals("켜 주세요", Lines.todo(ac))
+        assertNull(Lines.why(ac, q))
         assertNull(Lines.card(q))
         val scene = Lines.scene(ac, q to "시원한 바람을 떠올려 봐")
         assertEquals("시원한 바람을 떠올려 봐", scene.hint)
-        assertEquals(listOf("에어컨"), scene.buttons)
+        assertEquals(listOf("에어컨 선택"), scene.buttons)
         // the story before it never names the button
         assertFalse(scene.speech.removeSuffix(q.text).contains("에어컨"))
     }
 
     @Test
     fun theParentsAnswerShowsHowTheQuestionWorksOut() {
-        assertEquals("풍량 5단 ((4 × 3) - 7 = 5)", Lines.answer(fan, Question(QuizKind.MATH, "?", expr = "(4*3)-7")))
+        assertEquals("(4 × 3) - 7 = 5", Lines.why(fan, Question(QuizKind.MATH, "?", expr = "(4*3)-7")))
         assertEquals("(4 × 3) - 7 = ?", Lines.card(Question(QuizKind.MATH, "?", expr = "(4*3)-7")))
         val down = Puzzle.Quiz(QuizKind.ENGLISH, Dial.TEMP_DOWN, 3)
-        assertEquals("운전석 온도를 퍼즐 시작 때보다 3도 내리기 (THREE = 3)", Lines.answer(down, Question(QuizKind.ENGLISH, "?", word = "three")))
+        assertEquals("THREE = 3", Lines.why(down, Question(QuizKind.ENGLISH, "?", word = "three")))
         assertEquals("THREE = ?", Lines.card(Question(QuizKind.ENGLISH, "?", word = "three")))
         val four = Puzzle.Quiz(QuizKind.ENGLISH, Dial.LIGHTS, 4)
-        assertEquals("독서등 모두 4개 켜기 (STAR, 4글자)", Lines.answer(four, Question(QuizKind.ENGLISH, "?", word = "star")))
+        assertEquals("STAR, 4글자", Lines.why(four, Question(QuizKind.ENGLISH, "?", word = "star")))
         // the child spells a letter count in their head: the card shows only its Korean meaning
         val star = Question(QuizKind.ENGLISH, "star, 별을 영어로 쓰면 몇 글자일까? 켜진 독서등이 모두 그 수만큼 되게 해 줘!", word = "STAR")
         assertEquals("별 → 영어 몇 글자?", Lines.card(star))
-        assertEquals("독서등 모두 4개 켜기 (STAR, 4글자)", Lines.answer(four, star))
+        assertEquals("STAR, 4글자", Lines.why(four, star))
         assertEquals("영어로 몇 글자?", Lines.card(Question(QuizKind.ENGLISH, "?", word = "star")))
         // a sum of number words may show its words
         val two = Puzzle.Quiz(QuizKind.ENGLISH, Dial.FAN, 2)
-        val sum = Question(QuizKind.ENGLISH, "seven 빼기 five는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!", word = "SEVEN-FIVE")
+        val sum = Question(QuizKind.ENGLISH, "seven 빼기 five는 얼마일까? 그 수만큼 풍량을 맞춰 줘!", word = "SEVEN-FIVE")
         assertEquals("SEVEN - FIVE = ?", Lines.card(sum))
-        assertEquals("풍량 2단 (SEVEN - FIVE = 2)", Lines.answer(two, sum))
+        assertEquals("SEVEN - FIVE = 2", Lines.why(two, sum))
         assertFalse(Lines.countsLetters(sum))
         val pattern = Puzzle.Quiz(QuizKind.PATTERN, Dial.FAN, 8)
-        assertEquals("풍량 8단 (2, 4, 6 다음은 8)", Lines.answer(pattern, Question(QuizKind.PATTERN, "?", terms = listOf(2, 4, 6))))
+        assertEquals("2, 4, 6 다음은 8", Lines.why(pattern, Question(QuizKind.PATTERN, "?", terms = listOf(2, 4, 6))))
         assertEquals("2, 4, 6, ?", Lines.card(Question(QuizKind.PATTERN, "?", terms = listOf(2, 4, 6))))
-        // a question without its parts still says what to set
-        assertEquals("운전석 열선 2단", Lines.answer(Puzzle.Quiz(QuizKind.MATH, Dial.SEAT_HEAT, 2), Question(QuizKind.MATH, "?")))
-        assertEquals("운전석 온도를 퍼즐 시작 때보다 1도 올리기", Lines.answer(Puzzle.Quiz(QuizKind.MATH, Dial.TEMP_UP, 1), Question(QuizKind.MATH, "?")))
-        // a situation says what to do, with nothing to work out
-        val situation = Question(QuizKind.REASON, "?")
-        assertEquals("운전석 온도를 퍼즐 시작 때보다 올리기", Lines.answer(Puzzle.Quiz(QuizKind.REASON, Dial.TEMP_UP, 1), situation))
-        assertEquals("내기 순환 끄기 (외기 유입)", Lines.answer(Puzzle.Quiz(QuizKind.REASON, Dial.RECIRC, 0), situation))
-        assertEquals("뒷자리 독서등 켜기", Lines.answer(Puzzle.Quiz(QuizKind.REASON, Dial.LIGHT_CHILD, 1), situation))
-        assertEquals("풍량을 퍼즐 시작 때보다 약하게 (끄지 않기)", Lines.answer(Puzzle.Quiz(QuizKind.REASON, Dial.FAN_DOWN, 1), situation))
+        // a question without its parts, and a situation, have nothing to show
+        assertNull(Lines.why(Puzzle.Quiz(QuizKind.MATH, Dial.SEAT_HEAT, 2), Question(QuizKind.MATH, "?")))
+        assertNull(Lines.why(Puzzle.Quiz(QuizKind.REASON, Dial.TEMP_UP, 1), Question(QuizKind.REASON, "?")))
+    }
+
+    @Test
+    fun theParentIsToldWhatToDoWithTheButton() {
+        fun quiz(dial: Dial, value: Int, kind: QuizKind = QuizKind.MATH) = Puzzle.Quiz(kind, dial, value)
+        assertEquals("5단으로 맞춰 주세요", Lines.todo(quiz(Dial.FAN, 5)))
+        assertEquals("운전석 열선 시트를 2단으로 맞춰 주세요", Lines.todo(quiz(Dial.SEAT_HEAT, 2)))
+        assertEquals("모두 4개가 켜지게 해 주세요", Lines.todo(quiz(Dial.LIGHTS, 4)))
+        // a temperature counts from where it was as the puzzle started, and stops where the car does
+        assertEquals("운전석 온도를 22도에서 19도로 내려 주세요", Lines.todo(quiz(Dial.TEMP_DOWN, 3), 22f))
+        assertEquals("운전석 온도를 21.5도에서 22.5도로 올려 주세요", Lines.todo(quiz(Dial.TEMP_UP, 1), 21.5f))
+        assertEquals("운전석 온도를 1도 올려 주세요", Lines.todo(quiz(Dial.TEMP_UP, 1)))
+        assertEquals("운전석 온도를 22도보다 올려 주세요", Lines.todo(quiz(Dial.TEMP_UP, 1, QuizKind.REASON), 22f))
+        // any lower fan but off
+        assertEquals("3단보다 약하게 내려 주세요\n끄지는 마세요", Lines.todo(quiz(Dial.FAN_DOWN, 1, QuizKind.REASON), 3f))
+        assertEquals("외기 유입으로 바꿔 주세요", Lines.todo(quiz(Dial.RECIRC, 0, QuizKind.REASON)))
+        assertEquals("뒷자리 독서등을 하나 켜 주세요", Lines.todo(quiz(Dial.LIGHT_CHILD, 1, QuizKind.REASON)))
     }
 
     @Test
     fun everyScenePictureAndItsSolvedPictureShipWithTheApp() {
         val img = File("src/main/assets/img")
         assertTrue(img.absolutePath, img.isDirectory)
-        for (p in everyQuiz + Puzzle.BeltMission) {
+        for (p in everyQuiz) {
             val scene = Lines.scene(p).pictures.single()
             val solved = Lines.successPicture(p)
             assertNotEquals(scene, solved)
             for (name in listOf(scene, solved)) assertTrue(name, File(img, "$name.webp").isFile)
         }
         assertTrue(File(img, Lines.successPicture(null) + ".webp").isFile)
+        // the belt mission shows the friend picked, whoever it is
+        assertEquals(listOf(Lines.HOME, Lines.HOME), Lines.scene(Puzzle.BeltMission).pictures + Lines.successPicture(Puzzle.BeltMission))
+        for (f in Friend.entries) "${Lines.HOME}_${f.name.lowercase()}".let { assertTrue(it, File(img, "$it.webp").isFile) }
     }
 
     // ------------------------------------------------------------ the request

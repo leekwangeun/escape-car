@@ -21,7 +21,10 @@ class PlacesTest {
         var place = ""
         val seen = mutableSetOf<String>()
         repeat(300) {
-            val next = Places.next(place, rnd)
+            val rolled = Places.roll(place, rnd)
+            assertEquals(Places.ROLLED, rolled.toSet().size)
+            assertTrue(place !in rolled)
+            val next = rolled.last()
             assertNotEquals(place, next)
             assertTrue(next in Places.ALL)
             seen += next
@@ -29,6 +32,6 @@ class PlacesTest {
         }
         assertEquals(Places.ALL.toSet(), seen)
         // a place the family typed with spaces around it still counts as that place
-        repeat(50) { assertNotEquals("공룡 섬", Places.next("  공룡 섬 ", rnd)) }
+        repeat(50) { assertTrue("공룡 섬" !in Places.roll("  공룡 섬 ", rnd)) }
     }
 }

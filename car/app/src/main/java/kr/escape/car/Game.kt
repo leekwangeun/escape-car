@@ -18,6 +18,7 @@ import kr.escape.car.engine.Setup
 import kr.escape.car.engine.Snapshot
 import kr.escape.car.engine.StopReason
 import kr.escape.car.engine.WrongJudge
+import kr.escape.car.story.CarKey
 import kr.escape.car.story.FriendIntro
 import kr.escape.car.story.Lines
 import kr.escape.car.story.Progress
@@ -29,6 +30,7 @@ import kr.escape.car.story.Scene
 import kr.escape.car.story.Story
 import kr.escape.car.story.StoryRepo
 import kr.escape.car.story.Wish
+import kr.escape.car.voice.Chime
 import kr.escape.car.voice.Voice
 import kotlin.random.Random
 
@@ -47,11 +49,8 @@ data class GameUi(
     val held: Boolean = false,
     val hintHeard: Boolean = false,
     val recirculationWarning: Boolean = false,
-    /**
-     * Next to the parent's 정답 보기: where a temperature or fan answer counts from (and for a number, where it should
-     * end), or whose reading light it is.
-     */
-    val answerNote: String? = null,
+    /** What the parent's 정답 보기 counts from: the temperature or the fan as the puzzle being played started. */
+    val answerFrom: Float? = null,
     /**
      * The app's own question for each quiz (answer key), drawn from its copy of the bank when the game began, or
      * when a puzzle was swapped as it started.
@@ -60,8 +59,8 @@ data class GameUi(
     val snapshot: Snapshot? = null,
     /** Words from the story server for this episode; null means the app's own [Lines]. */
     val story: Story? = null,
-    /** The friend's hearts after this episode, set when the treasure is found. */
-    val heartsNow: Int? = null,
+    /** The friend whose heart this episode added: back on the setup screen the book shows it filling, once. */
+    val heartWon: Friend? = null,
     /** A rare friend opened from the friend book just now, shown until the next touch. */
     val invited: Friend? = null,
     /** 처음 설정으로: the app is putting the car back right now. */
@@ -87,9 +86,16 @@ data class GameUi(
     val drawing: Int? = null,
     /** What the friend says before that puzzle once it starts (이어 하기's welcome back). */
     val drawingIntro: String? = null,
+    /** The car's buttons this episode's puzzles can need, which the friend shows while the story is written. */
+    val buttons: List<CarKey> = emptyList(),
+    /** The friend is still showing [buttons]: a story that is here already waits for the last one. */
+    val tour: Boolean = false,
 ) {
     val puzzle: Puzzle? get() = puzzles.getOrNull(index)
     val paused: Boolean get() = stopped != null || held
+
+    /** The waiting screen is up: the story is not here yet, or the friend has not shown every button. */
+    val waiting: Boolean get() = phase == Phase.INTRO && (writing || tour)
 
     /** The friend on screen: on the setup screen, while an episode waits to go on, the friend it was played with. */
     fun friendShown(saved: Progress?): Friend = if (phase == Phase.SETUP && saved != null) saved.setup.friend else setup.friend
@@ -103,6 +109,9 @@ data class GameUi(
      */
     val solvedLine: String
         get() = puzzle?.let { scene(it).result }?.takeIf { it.isNotBlank() } ?: Lines.SUCCESS
+
+    /** What the car still has different from how the parent left it. */
+    fun left(now: CarState): List<String> = snapshot?.changes(now).orEmpty()
 }
 
 /**
@@ -137,6 +146,9 @@ class Game(
     private var wrongTold = 0
     private var lastTickMs: Long? = null
     private var recirculationSince: Long? = null
+    /** The car has answered every write of [restore]; what it reports back is still to be seen ([settle]). */
+    private var settling = false
+    private var settlingSince: Long? = null
 
     fun setup(change: (Setup) -> Setup) = _ui.update { it.copy(setup = change(it.setup)) }
 
@@ -150,10 +162,15 @@ class Game(
     fun invite(by: Friend) {
         val rare = book?.invite(by) ?: return
         _ui.update { it.copy(invited = rare) }
-        lumi.say(Lines.invited(rare))
+        lumi.cheer(Lines.invited(rare), Chime.BADGE)
     }
 
-    fun closeInvite() = _ui.update { it.copy(invited = null) }
+    /** The new friend was greeted: it is the one picked now, and nothing more is said about its coming. */
+    fun closeInvite() {
+        val met = _ui.value.invited ?: return
+        lumi.stop()
+        pick(met)
+    }
 
     /** What the planner may ask: the app's copy of the question bank, or without one its own built-in questions. */
     private val questions: Questions = bank?.questions ?: Questions.ANY
@@ -192,7 +209,8 @@ class Game(
         // the youngest child on board sets how hard the app's own questions are
         val youngest = Planner.youngest(setup)
         val own = ui.puzzles.filterIsInstance<Puzzle.Quiz>().mapNotNull { q -> bank?.pick(q, youngest, rnd)?.let { StoryKeys.key(q) to it } }.toMap()
-        _ui.value = ui.copy(own = own)
+        val buttons = if (stories == null) emptyList() else CarKey.asked(youngest, s.devices, questions)
+        _ui.value = ui.copy(own = own, buttons = buttons, tour = buttons.isNotEmpty())
         save()
         lastTickMs = null
         if (stories == null) {
@@ -209,18 +227,29 @@ class Game(
     }
 
     /**
-     * A line from the waiting screen's cards (the friend telling about itself), said only while the story is still
-     * being written, so it never talks over the friend's hello once the story is here.
+     * A line from the waiting screen's cards (the car's buttons, the friend telling about itself), said only while that
+     * screen is up, so it never talks over the friend's hello once the story is here.
      */
-    fun whileWriting(line: String) {
-        val ui = _ui.value
-        if (ui.phase == Phase.INTRO && ui.writing) lumi.say(line)
+    fun whileWaiting(line: String) {
+        if (_ui.value.waiting) lumi.say(line)
     }
 
     /** The waiting screen turned to another card: a line left up to be read (no recording) goes with its card. */
-    fun hushWhileWriting() {
+    fun hushWhileWaiting() {
+        if (_ui.value.waiting) lumi.stop()
+    }
+
+    /** Every button was shown, or the parent skipped the rest: a story that waited for it begins with its hello. */
+    fun endTour() {
         val ui = _ui.value
-        if (ui.phase == Phase.INTRO && ui.writing) lumi.stop()
+        if (!ui.tour) return
+        _ui.update { it.copy(tour = false) }
+        if (ui.phase == Phase.INTRO && !ui.writing) hello()
+    }
+
+    private fun hello() {
+        val ui = _ui.value
+        lumi.say(ui.story?.intro ?: Lines.intro(ui.setup.friend))
     }
 
     /**
@@ -244,8 +273,9 @@ class Game(
     }
 
     /**
-     * The friend's hello once the story is here (the app's own without one), and every line fetched for later. A story
-     * from the shelf brings its own puzzles in place of the planned ones, and the app's own questions follow them.
+     * The friend's hello once the story is here (the app's own without one) and every button was shown ([endTour]), and
+     * every line fetched for later. A story from the shelf brings its own puzzles in place of the planned ones, and the
+     * app's own questions follow them.
      */
     private fun introduce(ready: StoryRepo.Ready?) {
         val story = ready?.story
@@ -261,7 +291,7 @@ class Game(
         story?.let { stories?.follow(it) }
         stories?.let { picturesSettled(it.settled.value) }
         val ui = _ui.value
-        lumi.say(story?.intro ?: Lines.intro(ui.setup.friend))
+        if (!ui.tour) hello()
         lumi.prefetch(lines(ui))
     }
 
@@ -296,7 +326,7 @@ class Game(
         // a temperature or fan answer counts from the car as it is now
         val start = car.value
         // the parent may have changed the car during an earlier puzzle: never start one whose answer already shows
-        var ui = _ui.value
+        var ui = _ui.value.copy(tour = false)
         while (true) {
             val size = ui.puzzles.size
             ui = fitted(ui, index, start)
@@ -321,7 +351,7 @@ class Game(
         // the belt mission reads no car value, so it has no wrong answer
         wrong = quiz?.let { WrongJudge(it, start) }
         _ui.value = ui.copy(
-            phase = Phase.PLAYING, index = index, hintHeard = false, answerNote = quiz?.let { note(it, start) },
+            phase = Phase.PLAYING, index = index, hintHeard = false, answerFrom = quiz?.let { countsFrom(it, start) },
             drawing = null, drawingIntro = null,
         )
         save()
@@ -365,18 +395,12 @@ class Game(
         return ui.copy(puzzles = puzzles, own = if (swap == null || own == null) ui.own else ui.own + (StoryKeys.key(swap) to own))
     }
 
-    /** Where a temperature or fan answer counts from, or which reading lights solve it. */
-    private fun note(q: Puzzle.Quiz, start: CarState): String? = when (q.dial) {
-        Dial.TEMP_UP, Dial.TEMP_DOWN -> start.tempLeft?.let { from ->
-            if (q.kind == QuizKind.REASON) "지금 ${degrees(from)}도보다 ${if (q.dial == Dial.TEMP_UP) "높게" else "낮게"}"
-            else "지금 ${degrees(from)}도에서 ${degrees(q.tempTarget(from))}도로"
-        }
-        Dial.FAN_UP, Dial.FAN_DOWN -> start.fanSpeed?.let { "지금 ${it}단에서" }
-        Dial.LIGHT_CHILD -> "뒷자리 독서등 아무거나"
+    /** Where a temperature or fan answer that goes up or down counts from. */
+    private fun countsFrom(q: Puzzle.Quiz, start: CarState): Float? = when (q.dial) {
+        Dial.TEMP_UP, Dial.TEMP_DOWN -> start.tempLeft
+        Dial.FAN_UP, Dial.FAN_DOWN -> start.fanSpeed?.toFloat()
         else -> null
     }
-
-    private fun degrees(c: Float) = if (c % 1f == 0f) c.toInt().toString() else c.toString()
 
     fun next() {
         val ui = _ui.value
@@ -387,12 +411,13 @@ class Game(
     private fun treasure() {
         val ui = _ui.value
         val friend = ui.setup.friend
+        val before = book?.book?.value?.hearts(friend) ?: 0
         val hearts = book?.played(friend)
-        _ui.update { it.copy(phase = Phase.TREASURE, heartsNow = hearts) }
+        _ui.update { it.copy(phase = Phase.TREASURE, heartWon = friend.takeIf { hearts != null && hearts > before }) }
         // the heart is given: an episode that reached its treasure is not played again
         clearSave()
         val treasure = ui.story?.treasureBadge ?: Lines.TREASURE_BADGE
-        lumi.say(if (hearts == null) treasure else "$treasure ${Lines.CLOSER}")
+        lumi.cheer(if (hearts == null) treasure else "$treasure ${Lines.CLOSER}", Chime.BADGE)
     }
 
     /** 힌트: said aside, so 다시 듣기 after it still repeats the puzzle, not the hint. */
@@ -404,7 +429,9 @@ class Game(
 
     /** 벨트 딸깍 미션: the parent saw the child buckle up (no car signal is read). */
     fun confirmBelt() {
-        if (_ui.value.puzzle == Puzzle.BeltMission && !_ui.value.paused) solved()
+        val ui = _ui.value
+        // a quick second press comes after the puzzle is done
+        if (ui.phase == Phase.PLAYING && ui.puzzle == Puzzle.BeltMission && !ui.paused) solved()
     }
 
     fun hold() {
@@ -470,18 +497,35 @@ class Game(
         val r = restorer ?: return
         if (_ui.value.restoring) return
         if (StopReason.DRIVING in Safety.startBlockers(car.value)) {
-            _ui.update { it.copy(restoreNote = "주차(P)한 뒤 다시 되돌려 주세요") }
+            _ui.update { it.copy(restoreNote = "주차(P)한 뒤 아래 버튼을 눌러 주세요") }
             return
         }
         _ui.update { it.copy(restoring = true, restoreNote = null) }
-        r.restore(target) { _ -> _ui.update { it.copy(restoring = false, restoreTried = true) } }
+        settlingSince = null
+        r.restore(target) { _ -> settling = true }
+    }
+
+    /**
+     * After the writes: the car's own values say whether they took, not its answers. They come a moment late (the fan
+     * direction is read once a second), so the parent is told something is left only after [SETTLE_MS].
+     */
+    private fun settle(nowMs: Long) {
+        if (!settling) return
+        val since = settlingSince ?: nowMs.also { settlingSince = it }
+        if (_ui.value.left(car.value).isNotEmpty() && nowMs - since < SETTLE_MS) return
+        settling = false
+        _ui.update { it.copy(restoring = false, restoreTried = true) }
     }
 
     fun reset() {
         lumi.stop()
+        settling = false
         if (!_ui.value.keepSave) clearSave()
-        _ui.update { GameUi(setup = it.setup) }
+        _ui.update { GameUi(setup = it.setup, heartWon = it.heartWon) }
     }
+
+    /** The friend book has shown the new heart; it is not shown filling again. */
+    fun heartShown() = _ui.update { it.copy(heartWon = null) }
 
     private fun solved() {
         hold = null
@@ -489,7 +533,7 @@ class Game(
         val ui = _ui.value
         _ui.update { it.copy(phase = Phase.SOLVED, stars = it.stars + 1) }
         save()
-        lumi.say(ui.solvedLine)
+        lumi.cheer(ui.solvedLine, Chime.STAR)
     }
 
     // ------------------------------------------------------------ 이어 하기
@@ -570,6 +614,7 @@ class Game(
         val s = car.value
         if (ui.phase !in listOf(Phase.INTRO, Phase.PLAYING, Phase.SOLVED)) {
             lastTickMs = nowMs
+            if (ui.phase == Phase.RESTORE) settle(nowMs)
             return
         }
         val gap = lastTickMs?.let { nowMs - it } ?: 0
@@ -616,5 +661,10 @@ class Game(
         }
         // a wrong answer is told once it has stayed, never over the friend's words; 다시 듣기 still repeats the puzzle
         wrong?.update(s, nowMs, quiet = lumi.speaking.value)?.let { lumi.aside(Lines.wrong(it, wrongTold++)) }
+    }
+
+    companion object {
+        /** How long the car may take to report the last value put back. */
+        const val SETTLE_MS = 2_500L
     }
 }

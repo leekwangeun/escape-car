@@ -9,9 +9,11 @@ import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kr.escape.car.engine.CarRestorer
 import kr.escape.car.engine.CarState
 import kr.escape.car.engine.Device
 import kr.escape.car.engine.Dial
+import kr.escape.car.engine.Friend
 import kr.escape.car.engine.FriendBook
 import kr.escape.car.engine.Gear
 import kr.escape.car.engine.Planner
@@ -21,6 +23,7 @@ import kr.escape.car.engine.Seat
 import kr.escape.car.engine.Setup
 import kr.escape.car.engine.Snapshot
 import kr.escape.car.engine.StopReason
+import kr.escape.car.story.CarKey
 import kr.escape.car.story.Fetched
 import kr.escape.car.story.Lines
 import kr.escape.car.story.Progress
@@ -31,6 +34,7 @@ import kr.escape.car.story.StoryKeys
 import kr.escape.car.story.StoryRepo
 import kr.escape.car.story.Wish
 import kr.escape.car.story.WishRejected
+import kr.escape.car.voice.Chime
 import kr.escape.car.voice.Voice
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -60,6 +64,11 @@ class GameTest {
         }
         override fun aside(text: String) {
             said += text
+        }
+        val chimes = mutableListOf<Chime>()
+        override fun cheer(text: String, chime: Chime) {
+            chimes += chime
+            say(text)
         }
         override fun repeat() {
             last?.let { said += it }
@@ -132,6 +141,81 @@ class GameTest {
     }
 
     @Test
+    fun aRightAnswerAndTheEndEachPlayTheirChimeOnce() {
+        saved(listOf(Puzzle.BeltMission), next = 0)
+        val g = game()
+        g.continueSaved()
+        assertEquals(emptyList<Chime>(), voice.chimes)
+        val praise = g.ui.value.solvedLine
+        g.confirmBelt()
+        // a second press on the same puzzle is not a second star
+        g.confirmBelt()
+        assertEquals(listOf(Chime.STAR), voice.chimes)
+        assertEquals(praise, voice.said.last())
+        g.next()
+        assertEquals(Phase.TREASURE, g.ui.value.phase)
+        assertEquals(listOf(Chime.STAR, Chime.BADGE), voice.chimes)
+    }
+
+    /** A whole episode of one puzzle, and back to the setup screen. */
+    private fun playThrough(): Game {
+        saved(listOf(Puzzle.BeltMission), next = 0)
+        return game().apply {
+            continueSaved()
+            confirmBelt()
+            next()
+            finish()
+            reset()
+        }
+    }
+
+    @Test
+    fun theHeartAnEpisodeGaveIsShownFillingOnceOnTheSetupScreen() {
+        val g = playThrough()
+        assertEquals(Phase.SETUP, g.ui.value.phase)
+        assertEquals(g.ui.value.setup.friend, g.ui.value.heartWon)
+        g.heartShown()
+        assertNull(g.ui.value.heartWon)
+        g.reset()
+        assertNull(g.ui.value.heartWon)
+    }
+
+    @Test
+    fun aFriendWithAllItsHeartsHasNoneToFill() {
+        val friend = playThrough().ui.value.setup.friend
+        repeat(Friend.MAX_HEARTS) { FriendBook(tmp.root.resolve("book")).played(friend) }
+        assertNull(playThrough().ui.value.heartWon)
+    }
+
+    @Test
+    fun aNewFriendComesWithItsSoundAndIsThePickedOneOnceGreeted() {
+        repeat(Friend.MAX_HEARTS) { FriendBook(tmp.root.resolve("book")).played(Friend.POTTO) }
+        val g = game()
+        g.pick(Friend.POTTO)
+        g.invite(Friend.POTTO)
+        assertEquals(Friend.IO, g.ui.value.invited)
+        assertEquals(Friend.POTTO, g.ui.value.setup.friend)
+        assertEquals(listOf(Chime.BADGE), voice.chimes)
+        g.closeInvite()
+        assertNull(g.ui.value.invited)
+        assertEquals(Friend.IO, g.ui.value.setup.friend)
+        // greeted twice (a second touch on the button) changes nothing
+        g.pick(Friend.POTTO)
+        g.closeInvite()
+        assertEquals(Friend.POTTO, g.ui.value.setup.friend)
+    }
+
+    @Test
+    fun anEpisodeEndedEarlyGivesNoHeart() {
+        saved(listOf(quiz, Puzzle.BeltMission), next = 0)
+        val g = game()
+        g.continueSaved()
+        g.finish()
+        g.reset()
+        assertNull(g.ui.value.heartWon)
+    }
+
+    @Test
     fun solvingAContinuedPuzzleSavesTheNextOneAndTheStar() {
         saved(listOf(Puzzle.BeltMission, quiz), next = 0)
         val g = game()
@@ -197,6 +281,61 @@ class GameTest {
         assertEquals(Phase.RESTORE, ui.phase)
         assertEquals(ui.snapshot!!.changes(car.value), ui.restoreItems)
         assertTrue(ui.restoreItems.single().startsWith("풍량"))
+    }
+
+    /** A car that answers every write at once; whether its values change is up to the test. */
+    private fun ending(change: (CarState) -> CarState): Game {
+        saved(listOf(quiz, Puzzle.BeltMission), next = 0)
+        val g = Game(car, voice, progress = store, rnd = Random(0), restorer = object : CarRestorer {
+            override fun restore(target: Snapshot, done: (failed: List<String>) -> Unit) = done(emptyList())
+        })
+        g.continueSaved()
+        car.value = change(car.value)
+        g.finish()
+        return g
+    }
+
+    private fun Game.bubble() = ui.value.let { Lines.puttingBack(it.restoring, it.restoreTried, it.left(car.value).isNotEmpty()) }
+
+    @Test
+    fun aSeatStillHeatedIsNeverCalledDoneThoughTheCarSaidYes() {
+        val g = ending { it.copy(seatHeat = 2) }
+        g.tick(0)
+        g.tick(Game.SETTLE_MS - 1)
+        // the car may only be late: nothing is called left over yet
+        assertTrue(g.ui.value.restoring)
+        g.tick(Game.SETTLE_MS)
+        assertFalse(g.ui.value.restoring)
+        assertTrue(g.ui.value.restoreTried)
+        assertEquals(listOf("운전석 열선 시트 끄기"), g.ui.value.left(car.value))
+        assertFalse(g.bubble().contains("정리 끝"))
+        // the parent turns it off by hand
+        car.value = car.value.copy(seatHeat = 0)
+        assertTrue(g.bubble().contains("정리 끝"))
+    }
+
+    @Test
+    fun aValueReportedLateIsNotCalledLeftOver() {
+        val g = ending { it.copy(fanSpeed = 6) }
+        g.tick(0)
+        assertTrue(g.ui.value.restoring)
+        car.value = car.value.copy(fanSpeed = 3)
+        g.tick(1_000)
+        assertFalse(g.ui.value.restoring)
+        assertTrue(g.bubble().contains("정리 끝"))
+    }
+
+    @Test
+    fun puttingBackAgainWaitsForTheCarAgain() {
+        val g = ending { it.copy(seatHeat = 2) }
+        g.tick(0)
+        g.tick(Game.SETTLE_MS)
+        g.restore()
+        g.tick(60_000)
+        assertTrue(g.ui.value.restoring)
+        car.value = car.value.copy(seatHeat = 0)
+        g.tick(60_100)
+        assertFalse(g.ui.value.restoring)
     }
 
     @Test
@@ -422,6 +561,7 @@ class GameTest {
         assertEquals(listOf(Lines.AUTO_OFF), voice.said)
         advanceUntilIdle()
         g.storyDone(repo.status.value)
+        g.endTour()
         assertFalse(g.ui.value.writing)
         assertEquals(written, g.ui.value.story)
         assertEquals("안녕, 나는 반테야!", voice.said.last())
@@ -524,6 +664,7 @@ class GameTest {
         g.begin()
         advanceUntilIdle()
         g.storyDone(repo.status.value)
+        g.endTour()
         assertEquals(Phase.INTRO, g.ui.value.phase)
         assertFalse(g.ui.value.writing)
         assertNull(g.ui.value.story)
@@ -652,5 +793,50 @@ class GameTest {
         advanceUntilIdle()
         g.storyDone(repo.status.value)
         assertFalse(Lines.WISH_REJECTED in voice.said)
+    }
+
+    @Test
+    fun aStoryHereBeforeTheLastButtonWaitsForItThenTheFriendSaysHello() = runTest {
+        val (g, repo) = gameWith(Server { written })
+        g.setup { it.copy(wish = "구름 위 놀이공원에서 펼쳐지는 보물찾기 이야기") }
+        g.begin()
+        assertEquals(CarKey.entries, g.ui.value.buttons)
+        // fetched ahead, so each button's line plays as its turn comes
+        assertTrue(CarKey.entries.all { it.line in voice.prefetched })
+        advanceUntilIdle()
+        g.storyDone(repo.status.value)
+        assertFalse(g.ui.value.writing)
+        assertTrue(g.ui.value.waiting)
+        g.whileWaiting(CarKey.DEFROST.line)
+        assertEquals(CarKey.DEFROST.line, voice.said.last())
+        g.endTour()
+        assertFalse(g.ui.value.waiting)
+        assertEquals(written.intro, voice.said.last())
+        // over once: nothing of the waiting screen is said any more, and hello is not said again
+        g.endTour()
+        g.whileWaiting(CarKey.FAN.line)
+        assertEquals(1, voice.said.count { it == written.intro })
+        assertEquals(written.intro, voice.said.last())
+    }
+
+    @Test
+    fun aStoryStillBeingWrittenAfterTheLastButtonSaysHelloAsItComes() = runTest {
+        val (g, repo) = gameWith(Server { written })
+        g.setup { it.copy(wish = "구름 위 놀이공원에서 펼쳐지는 보물찾기 이야기") }
+        g.begin()
+        g.endTour()
+        assertTrue(g.ui.value.waiting)
+        assertEquals(listOf(Lines.AUTO_OFF), voice.said)
+        advanceUntilIdle()
+        g.storyDone(repo.status.value)
+        assertFalse(g.ui.value.waiting)
+        assertEquals(written.intro, voice.said.last())
+    }
+
+    @Test
+    fun duringASituationTheFriendOnlyTellsTheStory() {
+        saved(listOf(defrost), next = 0)
+        Game(car, voice, progress = store, rnd = Random(0)).continueSaved()
+        assertTrue(voice.said.none { line -> CarKey.entries.any { it.label in line } })
     }
 }

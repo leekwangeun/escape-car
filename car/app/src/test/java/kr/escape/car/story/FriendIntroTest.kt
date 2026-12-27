@@ -12,26 +12,37 @@ import java.io.File
 class FriendIntroTest {
     @Test
     fun aNewFriendShowsItselfItsHeartsAndTheRareFriendsToMeet() {
-        val cards = FriendIntro.cards(Friend.PAPPI, Book())
+        val cards = FriendIntro.cards(Friend.PAPPI, Book(), emptyList())
         assertEquals(FriendIntro.Card.Me(Friend.PAPPI), cards[0])
         assertEquals(FriendIntro.Card.Hearts(Friend.PAPPI, 0, canMeet = true), cards[1])
         assertEquals(FriendIntro.Card.Mystery(Friend.RARE), cards[2])
-        assertEquals(FriendIntro.HEARTS, cards[1].line)
+        assertEquals(listOf(FriendIntro.HEARTS), cards[1].lines)
+    }
+
+    @Test
+    fun theCarsButtonsComeFirstEachWithItsOwnLine() {
+        val card = FriendIntro.cards(Friend.PAPPI, Book(), CarKey.entries)[0] as FriendIntro.Card.Buttons
+        assertEquals(CarKey.entries.size + 1, card.lines.size)
+        assertEquals(null, card.at(0))
+        for ((i, key) in CarKey.entries.withIndex()) {
+            assertEquals(key, card.at(i + 1))
+            assertEquals(key.line, card.lines[i + 1])
+        }
     }
 
     @Test
     fun aFriendThatOpenedItsRareFriendNoLongerPromisesOne() {
         val book = Book(hearts = mapOf(Friend.BANTE to 5), opened = mapOf(Friend.IO to Friend.BANTE))
-        val hearts = FriendIntro.cards(Friend.BANTE, book)[1] as FriendIntro.Card.Hearts
+        val hearts = FriendIntro.cards(Friend.BANTE, book, emptyList())[1] as FriendIntro.Card.Hearts
         assertFalse(hearts.canMeet)
-        assertEquals(null, hearts.line)
-        assertEquals(FriendIntro.Card.Mystery(listOf(Friend.SSOLRANG, Friend.CASPIN)), FriendIntro.cards(Friend.BANTE, book)[2])
+        assertEquals(emptyList<String>(), hearts.lines)
+        assertEquals(FriendIntro.Card.Mystery(listOf(Friend.SSOLRANG, Friend.CASPIN)), FriendIntro.cards(Friend.BANTE, book, emptyList())[2])
     }
 
     @Test
     fun withEveryRareFriendOpenThereIsNoMysteryCard() {
         val book = Book(opened = mapOf(Friend.IO to Friend.BANTE, Friend.SSOLRANG to Friend.RIA, Friend.CASPIN to Friend.POTTO))
-        val cards = FriendIntro.cards(Friend.CASPIN, book)
+        val cards = FriendIntro.cards(Friend.CASPIN, book, emptyList())
         assertEquals(2, cards.size)
         assertFalse((cards[1] as FriendIntro.Card.Hearts).canMeet)
     }
@@ -52,10 +63,11 @@ class FriendIntroTest {
     }
 
     @Test
-    fun everyCardLineShipsRecordedAndNothingElseDoes() {
+    fun everyLineOfTheCardsShipsRecordedAndNothingElseDoes() {
         val names = FriendIntro.RECORDINGS.keys.map { "$it.wav" }.toSet()
         val shipped = File("src/main/assets/voice").listFiles().orEmpty().map { it.name }.toSet()
         assertEquals(names, shipped)
-        assertEquals(FriendIntro.ALL.toSet(), FriendIntro.RECORDINGS.values.toSet())
+        val said = Friend.entries.flatMap { FriendIntro.cards(it, Book(), CarKey.entries) }.flatMap { it.lines }.toSet()
+        assertEquals(said, FriendIntro.ALL.toSet())
     }
 }

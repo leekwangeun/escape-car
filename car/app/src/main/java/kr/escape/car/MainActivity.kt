@@ -4,12 +4,34 @@ import android.os.Bundle
 import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.EaseOutCubic
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalContext
 import androidx.activity.viewModels
@@ -37,6 +59,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -58,6 +81,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -69,8 +93,10 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Brush
@@ -78,9 +104,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.Image
+import androidx.compose.ui.unit.LayoutDirection
+import kotlinx.coroutines.launch
 import kr.escape.car.ui.rememberAsset
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -91,6 +120,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
@@ -105,8 +135,10 @@ import kr.escape.car.engine.Book
 import kr.escape.car.engine.Gear
 import kr.escape.car.engine.Planner
 import kr.escape.car.engine.Puzzle
+import kr.escape.car.engine.QuizKind
 import kr.escape.car.engine.Safety
 import kr.escape.car.engine.StopReason
+import kr.escape.car.story.CarKey
 import kr.escape.car.story.FriendIntro
 import kr.escape.car.story.Lines
 import kr.escape.car.story.Places
@@ -115,7 +147,9 @@ import kr.escape.car.story.Question
 import kr.escape.car.story.Story
 import kr.escape.car.story.StoryRepo
 import kr.escape.car.story.Wish
+import kr.escape.car.ui.Act
 import kr.escape.car.ui.AssetImage
+import kr.escape.car.ui.BEAD_STAR
 import kr.escape.car.ui.BodyText
 import kr.escape.car.ui.CheckLabel
 import kr.escape.car.ui.ChoiceTile
@@ -124,20 +158,38 @@ import kr.escape.car.ui.ClayButton
 import kr.escape.car.ui.ClayGlyph
 import kr.escape.car.ui.ClayIcon
 import kr.escape.car.ui.ClayStyle
+import kr.escape.car.ui.Dice
+import kr.escape.car.ui.DiceView
 import kr.escape.car.ui.Fonts
 import kr.escape.car.ui.keepWords
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.runtime.key
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.Constraints
 import kr.escape.car.ui.FriendFace
+import kr.escape.car.ui.FriendWave
+import kr.escape.car.ui.HeartShow
 import kr.escape.car.ui.Hearts
+import kr.escape.car.ui.KeyFace
 import kr.escape.car.ui.KidText
+import kr.escape.car.ui.LightReveal
+import kr.escape.car.ui.MeetMedal
+import kr.escape.car.ui.MeetShow
+import kr.escape.car.ui.Show
+import kr.escape.car.ui.ShowOverlay
+import kr.escape.car.ui.ShowSpots
+import kr.escape.car.ui.StarShow
+import kr.escape.car.ui.beadSpot
+import kr.escape.car.ui.goesTo
+import kr.escape.car.ui.rememberSheets
+import kr.escape.car.ui.spot
+import kr.escape.car.ui.stageSpot
 import kr.escape.car.ui.Portrait
 import kr.escape.car.ui.StatusChip
-import kr.escape.car.ui.starPath
 import kr.escape.car.voice.Lumi
 import kr.escape.car.voice.Said
 import kr.escape.car.voice.Subtitles
@@ -222,6 +274,33 @@ private fun App(game: Game, source: VehicleSource, lumi: Lumi, stories: StoryRep
         else -> null
     }
     val spots = remember { GuideSpots() }
+    // a right answer, the end of the episode, the heart it gave and a new friend are shown moving, once, as they happen:
+    // never again when the screen is rebuilt on them
+    val last = remember { arrayOf(ui.phase) }
+    val met = remember { arrayOf(ui.invited) }
+    val act = remember(ui.phase, ui.index, ui.heartWon, ui.invited) {
+        val from = last[0]
+        last[0] = ui.phase
+        val before = met[0]
+        met[0] = ui.invited
+        when {
+            from == Phase.PLAYING && ui.phase == Phase.SOLVED -> Act(Show.STAR)
+            from != Phase.TREASURE && ui.phase == Phase.TREASURE -> Act(Show.BADGE)
+            ui.phase == Phase.SETUP && ui.invited != null -> if (before == null) Act(Show.MEET) else null
+            ui.phase == Phase.SETUP && ui.heartWon != null && saved == null -> Act(Show.HEART)
+            else -> null
+        }
+    }
+    LaunchedEffect(act) {
+        try {
+            act?.play()
+        } finally {
+            // cut short by the next episode, it is not shown again after that one
+            if (act?.show == Show.HEART) game.heartShown()
+        }
+    }
+    val sheets = rememberSheets(ui.phase in listOf(Phase.INTRO, Phase.PLAYING, Phase.SOLVED, Phase.TREASURE))
+    val places = remember { ShowSpots() }
     // the parts of the screen the guide points at report where they are only while it is open
     CompositionLocalProvider(LocalGuideSpots provides spots.takeIf { guide != null }) {
         BoxWithConstraints(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Clay.NightTop, Clay.NightBottom)))) {
@@ -233,18 +312,18 @@ private fun App(game: Game, source: VehicleSource, lumi: Lumi, stories: StoryRep
                 )
             }
             Column(Modifier.fillMaxSize().padding(start = 40.dp, end = 40.dp, top = 28.dp, bottom = if (waits.isEmpty()) 36.dp else 20.dp)) {
-                Header(ui, car, ui.friendShown(saved))
+                Header(ui, car, ui.friendShown(saved), act, places)
                 Spacer(Modifier.height(24.dp))
                 if (portrait) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(24.dp)) {
-                        KidStage(game, ui, friends, speaking, shown, said, view, draft, Modifier.weight(1f).fillMaxWidth())
-                        ParentPanel(game, ui, car, speaking, lumi, view, subs, draft, Modifier.fillMaxWidth())
+                        KidStage(game, ui, car, friends, speaking, shown, said, view, draft, guide != null, act, places, Modifier.weight(1f).fillMaxWidth().stageSpot(places))
+                        ParentPanel(game, ui, car, speaking, lumi, view, subs, draft, act, Modifier.fillMaxWidth().quietFor(act, .4f))
                     }
                 } else {
                     Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
                         val panelWidth = if (ui.phase == Phase.SETUP) 680.dp else 500.dp
-                        ParentPanel(game, ui, car, speaking, lumi, view, subs, draft, Modifier.width(panelWidth).fillMaxHeight())
-                        KidStage(game, ui, friends, speaking, shown, said, view, draft, Modifier.weight(1f).fillMaxHeight())
+                        ParentPanel(game, ui, car, speaking, lumi, view, subs, draft, act, Modifier.width(panelWidth).fillMaxHeight().quietFor(act, .4f))
+                        KidStage(game, ui, car, friends, speaking, shown, said, view, draft, guide != null, act, places, Modifier.weight(1f).fillMaxHeight().stageSpot(places))
                     }
                 }
                 if (waits.isNotEmpty()) {
@@ -252,6 +331,7 @@ private fun App(game: Game, source: VehicleSource, lumi: Lumi, stories: StoryRep
                     WaitBanner(waits)
                 }
             }
+            ShowOverlay(act, sheets, places, ui.stars, ui.friendShown(saved))
             if (ui.paused && ui.phase in listOf(Phase.INTRO, Phase.PLAYING, Phase.SOLVED)) PauseOverlay(game, ui)
             if (guide != null) GuideOverlay(guide, spots) { skipped ->
                 // 건너뛰기 on the setup screen skips the part on the episode's first screen too
@@ -270,16 +350,18 @@ private fun App(game: Game, source: VehicleSource, lumi: Lumi, stories: StoryRep
 // ---------------------------------------------------------------- header
 
 @Composable
-private fun Header(ui: GameUi, car: CarState, friend: Friend) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+private fun Header(ui: GameUi, car: CarState, friend: Friend, act: Act?, places: ShowSpots) {
+    // as tall as the beads all the time, so the cards below stay where they are as an episode starts and ends
+    Row(Modifier.height(76.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         FriendFace(friend.picture, friend.label, 64.dp, ringWidth = 0.dp)
         KidText("차근차근 탐험단", 42.sp, color = Clay.Cream)
-        Row(Modifier.guideSpot(Spot.STATUS), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        // a little apart from the name, so the guide's ring around them does not touch it
+        Row(Modifier.padding(start = 10.dp).guideSpot(Spot.STATUS), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             StatusChip("주차 중", car.gear == Gear.PARK && !car.uxRestricted)
             StatusChip("운전석 보호자", car.driverSeated == true)
         }
         Spacer(Modifier.weight(1f))
-        if (ui.puzzles.isNotEmpty() && ui.phase !in listOf(Phase.SETUP, Phase.RESTORE)) ProgressBeads(ui)
+        if (ui.puzzles.isNotEmpty() && ui.phase !in listOf(Phase.SETUP, Phase.RESTORE)) ProgressBeads(ui, act, places)
     }
 }
 
@@ -302,24 +384,35 @@ private fun WaitBanner(lines: List<String>) {
     }
 }
 
-/** One bead per puzzle (mint star solved, sun ring now, dashed next) and the treasure at the end. */
+/** The stars that are in their places: the one just won only once it has landed. */
+private fun GameUi.starsIn(act: Act?) = if (act?.show == Show.STAR && !act.landed) stars - 1 else stars
+
+/**
+ * One bead per puzzle (its star once solved, sun ring now, dashed next) and the treasure at the end. The star just won
+ * and the badge come here through the air ([act]): their beads fill as they arrive.
+ */
 @Composable
-private fun ProgressBeads(ui: GameUi) {
+private fun ProgressBeads(ui: GameUi, act: Act?, places: ShowSpots) {
+    val flying = act != null && !act.landed
+    val stars = ui.starsIn(act)
     Row(
         Modifier.clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.08f)).padding(horizontal = 18.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         for (i in ui.puzzles.indices) {
-            val done = i < ui.stars
-            val now = !done && i == ui.stars && ui.phase != Phase.TREASURE
-            Canvas(Modifier.size(52.dp)) {
+            val done = i < stars
+            val now = !done && i == stars && ui.phase != Phase.TREASURE
+            if (done) Box(Modifier.size(52.dp).beadSpot(places, i), contentAlignment = Alignment.Center) {
+                val landing = act?.takeIf { it.show == Show.STAR && it.running && i == ui.stars - 1 }
+                AssetImage("bead_star", Modifier.requiredSize(BEAD_STAR).graphicsLayer {
+                    val scale = landing?.let { StarShow.bump(it.ms) } ?: 1f
+                    scaleX = scale
+                    scaleY = scale
+                }, scale = ContentScale.Fit)
+            } else Canvas(Modifier.size(52.dp).beadSpot(places, i)) {
                 val r = size.minDimension / 2
                 when {
-                    done -> {
-                        drawCircle(Clay.Mint, r)
-                        drawPath(starPath(r, r, r * 0.55f, r * 0.24f), Color.White)
-                    }
                     now -> {
                         drawCircle(Clay.Sun.copy(alpha = 0.2f), r)
                         drawCircle(Clay.Sun, r - 2.dp.toPx(), style = Stroke(3.dp.toPx()))
@@ -332,22 +425,25 @@ private fun ProgressBeads(ui: GameUi) {
                 }
             }
         }
-        val treasure = ui.phase == Phase.TREASURE
-        Box(
-            Modifier.size(52.dp).clip(CircleShape).background(if (treasure) Clay.Sun else Color.White.copy(alpha = 0.12f)),
+        if (ui.phase == Phase.TREASURE && !flying) AssetImage("bead_badge", Modifier.size(52.dp), scale = ContentScale.Fit)
+        else Box(
+            Modifier.size(52.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center,
-        ) { ClayGlyph(ClayIcon.GIFT, if (treasure) Clay.Ink else Clay.Sun, Modifier.size(30.dp)) }
+        ) { ClayGlyph(ClayIcon.GIFT, Clay.Sun, Modifier.size(30.dp)) }
     }
 }
 
 // ---------------------------------------------------------------- parent panel
+
+/** Between the parts of the parent's card. */
+private val CARD_GAP = 18.dp
 
 @Composable
 private fun PanelCard(modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
     val shape = RoundedCornerShape(44.dp)
     Column(
         modifier.shadow(24.dp, shape, ambientColor = Color.Black, spotColor = Color.Black).clip(shape).background(Clay.Cream).padding(36.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp),
+        verticalArrangement = Arrangement.spacedBy(CARD_GAP),
         content = content,
     )
 }
@@ -356,11 +452,11 @@ private fun PanelCard(modifier: Modifier, content: @Composable ColumnScope.() ->
 private fun PanelTitle(text: String, size: Int = 52) = KidText(text, size.sp)
 
 @Composable
-private fun FieldLabel(text: String) = BodyText(text, size = 20.sp, weight = FontWeight.Medium)
+private fun FieldLabel(text: String) = BodyText(text, size = 24.sp, weight = FontWeight.Medium)
 
 /**
  * The part of a panel between its title and its bottom buttons. It takes the room that is left and scrolls when
- * there is more (a long restore list, a notice plus three car buttons), so 멈춤 and the main button never get squeezed.
+ * there is more (a long restore list, a notice plus a car button and its answer), so 멈춤 and the main button never get squeezed.
  */
 @Composable
 private fun ColumnScope.Middle(gap: Dp = 18.dp, content: @Composable ColumnScope.() -> Unit) {
@@ -372,9 +468,8 @@ private fun ColumnScope.Middle(gap: Dp = 18.dp, content: @Composable ColumnScope
 }
 
 /**
- * Like [Middle] for the setup card: its groups [gap] apart, and the room left over shared out evenly between them, up
- * to [extra] more each, so the card neither ends in a gap above 소원 빌기 nor spreads apart; it still scrolls when
- * there is too little room.
+ * Like [Middle] for the setup card: its groups [gap] apart, and the room left over shared out evenly between them,
+ * above the first and below the last, up to [extra] more each; it still scrolls when there is too little room.
  */
 @Composable
 private fun ColumnScope.EvenMiddle(gap: Dp, extra: Dp, content: @Composable ColumnScope.() -> Unit) {
@@ -385,9 +480,11 @@ private fun ColumnScope.EvenMiddle(gap: Dp, extra: Dp, content: @Composable Colu
                 override val spacing = gap
 
                 override fun Density.arrange(totalSize: Int, sizes: IntArray, outPositions: IntArray) {
-                    val more = if (sizes.size > 1) ((totalSize - sizes.sum()) / (sizes.size - 1) - gap.roundToPx()) else 0
-                    val each = gap.roundToPx() + more.coerceIn(0, extra.roundToPx())
-                    var y = 0
+                    // the card's own gap above and below this part counts as part of the room there
+                    val room = totalSize - sizes.sum()
+                    val even = (room + 2 * CARD_GAP.roundToPx()) / (sizes.size + 1)
+                    val each = even.coerceIn(gap.roundToPx(), (gap + extra).roundToPx())
+                    var y = ((room - each * (sizes.size - 1)) / 2).coerceAtLeast(0)
                     sizes.forEachIndexed { i, s ->
                         outPositions[i] = y
                         y += s + each
@@ -403,7 +500,7 @@ private fun ColumnScope.EvenMiddle(gap: Dp, extra: Dp, content: @Composable Colu
 @Composable
 private fun SetupRow(label: String, modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        SetupLabel(label, Modifier.width(150.dp))
+        SetupLabel(label, Modifier.width(156.dp))
         content()
     }
 }
@@ -411,7 +508,7 @@ private fun SetupRow(label: String, modifier: Modifier = Modifier, content: @Com
 /** A step's name on the setup card, bold and dark. Set in the plain font: the round one spaces "함께" apart. */
 @Composable
 private fun SetupLabel(text: String, modifier: Modifier = Modifier) =
-    BodyText(text, modifier, size = 22.sp, color = Clay.Ink, weight = FontWeight.Bold)
+    BodyText(text, modifier, size = 24.sp, color = Clay.Ink, weight = FontWeight.Bold)
 
 @Composable
 private fun ParentPanel(
@@ -423,6 +520,7 @@ private fun ParentPanel(
     view: StoryView,
     subs: Subs,
     draft: WishDraft,
+    act: Act?,
     modifier: Modifier,
 ) {
     when (ui.phase) {
@@ -434,74 +532,86 @@ private fun ParentPanel(
         }
         Phase.INTRO -> PanelCard(modifier) {
             PanelTitle(ui.story?.title ?: "오늘의 이야기")
-            BodyText(if (ui.story != null) "이야기는 AI가 만들었어요. 정답은 규칙 엔진이 정해요" else "정답은 규칙 엔진이 정해요")
+            when {
+                ui.tour -> "친구가 버튼을 알려 주면\n차에서 진짜 버튼을 손으로 짚어 주세요"
+                ui.story != null -> "이야기는 AI가 만들었어요"
+                ui.writing -> "이야기가 다 되면 바로 시작할 수 있어요"
+                else -> null
+            }?.let { BodyText(it, balanced = true) }
             Notice(Lines.AUTO_OFF_PARENT)
             Middle {
                 Column(Modifier.guideSpot(Spot.PUZZLES), verticalArrangement = Arrangement.spacedBy(18.dp)) {
                     FieldLabel("오늘의 퍼즐")
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        // only what kind each puzzle is: its title would give the answer away
-                        ui.puzzles.forEachIndexed { i, p -> PuzzleRow(i + 1, p.category, first = i == 0) }
-                    }
+                    PuzzleList(ui.puzzles, solved = ui.stars)
                 }
             }
             ReportRow(game, ui)
             SafetyLine(ui, car, Modifier.guideSpot(Spot.SAFETY))
-            // the story is written while the parent gets the car ready here; 탐험 시작 waits for it
+            // the story is written while the parent gets the car ready here; 탐험 시작 waits for it. One that is here
+            // before the friend has shown every button waits for that, unless the parent skips the rest
             ClayButton(
-                if (ui.writing) "이야기를 쓰고 있어요 · ${view.waited}초" else "탐험 시작", ClayStyle.SUN, Modifier.fillMaxWidth().guideSpot(Spot.START),
+                when {
+                    ui.writing -> "이야기를 쓰고 있어요 (${view.waited}초)"
+                    ui.tour -> "버튼 소개 건너뛰기"
+                    else -> "탐험 시작"
+                },
+                if (ui.tour && !ui.writing) ClayStyle.GHOST else ClayStyle.SUN, Modifier.fillMaxWidth().guideSpot(Spot.START),
                 height = 112.dp, enabled = !ui.writing,
-            ) { game.startPuzzle(0) }
+            ) { if (ui.tour) game.endTour() else game.startPuzzle(0) }
         }
         Phase.PLAYING -> PlayingPanel(game, ui, car, speaking, lumi, subs, modifier)
         Phase.SOLVED -> PanelCard(modifier) {
             PanelTitle("정답이에요!")
-            BodyText("아이를 듬뿍 칭찬해 주세요. 별 하나를 모았어요")
-            Middle { }
+            BodyText("아이를 듬뿍 칭찬해 주세요", balanced = true)
+            Middle { PuzzleList(ui.puzzles, solved = ui.starsIn(act)) }
             SafetyLine(ui, car)
             ClayButton(
-                if (ui.index + 1 < ui.puzzles.size) "다음 퍼즐" else "보물 열기", ClayStyle.SUN, Modifier.fillMaxWidth(), height = 104.dp,
+                if (ui.index + 1 < ui.puzzles.size) "다음 퍼즐" else "보물 열기", ClayStyle.SUN, Modifier.fillMaxWidth(), height = 112.dp,
             ) { game.next() }
-            ClayButton("멈춤", ClayStyle.CORAL, Modifier.fillMaxWidth(), height = 104.dp, icon = ClayIcon.PAUSE) { game.hold() }
+            ClayButton("멈춤", ClayStyle.CORAL, Modifier.fillMaxWidth(), icon = ClayIcon.PAUSE) { game.hold() }
         }
         Phase.TREASURE -> PanelCard(modifier) {
             PanelTitle("탐험 배지를 받았어요")
-            BodyText("끝까지 해낸 아이를 꼭 안아 칭찬해 주세요")
-            Middle {
-                ui.heartsNow?.let { CloserCard(ui.setup.friend, it) }
-            }
+            BodyText("끝까지 해낸 아이를 꼭 안아 칭찬해 주세요", balanced = true)
+            Middle { PuzzleList(ui.puzzles, solved = ui.puzzles.size) }
             ClayButton("처음 설정으로", ClayStyle.SUN, Modifier.fillMaxWidth(), height = 112.dp) { game.finish() }
         }
         Phase.RESTORE -> PanelCard(modifier) {
             PanelTitle("처음 설정으로")
             // live: what still differs from the climate as the parent left it
-            val changes = ui.snapshot?.changes(car).orEmpty()
+            val changes = ui.left(car)
+            // the app is done and something is still different: the parent has to see it
+            val leftOver = changes.isNotEmpty() && !ui.restoring && (ui.restoreTried || ui.restoreNote != null)
             // every item that differed when the game ended, checked off as the car reports it back, and anything the
-            // car changed since
-            val items = ui.restoreItems + changes.filter { it !in ui.restoreItems }
-            Middle {
+            // car changed since; what is left over goes first, so a long list never hides it
+            val items = (ui.restoreItems + changes.filter { it !in ui.restoreItems })
+                .let { all -> if (leftOver) all.sortedBy { it !in changes } else all }
+            if (items.isEmpty() && !ui.restoring) AllAsBefore() else Middle {
                 when {
                     ui.restoring -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         CircularProgressIndicator(Modifier.size(28.dp), color = Clay.Mint, strokeWidth = 4.dp, trackColor = Clay.MintSoft, strokeCap = StrokeCap.Round)
-                        BodyText("게임 전에 저장해 둔 설정으로 차를 되돌리는 중이에요", size = 21.sp, color = Clay.MintDeep, weight = FontWeight.Medium)
+                        BodyText("탐험 전에 저장해 둔 설정으로 차를 되돌리는 중이에요", size = 24.sp, color = Clay.MintDeep, weight = FontWeight.Medium, balanced = true)
                     }
-                    items.isEmpty() -> CheckLabelText("모두 처음 설정과 같아요")
-                    changes.isEmpty() -> CheckLabelText("게임 전 설정으로 모두 되돌렸어요")
-                    else -> BodyText(
-                        if (ui.restoreTried) "체크되지 않은 곳은 되돌리지 못했어요. 직접 돌려 주세요"
-                        else "게임 전에 저장해 둔 설정과 달라진 곳이에요",
-                    )
+                    changes.isEmpty() -> CheckLabelText("탐험 전 설정으로 모두 되돌렸어요")
+                    leftOver -> LeftOverCard(changes.size, ui.restoreNote ?: "차에서 직접 돌려 주세요")
+                    else -> BodyText("탐험 전에 저장해 둔 설정과 달라진 곳이에요", balanced = true)
                 }
                 if (items.isNotEmpty()) {
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { items.forEach { RestoreRow(it, done = it !in changes) } }
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        items.forEach { RestoreRow(it, done = it !in changes, leftOver = leftOver && it in changes) }
+                    }
                 }
-                ui.restoreNote?.let { Notice(it) }
                 if (changes.isNotEmpty() && !ui.restoring) {
-                    ClayButton("다시 되돌리기", ClayStyle.GHOST, Modifier.fillMaxWidth()) { game.restore() }
+                    // not parked: the app has not tried yet, so there is nothing to try again
+                    ClayButton(if (ui.restoreTried) "다시 시도하기" else "되돌리기", ClayStyle.SUN, Modifier.fillMaxWidth()) { game.restore() }
                 }
             }
             ReportRow(game, ui)
-            ClayButton(if (changes.isEmpty()) "처음 화면으로" else "다 돌렸어요", ClayStyle.SUN, Modifier.fillMaxWidth(), height = 112.dp, enabled = !ui.restoring) {
+            // while something is left the sun button is the one above, so this one is not pressed out of habit
+            ClayButton(
+                if (changes.isEmpty()) "처음 화면으로" else "다 돌렸어요", if (changes.isEmpty()) ClayStyle.SUN else ClayStyle.GHOST,
+                Modifier.fillMaxWidth(), height = 112.dp, enabled = !ui.restoring,
+            ) {
                 game.reset()
             }
         }
@@ -518,7 +628,7 @@ private fun SetupPanel(game: Game, ui: GameUi, car: CarState, view: StoryView, s
     PanelCard(modifier) {
         Column {
             PanelTitle("시작하기 전에 골라 주세요", 38)
-            BodyText("아이가 버튼을 찾아 가리키면, 안전 지킴이가 확인하고 눌러 줘요", size = 18.sp, color = Clay.Sub, weight = FontWeight.Medium)
+            BodyText("아이가 버튼을 찾아 가리키면, 안전 지킴이가 확인하고 눌러 줘요", size = 22.sp, color = Clay.Sub, weight = FontWeight.Medium, balanced = true)
         }
         // everything on one screen with no scrolling, in the order the parent goes: the wish comes last, so
         // everything the story depends on is chosen when 소원 빌기 asks for it. Fixed gaps, no outlined boxes: the
@@ -528,27 +638,28 @@ private fun SetupPanel(game: Game, ui: GameUi, car: CarState, view: StoryView, s
                 ChosenFriend(ui.setup.friend, Modifier.weight(1f))
                 SubtitleSwitch(subs)
             }
-            SetupRow("2. 아이 나이", Modifier.guideSpot(Spot.AGE)) {
+            SetupRow("2. 아이 연령", Modifier.guideSpot(Spot.AGE)) {
                 for (age in Age.entries) {
                     ChoiceTile(age.years, age.label, ui.setup.ages.firstOrNull() == age, Modifier.weight(1f)) {
                         game.setup { it.copy(ages = listOf(age)) }
                     }
                 }
             }
-            SetupRow("3. 기다릴 시간", Modifier.guideSpot(Spot.TIME)) {
+            SetupRow("3. 플레이 시간", Modifier.guideSpot(Spot.TIME)) {
                 for (m in listOf(5, 10, 15)) {
                     ChoiceTile("${m}분", "퍼즐 ${Planner.puzzleCount(m)}개", ui.setup.minutes == m, Modifier.weight(1f)) {
                         game.setup { it.copy(minutes = m) }
                     }
                 }
             }
-            WishBox(draft.place, draft.kind, view, onPlace = { draft.place = it.take(PLACE_MAX) }, onKind = { draft.kind = it })
+            WishBox(draft, view)
         }
         // why 소원 빌기 cannot be pressed yet is told big across the bottom of the screen (WaitBanner), not here
         // the one button: it asks the story server for this episode and goes on to the episode's first screen, where
         // the story is written while the parent gets the car ready
-        ClayButton("소원 빌기", ClayStyle.SUN, Modifier.fillMaxWidth().guideSpot(Spot.WISH_BUTTON), height = 88.dp, enabled = wish != null && blockers.isEmpty() && playable) {
-            if (wish != null) {
+        ClayButton("소원 빌기", ClayStyle.SUN, Modifier.fillMaxWidth().guideSpot(Spot.WISH_BUTTON), enabled = wish != null && blockers.isEmpty() && playable) {
+            // while the dice rolls the box shows places flying past: the wish waits for the one it stops on
+            if (wish != null && !draft.dice.rolling) {
                 game.setup { it.copy(wish = wish) }
                 game.begin()
             }
@@ -569,22 +680,29 @@ private fun ResumePanel(game: Game, saved: Progress, car: CarState, modifier: Mo
     }
     // the rest is only suggested: 이어 하기 waits for the car, not for the rest to be over
     val ready = game.canContinue(car)
-    val with = Lines.withAnd(saved.setup.friend.label)
-    val where = if (saved.next < saved.puzzles.size) "$with ${saved.next + 1}번째 퍼즐부터 이어서 해요." else "$with 보물만 열면 돼요."
-    val stars = if (saved.stars > 0) " 지금까지 별 ${saved.stars}개를 모았어요." else ""
+    val friend = saved.setup.friend
+    val with = Lines.withAnd(friend.label)
+    val where = if (saved.next < saved.puzzles.size) "$with 함께 ${saved.next + 1}번째 퍼즐부터 이어서 해요" else "이제 $with 함께 보물만 열면 돼요"
     PanelCard(modifier) {
         PanelTitle("하다 만 탐험이 있어요", 48)
         Middle {
-            FieldLabel("이어 할 이야기")
-            BodyText("‘${saved.story?.title ?: "기본 이야기"}’", size = 28.sp, weight = FontWeight.Bold)
-            BodyText(where + stars, size = 22.sp)
-            Spacer(Modifier.height(4.dp))
-            // the car may have put AUTO back on while it was off
-            Notice(Lines.AUTO_OFF_PARENT)
-            // what the car still needs (gear, doors, seat, 공조) is told across the bottom of the screen
-            if (restLeft > 0) BodyText("${(restLeft + 59_999) / 60_000}분쯤 쉬었다 하면 좋아요", size = 20.sp, color = Clay.Sub, weight = FontWeight.Medium)
-            if (blockers.isEmpty() && !ready) Notice("차량 장치(공조, 독서등)를 아직 읽지 못했어요. 잠시 기다려 주세요")
+            Row(
+                Modifier.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(20.dp),
+            ) {
+                FriendFace(friend.picture, friend.label, 108.dp, ring = Clay.Sun, ringWidth = 4.dp)
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    KidText(saved.story?.title ?: "기본 이야기", 34.sp)
+                    BodyText(where, balanced = true)
+                }
+            }
+            PuzzleList(saved.puzzles, solved = saved.next)
         }
+        // the car may have put AUTO back on while it was off
+        Notice(Lines.AUTO_OFF_PARENT)
+        // what the car still needs (gear, doors, seat, 공조) is told across the bottom of the screen
+        if (restLeft > 0) BodyText("${(restLeft + 59_999) / 60_000}분쯤 쉬었다 하면 좋아요", size = 24.sp, color = Clay.Sub, weight = FontWeight.Medium, balanced = true)
+        if (blockers.isEmpty() && !ready) Notice("차량 장치(공조, 독서등)를 아직 읽지 못했어요. 잠시 기다려 주세요")
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             ClayButton("이어 하기", ClayStyle.SUN, Modifier.weight(1f), height = 112.dp, enabled = ready) { game.continueSaved() }
             ClayButton("새로 시작", ClayStyle.GHOST, Modifier.width(220.dp), height = 112.dp) { game.startOver() }
@@ -631,6 +749,8 @@ private fun wishOf(place: String, kind: String) = "${place.trim()}에서 펼쳐�
 private class WishDraft(place: String, kind: String?) {
     var place by mutableStateOf(place)
     var kind by mutableStateOf(kind)
+    /** The dice that picks a place for the family. */
+    val dice = Dice()
 
     /** The child's bubble for it, or null while nothing is filled in. */
     val line: String? get() = wishLine(place, kind)
@@ -680,7 +800,9 @@ private fun wishParts(wish: String): Pair<String, String?> =
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun WishBox(place: String, kind: String?, view: StoryView, onPlace: (String) -> Unit, onKind: (String) -> Unit) {
+private fun WishBox(draft: WishDraft, view: StoryView) {
+    val scope = rememberCoroutineScope()
+    val dice = draft.dice
     // on the card itself, like the rows above: a label, the place field with its dice, the kinds of story
     Column(Modifier.fillMaxWidth().guideSpot(Spot.WISH)) {
         SetupLabel("4. 오늘의 이야기 소원")
@@ -689,15 +811,16 @@ private fun WishBox(place: String, kind: String?, view: StoryView, onPlace: (Str
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             // the one outlined thing on the card: a field to type in
             BasicTextField(
-                value = place,
-                onValueChange = onPlace,
+                value = dice.name ?: draft.place,
+                onValueChange = { draft.place = it.take(PLACE_MAX) },
+                readOnly = dice.rolling,
                 singleLine = true,
-                textStyle = TextStyle(fontSize = 24.sp, color = Clay.Ink),
+                textStyle = TextStyle(fontSize = 26.sp, color = Clay.Ink),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 modifier = Modifier.weight(1f).height(72.dp).clip(field).background(Color.White).border(2.dp, Clay.Line, field),
                 decorationBox = { inner ->
                     Box(Modifier.fillMaxSize().padding(horizontal = 22.dp), contentAlignment = Alignment.CenterStart) {
-                        if (place.isEmpty()) BodyText("장소 (예: 공룡 섬)", size = 22.sp, color = Clay.Muted)
+                        if (draft.place.isEmpty() && !dice.rolling) BodyText("장소 (예: 공룡 섬)", size = 24.sp, color = Clay.Muted)
                         inner()
                     }
                 },
@@ -707,15 +830,17 @@ private fun WishBox(place: String, kind: String?, view: StoryView, onPlace: (Str
             Box(
                 Modifier.size(72.dp).clip(field).background(Clay.CreamDeep)
                     .semantics { contentDescription = "장소 아무거나 고르기" }
-                    .clickable { onPlace(Places.next(place)) },
-                contentAlignment = Alignment.Center,
-            ) { ClayGlyph(ClayIcon.DICE, Clay.Ink, Modifier.size(36.dp)) }
+                    .clickable(interactionSource = null, indication = null, enabled = !dice.rolling) {
+                        val names = Places.roll(draft.place)
+                        scope.launch { dice.roll(names) { draft.place = names.last() } }
+                    },
+            ) { DiceView(dice, Modifier.fillMaxSize()) }
         }
         Spacer(Modifier.height(18.dp))
         Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             STORY_KINDS.chunked(3).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    row.forEach { k -> WishChip(k, k == kind, Modifier.weight(1f)) { onKind(k) } }
+                    row.forEach { k -> WishChip(k, k == draft.kind, Modifier.weight(1f)) { draft.kind = k } }
                 }
             }
         }
@@ -734,7 +859,23 @@ private fun WishChip(text: String, selected: Boolean, modifier: Modifier = Modif
         modifier.height(72.dp).clip(RoundedCornerShape(22.dp)).background(if (selected) Clay.Sun else Clay.CreamDeep)
             .selectable(selected, role = Role.RadioButton, onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { KidText(text, 23.sp, maxLines = 1, textAlign = TextAlign.Center) }
+    ) { KidText(text, 26.sp, maxLines = 1, textAlign = TextAlign.Center) }
+}
+
+/** Nothing to put back: the car is as the parent left it. */
+@Composable
+private fun ColumnScope.AllAsBefore() {
+    Column(
+        Modifier.weight(1f).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
+    ) {
+        Box(Modifier.size(156.dp).clip(CircleShape).background(Clay.MintSoft), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(108.dp).clip(CircleShape).background(Clay.Mint), contentAlignment = Alignment.Center) {
+                ClayGlyph(ClayIcon.CHECK, Color.White, Modifier.size(64.dp))
+            }
+        }
+        KidText("모두 처음 설정과\n같아요", 34.sp, textAlign = TextAlign.Center)
+    }
 }
 
 @Composable
@@ -743,15 +884,32 @@ private fun CheckLabelText(text: String) {
         Box(Modifier.size(22.dp).clip(CircleShape).background(Clay.Mint), contentAlignment = Alignment.Center) {
             ClayGlyph(ClayIcon.CHECK, Color.White, Modifier.size(14.dp))
         }
-        BodyText(text, size = 19.sp, color = Clay.MintDeep, weight = FontWeight.Medium)
+        BodyText(text, size = 24.sp, color = Clay.MintDeep, weight = FontWeight.Medium, balanced = true)
     }
 }
 
 @Composable
-private fun Notice(text: String) = BodyText("• $text", size = 20.sp, color = Clay.CoralLip, weight = FontWeight.Medium, balanced = true)
+private fun Notice(text: String) = Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    // beside the first line, however many there are
+    Box(Modifier.padding(top = 5.dp).size(24.dp).clip(CircleShape).background(Clay.Coral), contentAlignment = Alignment.Center) {
+        ClayGlyph(ClayIcon.ALERT, Color.White, Modifier.size(15.dp))
+    }
+    BodyText(text, size = 23.sp, color = Clay.CoralLip, weight = FontWeight.Medium, balanced = true)
+}
+
+/**
+ * The episode's puzzles on the parent's card all the way through: a star for each one [solved], then the one that is up.
+ * Only what kind each puzzle is: its title would give the answer away.
+ */
+@Composable
+private fun PuzzleList(puzzles: List<Puzzle>, solved: Int) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        puzzles.forEachIndexed { i, p -> PuzzleRow(i + 1, p.category, now = i == solved, solved = i < solved) }
+    }
+}
 
 @Composable
-private fun PuzzleRow(number: Int, title: String, first: Boolean) {
+private fun PuzzleRow(number: Int, title: String, now: Boolean, solved: Boolean) {
     val shape = RoundedCornerShape(24.dp)
     Row(
         Modifier.fillMaxWidth().clip(shape).background(Color.White).border(2.dp, Clay.LineSoft, shape)
@@ -759,18 +917,42 @@ private fun PuzzleRow(number: Int, title: String, first: Boolean) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Box(Modifier.size(44.dp).clip(CircleShape).background(if (first) Clay.Sun else Clay.CreamDeep), contentAlignment = Alignment.Center) {
+        // solved: the star it brought, in the number's place
+        if (solved) Box(Modifier.size(44.dp).semantics { contentDescription = "별을 받은 퍼즐" }, contentAlignment = Alignment.Center) {
+            AssetImage("bead_star", Modifier.requiredSize(BEAD_STAR), scale = ContentScale.Fit)
+        } else Box(Modifier.size(44.dp).clip(CircleShape).background(if (now) Clay.Sun else Clay.CreamDeep), contentAlignment = Alignment.Center) {
             KidText("$number", 26.sp)
         }
         KidText(title, 30.sp)
     }
 }
 
+/** What the app could not put back, told to the parent before anything else: how many, and what to do about it. */
 @Composable
-private fun RestoreRow(text: String, done: Boolean) {
+private fun LeftOverCard(count: Int, todo: String) {
+    val shape = RoundedCornerShape(28.dp)
+    Row(
+        Modifier.fillMaxWidth().clip(shape).background(Clay.CoralSoft).border(4.dp, Clay.Coral, shape)
+            .padding(horizontal = 20.dp, vertical = 20.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Box(Modifier.size(60.dp).clip(CircleShape).background(Clay.CoralLip), contentAlignment = Alignment.Center) {
+            ClayGlyph(ClayIcon.ALERT, Color.White, Modifier.size(42.dp))
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            KidText("${count}개가 안 돌아왔어요", 34.sp)
+            BodyText(todo, size = 24.sp, color = Clay.Ink, weight = FontWeight.Medium, balanced = true)
+        }
+    }
+}
+
+@Composable
+private fun RestoreRow(text: String, done: Boolean, leftOver: Boolean = false) {
     val shape = RoundedCornerShape(24.dp)
     Row(
-        Modifier.fillMaxWidth().clip(shape).background(Color.White).border(2.dp, Clay.LineSoft, shape)
+        Modifier.fillMaxWidth().clip(shape).background(Color.White)
+            .border(if (leftOver) 4.dp else 2.dp, if (leftOver) Clay.Coral else Clay.LineSoft, shape)
             .padding(horizontal = 18.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -782,7 +964,7 @@ private fun RestoreRow(text: String, done: Boolean) {
                 ClayGlyph(ClayIcon.CHECK, Color.White, Modifier.size(20.dp))
             }
         } else {
-            Box(Modifier.size(30.dp).clip(box).background(Clay.Cream).border(3.dp, Color(0xFFD9CBB1), box))
+            Box(Modifier.size(30.dp).clip(box).background(Clay.Cream).border(3.dp, if (leftOver) Clay.Coral else Color(0xFFD9CBB1), box))
         }
         KidText(text, 30.sp)
     }
@@ -806,27 +988,8 @@ private fun SubtitleSwitch(subs: Subs) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        BodyText("아이 화면 자막", size = 20.sp, color = Clay.Ink, weight = FontWeight.Medium)
+        BodyText("아이 화면 자막", size = 22.sp, color = Clay.Ink, weight = FontWeight.Medium)
         SlideSwitch(subs.on, compact = true)
-    }
-}
-
-/** The episode is over: the friend that went through it is one heart closer. */
-@Composable
-private fun CloserCard(friend: Friend, hearts: Int) {
-    Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Clay.CreamDeep).padding(20.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(18.dp),
-    ) {
-        FriendFace(friend.picture, friend.label, 88.dp, ring = Clay.Coral, ringWidth = 4.dp)
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            BodyText("${Lines.withAnd(friend.label)} 더 친해졌어요", size = 19.sp, color = Clay.Sub, weight = FontWeight.Medium)
-            Hearts(hearts, Friend.MAX_HEARTS, 28.dp)
-            if (hearts >= Friend.MAX_HEARTS && !friend.rare) {
-                BodyText("하트를 다 채웠어요! 친구 도감에서 새 친구를 만날 수 있어요", size = 17.sp, color = Clay.MintDeep, weight = FontWeight.Medium)
-            }
-        }
     }
 }
 
@@ -834,39 +997,40 @@ private fun CloserCard(friend: Friend, hearts: Int) {
 private fun SafetyLine(ui: GameUi, car: CarState, modifier: Modifier = Modifier) {
     val sec = ui.playedMs / 1000
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             CheckLabel("주차", car.gear == Gear.PARK)
             CheckLabel("문 닫힘", !car.doorOpen)
             CheckLabel("운전석", car.driverSeated == true)
             Spacer(Modifier.weight(1f))
             Text(
-                "%02d:%02d / %02d:00".format(sec / 60, sec % 60, Safety.MAX_PLAY_MS / 60000),
-                fontSize = 19.sp, color = Clay.Sub, fontWeight = FontWeight.Medium,
+                "%02d:%02d / %d분".format(sec / 60, sec % 60, Safety.MAX_PLAY_MS / 60000),
+                fontSize = 22.sp, color = Clay.Sub, fontWeight = FontWeight.Medium,
             )
         }
-        if (ui.recirculationWarning) Notice("내기 순환 3분이 지났어요. 외기로 돌려 주세요")
+        if (ui.recirculationWarning) Notice("실내 순환 3분이 지났어요. 외기 유입으로 바꿔 주세요")
     }
 }
 
 /** 이야기 신고: the parent flags a story; it never stops the game. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ReportRow(game: Game, ui: GameUi) {
     val story = ui.story ?: return
     var open by remember(story.storyId) { mutableStateOf(false) }
     var sent by remember(story.storyId) { mutableStateOf(false) }
     when {
-        sent -> BodyText("신고를 받았어요. 이 이야기를 다시 살펴볼게요", size = 18.sp)
+        sent -> BodyText("신고를 받았어요. 이 이야기를 다시 살펴볼게요", size = 22.sp, balanced = true)
         !open -> Text(
-            "이야기 신고", fontSize = 19.sp, color = Clay.Muted, fontWeight = FontWeight.Medium, textDecoration = TextDecoration.Underline,
+            "이야기 신고", fontSize = 22.sp, color = Clay.Sub, fontWeight = FontWeight.Medium, textDecoration = TextDecoration.Underline,
             modifier = Modifier.clickable { open = true }.padding(vertical = 6.dp),
         )
-        else -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        else -> FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             for ((reason, label) in listOf("SCARY" to "무서워요", "WRONG_ANSWER" to "정답과 달라요", "HARD_WORDS" to "말이 어려워요")) {
                 Text(
-                    label, fontSize = 19.sp, color = Clay.Ink, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center,
-                    modifier = Modifier.weight(1f).clip(RoundedCornerShape(50)).background(Color.White)
+                    label, fontSize = 22.sp, color = Clay.Ink, fontWeight = FontWeight.Medium,
+                    modifier = Modifier.clip(RoundedCornerShape(50)).background(Color.White)
                         .border(2.dp, Clay.Line, RoundedCornerShape(50))
-                        .clickable { game.report(reason); sent = true }.padding(vertical = 14.dp),
+                        .clickable { game.report(reason); sent = true }.padding(horizontal = 22.dp, vertical = 14.dp),
                 )
             }
         }
@@ -876,13 +1040,12 @@ private fun ReportRow(game: Game, ui: GameUi) {
 @Composable
 private fun PlayingPanel(game: Game, ui: GameUi, car: CarState, speaking: Boolean, lumi: Lumi, subs: Subs, modifier: Modifier) {
     val p = ui.puzzle ?: return
-    val scene = ui.scene(p)
     val belt = p == Puzzle.BeltMission
     var reveal by remember(ui.index) { mutableStateOf(false) }
     PanelCard(modifier) {
         // the kind of puzzle, not its answer: the answer is behind 정답 보기's long press
         PanelTitle(p.category)
-        BodyText(if (belt) "다음 곳으로 가기 전 준비 시간이에요.\n아이가 스스로 매도록 기다려 주세요" else "아이가 말한 답과 버튼을 확인하고 눌러 주세요")
+        BodyText(if (belt) "다음 곳으로 가기 전 준비 시간이에요.\n아이가 스스로 매도록 기다려 주세요" else "아이가 말한 답과 버튼을 확인하고 눌러 주세요", balanced = true)
         Middle {
             if (belt) {
                 Column(
@@ -890,20 +1053,28 @@ private fun PlayingPanel(game: Game, ui: GameUi, car: CarState, speaking: Boolea
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     KidText("이미 매고 있다면", 30.sp)
-                    BodyText("버클을 손으로 짚고\n\"딸깍 확인!\"을 외치게 해 주세요", size = 21.sp)
+                    BodyText("버클을 손으로 짚고\n\"딸깍 확인!\"을 외치게 해 주세요", size = 24.sp)
                 }
             } else {
                 VoiceBox(speaking, ui.setup.friend) { lumi.repeat() }
                 // compact like the setup card's, so the card fits its height without scrolling
                 SubtitleToggle(subs, compact = true)
-                if (scene.buttons.isNotEmpty()) {
+                // a situation's button is its answer, so it is shown only along with the answer
+                val quiz = p as? Puzzle.Quiz
+                val key = quiz?.takeIf { reveal || it.kind != QuizKind.REASON }?.let { CarKey.of(it.dial) }
+                // what to do with that button, and under it how the question works out to it
+                val answer = quiz?.takeIf { reveal }?.let { Lines.todo(it, ui.answerFrom) }
+                val why = quiz?.takeIf { reveal }?.let { q -> ui.scene(q).question?.let { Lines.why(q, it) } }
+                val press = Modifier.pointerInput(ui.index) { detectTapGestures(onLongPress = { reveal = true }) }
+                if (key == null) AnswerReveal(answer, why, press)
+                else {
                     FieldLabel("이 퍼즐에서 쓰는 버튼")
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { scene.buttons.take(3).forEach { CarButton(it) } }
+                    // side by side, so the answer is never pushed off the card
+                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                        CarButton(key, car)
+                        AnswerReveal(answer, why, press.weight(1f))
+                    }
                 }
-                val answer = "정답: ${scene.answer}" + (ui.answerNote?.let { ", $it" } ?: "")
-                AnswerReveal(if (reveal) answer else null, Modifier.pointerInput(ui.index) {
-                    detectTapGestures(onLongPress = { reveal = true })
-                })
             }
         }
         SafetyLine(ui, car)
@@ -912,7 +1083,7 @@ private fun PlayingPanel(game: Game, ui: GameUi, car: CarState, speaking: Boolea
             else ClayButton("힌트 듣기", ClayStyle.SUN, Modifier.weight(1f), icon = ClayIcon.HINT) { game.hint() }
             ClayButton("끝내기", ClayStyle.GHOST, Modifier.width(170.dp)) { game.finish() }
         }
-        ClayButton("멈춤", ClayStyle.CORAL, Modifier.fillMaxWidth(), height = 104.dp, icon = ClayIcon.PAUSE) { game.hold() }
+        ClayButton("멈춤", ClayStyle.CORAL, Modifier.fillMaxWidth(), icon = ClayIcon.PAUSE) { game.hold() }
     }
 }
 
@@ -926,69 +1097,43 @@ private fun VoiceBox(speaking: Boolean, friend: Friend, onRepeat: () -> Unit) {
             ClayGlyph(ClayIcon.WAVE, if (speaking) Clay.Mint else Clay.Muted, Modifier.size(30.dp))
             BodyText(
                 if (speaking) "${Lines.subject(friend.label)} 문제를 말하고 있어요" else "${Lines.of(friend.label)} 말을 다시 들을 수 있어요",
-                size = 20.sp, color = Clay.Ink, weight = FontWeight.Medium,
+                size = 23.sp, color = Clay.Ink, weight = FontWeight.Medium, balanced = true,
             )
         }
-        ClayButton("다시 듣기", ClayStyle.GHOST, Modifier.fillMaxWidth(), height = 76.dp, icon = ClayIcon.SPEAKER, onClick = onRepeat)
+        ClayButton("다시 듣기", ClayStyle.GHOST, Modifier.fillMaxWidth(), height = 80.dp, icon = ClayIcon.SPEAKER, onClick = onRepeat)
     }
 }
 
-/** The car's own button, drawn like the real one, so the parent knows what the child is looking for. */
+/** The car's own button by the name the car gives it, so the parent knows what the child is looking for. */
 @Composable
-private fun CarButton(label: String) {
-    Column(Modifier.width(100.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Box(
-            Modifier.size(88.dp).clip(RoundedCornerShape(22.dp)).background(Color.White).border(3.dp, Clay.Line, RoundedCornerShape(22.dp)),
-            contentAlignment = Alignment.Center,
-        ) {
-            // a button without a drawn glyph shows its name large instead of a picture that is not its own
-            glyphFor(label)?.let { AssetImage(it, Modifier.size(68.dp), scale = ContentScale.Fit) }
-                ?: ButtonName(label)
-        }
-        BodyText(label, size = 18.sp, weight = FontWeight.Medium, textAlign = TextAlign.Center)
+private fun CarButton(key: CarKey, car: CarState) {
+    Column(Modifier.width(132.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        KeyFace(key, car, 132.dp)
+        BodyText(key.label, size = 22.sp, weight = FontWeight.Medium, textAlign = TextAlign.Center, balanced = true)
     }
 }
 
-/**
- * A button's name in place of its picture: one word a line ("시트" / "열선", never "시트 열" / "선"), as large as the
- * longest word allows in the 88 dp square.
- */
+/** 정답 보기 (길게 누르기): a dashed card that shows the answer only after a long press. */
 @Composable
-private fun ButtonName(label: String) {
-    val words = label.trim().split(Regex("\\s+"))
-    val size = minOf(24f, 60f / words.maxOf { it.length }).sp
-    KidText(words.joinToString("\n"), size, maxLines = words.size, textAlign = TextAlign.Center)
-}
-
-private fun glyphFor(label: String) = when {
-    "풍량" in label -> "hvac_fan"
-    "온도" in label -> "hvac_temp"
-    "독서등" in label -> "hvac_light"
-    "성에" in label -> "hvac_defrost"
-    "내기 순환" in label -> "hvac_recirc"
-    "열선" in label -> "hvac_seat_heat"
-    "에어컨" in label -> "hvac_ac"
-    else -> null
-}
-
-/** 정답 보기 (길게 누르기): a dashed pill that shows the answer only after a long press. */
-@Composable
-private fun AnswerReveal(answer: String?, modifier: Modifier) {
+private fun AnswerReveal(answer: String?, why: String?, modifier: Modifier) {
+    val round = 30.dp
     Row(
         modifier.drawBehind {
             drawRoundRect(
-                Color(0xFFD9CBB1), cornerRadius = CornerRadius(size.height / 2),
+                Color(0xFFD9CBB1), cornerRadius = CornerRadius(round.toPx()),
                 style = Stroke(2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 6.dp.toPx()))),
             )
-        }.background(if (answer != null) Color.White else Color.Transparent, RoundedCornerShape(50)).padding(horizontal = 20.dp, vertical = 12.dp),
+        }.background(if (answer != null) Color.White else Color.Transparent, RoundedCornerShape(round)).padding(horizontal = 20.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        ClayGlyph(ClayIcon.EYE, if (answer != null) Clay.Ink else Clay.Sub, Modifier.size(26.dp))
-        BodyText(
-            answer ?: "정답 보기 (길게 누르기)", size = 20.sp, weight = FontWeight.Medium,
-            color = if (answer != null) Clay.Ink else Clay.Sub,
-        )
+        if (answer == null) {
+            ClayGlyph(ClayIcon.EYE, Clay.Sub, Modifier.size(26.dp))
+            BodyText("정답 보기 (길게 누르기)", size = 23.sp, weight = FontWeight.Medium, color = Clay.Sub, balanced = true)
+        } else Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            BodyText(answer, size = 24.sp, weight = FontWeight.Bold, color = Clay.Ink, balanced = true)
+            if (why != null) BodyText(why, size = 22.sp, weight = FontWeight.Medium, balanced = true)
+        }
     }
 }
 
@@ -996,7 +1141,11 @@ private fun AnswerReveal(answer: String?, modifier: Modifier) {
 
 @Composable
 private fun KidStage(
-    game: Game, ui: GameUi, book: Book, speaking: Boolean, subtitle: String?, said: List<Said>, view: StoryView, draft: WishDraft,
+    game: Game, ui: GameUi, car: CarState, book: Book, speaking: Boolean, subtitle: String?, said: List<Said>, view: StoryView, draft: WishDraft,
+    /** The first-run guide lies over the screen. */
+    guided: Boolean,
+    act: Act?,
+    places: ShowSpots,
     modifier: Modifier,
 ) {
     val preview = view.preview
@@ -1011,12 +1160,18 @@ private fun KidStage(
     // types or picks something else, the bubble follows the box at once
     val typed = draft.kind?.takeIf { draft.place.isNotBlank() }?.let { wishOf(draft.place, it) }
     val ready = preview?.takeIf { typed == ui.setup.wish }
+    // a new friend coming in, and the same once it is there and speaks for itself
+    val coming = ui.invited.takeIf { ui.phase == Phase.SETUP && resume == null }
+    val arrived = coming?.takeIf { act?.show != Show.MEET || act.landed }
     val (bubble, picture) = when (ui.phase) {
         Phase.SETUP -> when {
+            coming != null -> (arrived?.let { "안녕! 나는 ${Lines.isName(it.label)}." } ?: "누구일까?") to "home_${coming.name.lowercase()}"
             // the episode to go on with, while the parent's card offers it
             // with no cover on the device the friend's own picture, never another friend's on the default cover
             resume != null -> (resume.story?.title ?: "하던 탐험을 이어 할까?") to
                 (resume.story?.picture("cover") ?: "home_${buddy.name.lowercase()}")
+            // just back from an episode
+            act?.show == Show.HEART && !act.landed -> "오늘 탐험 정말 재미있었어!" to "home_${buddy.name.lowercase()}"
             ready != null -> ready.title to (ready.picture("cover") ?: ready.themePicture)
             // the friend picked waits in the explorer team's clubhouse
             // the wish box as it is being filled in, word by word
@@ -1029,15 +1184,21 @@ private fun KidStage(
         Phase.PLAYING -> p?.let { ui.scene(it).let { s -> s.bubble to (s.pictures.firstOrNull() ?: theme) } } ?: ("" to theme)
         Phase.SOLVED -> "정답! 별 하나 획득!" to (p?.let { story?.donePicture(it) } ?: story?.picture("cover") ?: successPicture(p))
         Phase.TREASURE -> "탐험 배지 획득!" to "ending_${buddy.name.lowercase()}"
-        Phase.RESTORE -> when {
-            ui.restoring -> "차를 처음처럼 정리하는 중!"
-            ui.restoreTried -> "정리 끝! 다음에 또 만나"
-            else -> "처음 설정으로 돌려 놓자"
-        } to theme
+        Phase.RESTORE -> Lines.puttingBack(ui.restoring, ui.restoreTried, left = ui.left(car).isNotEmpty()) to theme
     }
     val shape = RoundedCornerShape(48.dp)
     Box(modifier.clip(shape).background(Clay.NightBottom)) {
-        StagePicture(picture, buddy, Modifier.fillMaxSize())
+        // the picture that was up when the show began stays under the new one until the light has crossed it
+        val up = remember { arrayOf(picture) }
+        var waving by remember(ui.phase) { mutableStateOf<Friend?>(null) }
+        val before = remember(act) { up[0] }
+        SideEffect { up[0] = picture }
+        LightReveal(act, buddy, { StagePicture(before, buddy, Modifier.fillMaxSize()) }) { StagePicture(picture, buddy, Modifier.fillMaxSize()) }
+        // a friend just picked says hello from its home picture
+        LaunchedEffect(arrived) { if (arrived != null) waving = arrived }
+        waving?.takeIf { it == arrived || act == null && it == buddy && picture == "home_${it.name.lowercase()}" }?.let { friend ->
+            key(friend) { FriendWave(friend, Modifier.matchParentSize()) { if (waving == friend) waving = null } }
+        }
         // a soft shade at the top keeps the bubble readable over any picture
         Box(
             Modifier.fillMaxWidth().height(420.dp)
@@ -1050,29 +1211,26 @@ private fun KidStage(
         Row(Modifier.fillMaxWidth().padding(start = 36.dp, top = 30.dp, end = 36.dp)) {
             // the friend going through the episode, with its name under it
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Box(Modifier.shadow(16.dp, CircleShape)) { FriendFace(buddy.picture, buddy.label, 156.dp, ringWidth = 6.dp) }
-                KidText(buddy.label, 24.sp, color = Clay.Ink, maxLines = 1,
+                val face = arrived ?: buddy
+                Box(
+                    Modifier.graphicsLayer {
+                        scaleX = if (act?.show == Show.MEET) MeetShow.face(act.ms) else 1f
+                        scaleY = scaleX
+                    }.shadow(16.dp, CircleShape),
+                ) { FriendFace(face.picture, face.label, 156.dp, ringWidth = 6.dp) }
+                KidText(face.label, 24.sp, color = Clay.Ink, maxLines = 1,
                     modifier = Modifier.shadow(8.dp, RoundedCornerShape(50)).clip(RoundedCornerShape(50))
                         .background(Clay.Cream).padding(horizontal = 18.dp, vertical = 6.dp))
             }
             Spacer(Modifier.width(22.dp))
             // the bubble takes the room up to the button, so a long title never runs under it
             Column(Modifier.weight(1f).padding(top = 22.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                // under the title the bubble also says who today's friend is (first screen) or how close it got (the
-                // treasure), so the bottom of the stage stays free for what the friend is saying
-                val hearts = ui.heartsNow
+                // under the title of the first screen the bubble also says who today's friend is, so the bottom of the
+                // stage stays free for what the friend is saying
                 SpeechBubble(bubble) {
-                    when {
-                        ui.phase == Phase.INTRO -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            KidText("오늘 함께할 친구", 26.sp, color = Clay.SunLip, maxLines = 1)
-                            KidText(buddy.label, 26.sp, maxLines = 1)
-                        }
-                        ui.phase == Phase.TREASURE && hearts != null -> Row(
-                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
-                        ) {
-                            KidText("${Lines.withAnd(buddy.label)} 더 친해졌어!", 28.sp, color = Clay.CoralLip, maxLines = 1)
-                            Hearts(hearts, Friend.MAX_HEARTS, 30.dp)
-                        }
+                    if (ui.phase == Phase.INTRO) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        KidText("오늘 함께할 친구", 26.sp, color = Clay.SunLip, maxLines = 1)
+                        KidText(buddy.label, 26.sp, maxLines = 1)
                     }
                 }
                 if (speaking) SpeakingTag()
@@ -1089,19 +1247,49 @@ private fun KidStage(
         }
         when (ui.phase) {
             // an episode to go on with keeps the friend it was played with, so the book is shown only for a new one
-            Phase.SETUP -> if (resume == null) FriendShelf(book, buddy, onPick = game::pick, onInvite = game::invite)
+            Phase.SETUP -> if (resume == null) {
+                // once its new heart is in place and it has waved, not over either of them
+                InviteBubble(
+                    buddy, act == null && coming == null && waving == null && book.canInvite(buddy) && picture == "home_${buddy.name.lowercase()}",
+                ) { game.invite(buddy) }
+                // the room is the new friend's until it has been greeted; a touch on it and it waves again
+                if (coming != null) Box(Modifier.matchParentSize().pointerInput(coming) { detectTapGestures { if (arrived != null) waving = arrived } })
+                coming?.let { MeetMedal(it, act, from = DpOffset(134.dp, 316.dp)) }
+                // the book makes room for the new friend's card, and comes back open where that friend is
+                AnimatedContent(
+                    coming, Modifier.align(Alignment.BottomCenter).fillMaxWidth(), contentAlignment = Alignment.BottomCenter, label = "book",
+                    transitionSpec = {
+                        val up = if (targetState != null) EnterTransition.None else fadeIn(tween(200, 80)) + slideInVertically(tween(380, 80, EaseOutCubic)) { it / 2 }
+                        up togetherWith (fadeOut(tween(200)) + slideOutVertically(tween(260)) { it / 2 }) using SizeTransform(clip = false)
+                    },
+                ) { new ->
+                    Box(Modifier.fillMaxWidth()) {
+                        if (new != null) NewFriendCard(new, act, game::closeInvite)
+                        else {
+                            // on its way out it stays as it was: the friend that is coming is not counted before it is seen
+                            val shown = remember { arrayOf(book) }
+                            if (coming == null) shown[0] = book
+                            FriendShelf(shown[0], buddy, act.takeIf { ui.heartWon == buddy }, places, onSkip = game::heartShown, onPick = { game.pick(it); waving = it })
+                        }
+                    }
+                }
+            }
             Phase.INTRO, Phase.PLAYING, Phase.SOLVED, Phase.TREASURE, Phase.RESTORE -> Unit
         }
         val quiz = p as? Puzzle.Quiz
         val card = if (ui.phase == Phase.PLAYING && quiz != null) ui.scene(quiz).question?.takeIf { Lines.card(it) != null } else null
         card?.let { QuestionCard(it) }
-        // what the friend is saying, a piece at a time, above the question card when there is one
-        subtitle?.let { SubtitleBar(it, aboveCard = card != null) }
+        // what the friend is saying, a piece at a time, above the question card when there is one. While it shows the
+        // car's buttons its card has the words already, so only the ask to turn AUTO off before them is put up
+        // and a new friend's card says who it is
+        subtitle?.takeIf { coming == null && (!ui.tour || it in Subtitles.pieces(Lines.AUTO_OFF)) }?.let { SubtitleBar(it, aboveCard = card != null) }
         // the friend waits with the child on the episode's first screen while its story is written
-        if (ui.phase == Phase.INTRO && ui.writing) WishingOverlay(buddy, book, view.waited, speaking, game::whileWriting, game::hushWhileWriting)
+        if (ui.waiting) WishingOverlay(
+            buddy, book, ui, car, view.waited, speaking, held = guided || ui.paused,
+            say = game::whileWaiting, hush = game::hushWhileWaiting, onToured = game::endTour,
+        )
         val drawnFor = rememberElapsedSeconds(ui.drawing != null, ui.drawing)
         if (ui.drawing != null) DrawingOverlay(buddy, drawnFor)
-        ui.invited?.let { InvitePop(it, game::closeInvite) }
         if (lookingBack && canLookBack) LookBack(said) { lookingBack = false }
     }
 }
@@ -1135,13 +1323,13 @@ private fun BoxScope.SubtitleBar(text: String, aboveCard: Boolean) {
 private fun SubtitleToggle(subs: Subs, compact: Boolean = false) {
     val shape = RoundedCornerShape(if (compact) 22.dp else 28.dp)
     Row(
-        Modifier.fillMaxWidth().clip(shape).background(Color.White).border(3.dp, Clay.Line, shape)
+        Modifier.fillMaxWidth().clip(shape).background(Color.White).border(2.dp, Clay.Line, shape)
             .toggleable(value = subs.on, role = Role.Switch, onValueChange = subs.set)
             .padding(horizontal = if (compact) 16.dp else 22.dp, vertical = if (compact) 8.dp else 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        KidText("아이 화면 자막", if (compact) 22.sp else 28.sp, modifier = Modifier.weight(1f))
+        BodyText("아이 화면 자막", Modifier.weight(1f), size = 22.sp, color = Clay.Ink, weight = FontWeight.Medium)
         SlideSwitch(subs.on, compact)
     }
 }
@@ -1178,55 +1366,66 @@ private fun BoxScope.DrawingOverlay(buddy: Friend, waited: Int) {
             FriendFace(buddy.picture, buddy.label, 176.dp, ringWidth = 0.dp)
         }
         KidText("다음 장면을 그리고 있어!", 48.sp, color = Clay.Cream, textAlign = TextAlign.Center)
-        BodyText("${waited}초째, 다 그리면 바로 시작해요", size = 22.sp, color = Clay.Cream.copy(alpha = 0.8f), textAlign = TextAlign.Center)
+        BodyText("${waited}초째, 다 그리면 바로 시작해요", size = 24.sp, color = Clay.Cream.copy(alpha = 0.8f), textAlign = TextAlign.Center)
     }
 }
 
 /**
- * A stage picture: the app's own scene picture in the friend's version when there is one ("scene_fog_konyang"),
+ * A stage picture: the app's own home or scene picture in the friend's version when there is one ("scene_fog_konyang"),
  * otherwise as it is ("scene_fog"); a drawn picture or any other picture as it is.
  */
 @Composable
 private fun StagePicture(picture: String, buddy: Friend, modifier: Modifier) {
-    val own = if (picture.startsWith("scene_")) rememberAsset("${picture}_${buddy.name.lowercase()}") else null
+    val own = if (picture == Lines.HOME || picture.startsWith("scene_")) rememberAsset("${picture}_${buddy.name.lowercase()}") else null
     if (own != null) Image(own, contentDescription = null, modifier = modifier, contentScale = ContentScale.Crop)
     else AssetImage(picture, modifier)
 }
 
 /**
- * While a wish is being made (about a minute): the stage dims and the friend introduces itself on cards that take
- * turns (itself, its hearts, the rare friends still to meet), each said once in its voice; what is happening and the
- * seconds stay small underneath.
+ * While a wish is being made (about a minute): the stage dims and the friend shows cards that take turns, first the
+ * car's buttons one by one, then itself, its hearts and the rare friends still to meet, each said once in its voice;
+ * what is happening and the seconds stay small underneath. A story that comes early waits for the last button
+ * ([onToured]). While something else lies over the screen ([held]: the guide, a pause) no card goes on.
  */
 @Composable
 private fun BoxScope.WishingOverlay(
-    buddy: Friend, book: Book, waited: Int, speaking: Boolean, say: (String) -> Unit, hush: () -> Unit,
+    buddy: Friend, book: Book, ui: GameUi, car: CarState, waited: Int, speaking: Boolean, held: Boolean,
+    say: (String) -> Unit, hush: () -> Unit, onToured: () -> Unit,
 ) {
-    val cards = remember(buddy, book) { FriendIntro.cards(buddy, book) }
+    val cards = remember(buddy, book, ui.buttons) { FriendIntro.cards(buddy, book, ui.buttons) }
     var index by remember(cards) { mutableStateOf(0) }
+    /** Which of the card's lines is being said. */
+    var step by remember(cards) { mutableStateOf(0) }
     val talking by rememberUpdatedState(speaking)
+    val covered by rememberUpdatedState(held)
     LaunchedEffect(cards) {
+        // the line before (the ask to turn AUTO off) is let finish first, read even when it has no sound
+        delay(3_000)
         val said = mutableSetOf<Int>()
         while (true) {
-            val line = cards[index].line
-            if (line != null && index !in said) {
-                // the line before (the ask to turn AUTO off) is let finish first, read even when it has no sound
-                if (said.isEmpty()) delay(3_000)
-                withTimeoutOrNull(15_000) { snapshotFlow { talking }.first { !it } }
-                said += index
-                say(line)
-                delay(1_500)
-                if (talking) {
-                    withTimeoutOrNull(20_000) { snapshotFlow { talking }.first { !it } }
-                    delay(4_000)
-                } else {
-                    // no recording: the card stays while its subtitles are read
-                    delay(Subtitles.readingPlan(Subtitles.pieces(line)).second + 3_000)
-                }
-            } else {
-                delay(9_000)
+            val card = cards[index]
+            val buttons = card is FriendIntro.Card.Buttons
+            if (card.lines.isEmpty() || !said.add(index)) delay(9_000)
+            else card.lines.forEachIndexed { i, line ->
+                // a line cut off by a pause is said again after it
+                do {
+                    withTimeoutOrNull(15_000) { snapshotFlow { talking }.first { !it } }
+                    snapshotFlow { covered }.first { !it }
+                    step = i
+                    say(line)
+                    delay(1_500)
+                    if (talking) {
+                        withTimeoutOrNull(20_000) { snapshotFlow { talking }.first { !it } }
+                        delay(if (buttons) 700 else 4_000)
+                    } else {
+                        // no recording: the card stays while its subtitles are read
+                        delay(Subtitles.readingPlan(Subtitles.pieces(line)).second + if (buttons) 0 else 3_000)
+                    }
+                } while (covered)
             }
             if (!talking) hush()
+            if (buttons) onToured()
+            step = 0
             index = (index + 1) % cards.size
         }
     }
@@ -1236,26 +1435,65 @@ private fun BoxScope.WishingOverlay(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(28.dp),
     ) {
-        IntroCard(cards[index])
+        IntroCard(cards[index], step, car)
         Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             cards.indices.forEach { i ->
                 Box(Modifier.size(14.dp).clip(CircleShape).background(if (i == index) Clay.Sun else Color.White.copy(alpha = 0.3f)))
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-            CircularProgressIndicator(
-                Modifier.size(40.dp), color = Clay.Sun, strokeWidth = 5.dp,
-                trackColor = Color.White.copy(alpha = 0.15f), strokeCap = StrokeCap.Round,
-            )
-            KidText(wishStep(waited), 34.sp, color = Clay.Cream)
-            BodyText("${waited}초째, 1분 안팎으로 걸려요", size = 22.sp, color = Clay.Cream.copy(alpha = 0.8f))
+            if (ui.writing) {
+                CircularProgressIndicator(
+                    Modifier.size(40.dp), color = Clay.Sun, strokeWidth = 5.dp,
+                    trackColor = Color.White.copy(alpha = 0.15f), strokeCap = StrokeCap.Round,
+                )
+                KidText(wishStep(waited), 34.sp, color = Clay.Cream)
+                BodyText("${waited}초째, 1분 안팎으로 걸려요", size = 24.sp, color = Clay.Cream.copy(alpha = 0.8f))
+            } else {
+                KidText("이야기가 도착했어요!", 34.sp, color = Clay.Cream)
+                BodyText("버튼을 다 만나면 시작해요", size = 24.sp, color = Clay.Cream.copy(alpha = 0.8f))
+            }
         }
     }
 }
 
-/** One card on the waiting screen: the friend, its hearts, or the rare friends still to meet. */
+/**
+ * The car's buttons the puzzles use, all in a row, and above them the one the friend is talking about ([now]) with its
+ * name and what it does. Each key is lit as it is in the car.
+ */
 @Composable
-private fun IntroCard(card: FriendIntro.Card) {
+private fun CarButtons(keys: List<CarKey>, now: CarKey?, car: CarState) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(36.dp)) {
+        Box(Modifier.fillMaxWidth().height(250.dp), contentAlignment = Alignment.Center) {
+            if (now == null) Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                KidText("탐험에서 쓸 차 버튼이야", 60.sp, textAlign = TextAlign.Center)
+                KidText("누르지 말고 눈으로 찾아봐!", 38.sp, color = Clay.CoralLip, textAlign = TextAlign.Center)
+            } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(44.dp)) {
+                KeyFace(now, car, 296.dp)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    KidText(now.label, 60.sp, maxLines = 1)
+                    KidText(now.does, 38.sp, color = Clay.Sub, balanced = true)
+                }
+            }
+        }
+        BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            val gap = 12.dp
+            val room = minOf(124.dp, (maxWidth - gap * (keys.size - 1)) / keys.size)
+            Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                keys.forEach { key ->
+                    Box(
+                        Modifier.width(room).clip(RoundedCornerShape(24.dp)).background(if (key == now) Clay.Sun else Color.Transparent).padding(8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) { KeyFace(key, car, room - 16.dp) }
+                }
+            }
+        }
+    }
+}
+
+/** One card on the waiting screen: the car's buttons, the friend, its hearts, or the rare friends still to meet. */
+@Composable
+private fun IntroCard(card: FriendIntro.Card, step: Int, car: CarState) {
     val shape = RoundedCornerShape(48.dp)
     Box(
         Modifier.widthIn(min = 1000.dp, max = 1240.dp).heightIn(min = 420.dp).shadow(28.dp, shape).clip(shape).background(Clay.Cream)
@@ -1263,6 +1501,7 @@ private fun IntroCard(card: FriendIntro.Card) {
         contentAlignment = Alignment.Center,
     ) {
         when (card) {
+            is FriendIntro.Card.Buttons -> CarButtons(card.keys, card.at(step), car)
             is FriendIntro.Card.Me -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(48.dp)) {
                 FriendFace(card.friend.picture, card.friend.label, 300.dp, ring = Clay.Sun, ringWidth = 8.dp)
                 Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -1376,45 +1615,78 @@ private fun SpeakingTag() {
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         ClayGlyph(ClayIcon.WAVE, Clay.Mint, Modifier.size(26.dp))
-        Text("말하는 중", color = Clay.Cream, fontSize = 20.sp, fontWeight = FontWeight.Medium)
+        Text("말하는 중", color = Clay.Cream, fontSize = 24.sp, fontWeight = FontWeight.Medium)
     }
 }
 
 /**
  * 친구 도감: the nine friends swiped sideways. A tap on an open friend picks it for the next episode; a rare friend
- * not open yet is a grey silhouette. A base friend at full hearts asks to go and meet a new friend.
+ * not open yet is a grey silhouette. Right after an episode ([act]) the picked friend is alone on it first ([CloserTile]).
  */
 @Composable
-private fun BoxScope.FriendShelf(book: Book, picked: Friend, onPick: (Friend) -> Unit, onInvite: (Friend) -> Unit) {
-    Column(
+private fun BoxScope.FriendShelf(book: Book, picked: Friend, act: Act?, places: ShowSpots, onSkip: () -> Unit, onPick: (Friend) -> Unit) {
+    Box(
         Modifier.align(Alignment.BottomCenter).padding(horizontal = 28.dp, vertical = 32.dp).fillMaxWidth().guideSpot(Spot.FRIENDS)
-            .shadow(24.dp, RoundedCornerShape(36.dp)).clip(RoundedCornerShape(36.dp)).background(Clay.Cream.copy(alpha = 0.95f))
-            .padding(top = 20.dp, bottom = 22.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+            .shadow(24.dp, RoundedCornerShape(36.dp)).clip(RoundedCornerShape(36.dp)).background(Clay.Cream.copy(alpha = 0.95f)),
     ) {
-        Row(Modifier.padding(horizontal = 28.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            KidText("친구 도감 ${book.open.size}명", 34.sp)
-            BodyText("함께할 친구를 골라 줘. 한 판을 끝내면 하트가 하나 생겨", size = 19.sp, color = Clay.Muted, weight = FontWeight.Medium)
+        Column(Modifier.quietFor(act, 0f).padding(top = 20.dp, bottom = 22.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            KidText("친구 도감 ${book.open.size}명", 34.sp, Modifier.padding(horizontal = 28.dp))
+            LazyRow(
+                // opened with the picked friend in sight, further along the row than the first ones
+                state = rememberLazyListState((picked.ordinal - 2).coerceAtLeast(0)),
+                contentPadding = PaddingValues(horizontal = 28.dp),
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                items(Friend.entries) { f ->
+                    val open = book.isOpen(f)
+                    PalItem(
+                        // a friend not met yet shows only its outline, so the child can guess who is coming
+                        name = f.label, picture = if (open) f.picture else "${f.picture}_silhouette",
+                        ring = when { f == picked -> Clay.Sun; open -> Clay.Mint; else -> Color(0xFFD9CBB1) },
+                        dim = !open, hidden = !open, hearts = book.hearts(f).takeIf { open },
+                        label = if (open) null else "누구일까?",
+                        picked = f == picked,
+                        // the picked friend says it itself ([InviteBubble]); the others wait to be picked
+                        waiting = f != picked && book.canInvite(f),
+                        places = places.takeIf { act != null && f == picked },
+                        onClick = if (open) ({ onPick(f) }) else null,
+                    )
+                }
+            }
         }
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = 28.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            // the bubble's room is kept on every friend while one has it, so the faces stay in one line
-            val asking = Friend.entries.any(book::canInvite)
-            items(Friend.entries) { f ->
-                val open = book.isOpen(f)
-                PalItem(
-                    // a friend not met yet shows only its outline, so the child can guess who is coming
-                    name = f.label, picture = if (open) f.picture else "${f.picture}_silhouette",
-                    ring = when { f == picked -> Clay.Sun; open -> Clay.Mint; else -> Color(0xFFD9CBB1) },
-                    dim = !open, hidden = !open, hearts = book.hearts(f).takeIf { open },
-                    label = if (open) null else "누구일까?",
-                    picked = f == picked,
-                    invite = book.canInvite(f), bubbleRoom = asking,
-                    onInvite = { onInvite(f) },
-                    onClick = if (open) ({ onPick(f) }) else null,
-                )
+        if (act != null) CloserTile(picked, book.hearts(picked), act, places, onSkip)
+    }
+}
+
+/** While a friend's new heart is shown the rest of the home screen stays at [least], and comes back as the friend goes to its place. */
+private fun Modifier.quietFor(act: Act?, least: Float) =
+    if (act?.show != Show.HEART) this else graphicsLayer { alpha = least + (1f - least) * HeartShow.rest(act.ms) }
+
+/**
+ * Right after an episode: the picked friend alone on the book's card, its new heart filling. Then its face and its hearts
+ * go to their places in the row. A touch puts them there at once.
+ */
+@Composable
+private fun BoxScope.CloserTile(friend: Friend, hearts: Int, act: Act, places: ShowSpots, onSkip: () -> Unit) {
+    Row(
+        Modifier.matchParentSize().pointerInput(Unit) { detectTapGestures { onSkip() } },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(40.dp, Alignment.CenterHorizontally),
+    ) {
+        Box(Modifier.goesTo({ places.face }, { HeartShow.back(act.ms) })) {
+            Box(
+                Modifier.graphicsLayer { translationY = -16.dp.toPx() * HeartShow.hop(act.ms) }.drawWithContent {
+                    drawContent()
+                    // coral like its hearts here, white on its tile
+                    val ring = 8.dp.toPx()
+                    drawCircle(Clay.Coral, (size.minDimension - ring) / 2, alpha = 1f - HeartShow.back(act.ms), style = Stroke(ring))
+                },
+            ) { FriendFace(friend.picture, friend.label, 188.dp, ring = Color.White, ringWidth = 8.dp) }
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(22.dp)) {
+            KidText("${Lines.withAnd(friend.label)} 더 친해졌어!", 46.sp, Modifier.graphicsLayer { alpha = HeartShow.words(act.ms) }, maxLines = 1)
+            Box(Modifier.goesTo({ places.hearts }, { HeartShow.back(act.ms) }, { HeartShow.drop(act.ms) })) {
+                Hearts(hearts, Friend.MAX_HEARTS, 70.dp, empty = Color(0xFFD9CBB1), act = act)
             }
         }
     }
@@ -1423,8 +1695,10 @@ private fun BoxScope.FriendShelf(book: Book, picked: Friend, onPick: (Friend) ->
 @Composable
 private fun PalItem(
     name: String, picture: String?, ring: Color, dim: Boolean = false, hidden: Boolean = false,
-    hearts: Int? = null, label: String? = null, picked: Boolean = false, invite: Boolean = false, bubbleRoom: Boolean = false,
-    onInvite: () -> Unit = {}, onClick: (() -> Unit)? = null,
+    hearts: Int? = null, label: String? = null, picked: Boolean = false, waiting: Boolean = false,
+    /** Set while its face and hearts are still on their way here ([CloserTile]): it keeps their places and says where they are. */
+    places: ShowSpots? = null,
+    onClick: (() -> Unit)? = null,
 ) {
     // the friend picked for the next episode stands on a sun tile, its ring white against it. Every friend keeps the
     // same padding, so the faces stay in one line
@@ -1435,49 +1709,118 @@ private fun PalItem(
             .padding(vertical = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        if (bubbleRoom) Box(Modifier.height(64.dp), contentAlignment = Alignment.BottomCenter) { if (invite) InviteBubble(onInvite) }
         // a silhouette is shown as it is; only a friend with no picture at all gets the grey "?"
         val outline = hidden && picture?.endsWith("_silhouette") == true
-        FriendFace(
-            picture, name, 112.dp, ring = if (picked) Color.White else ring, ringWidth = if (dim) 3.dp else 5.dp,
-            dim = dim && !outline, hidden = hidden && !outline,
-        )
-        if (hidden) BodyText(label ?: "", size = 18.sp, color = Clay.Muted, weight = FontWeight.Medium, textAlign = TextAlign.Center)
+        Box(if (places != null) Modifier.spot { places.face = it }.alpha(0f) else Modifier) {
+            FriendFace(
+                picture, name, 112.dp, ring = if (picked) Color.White else ring, ringWidth = if (dim) 3.dp else 5.dp,
+                dim = dim && !outline, hidden = hidden && !outline,
+            )
+            if (waiting) WaitingMark(Modifier.align(Alignment.TopEnd).offset(x = 12.dp, y = (-6).dp))
+        }
+        if (hidden) BodyText(label ?: "", size = 22.sp, color = Clay.Sub, weight = FontWeight.Medium, textAlign = TextAlign.Center)
         else KidText(name, if (picked) 24.sp else 22.sp, textAlign = TextAlign.Center, maxLines = 1)
         // big enough to count at a glance; the empty ones darker than the card, white on the picked friend's sun tile
         Box(Modifier.height(24.dp), contentAlignment = Alignment.Center) {
-            if (hearts != null) Hearts(hearts, Friend.MAX_HEARTS, 22.dp, empty = if (picked) Color.White else Color(0xFFD9CBB1))
+            if (hearts != null) Box(if (places != null) Modifier.spot { places.hearts = it }.alpha(0f) else Modifier) {
+                Hearts(hearts, Friend.MAX_HEARTS, 22.dp, empty = if (picked) Color.White else Color(0xFFD9CBB1))
+            }
         }
     }
 }
 
-/** "새로운 친구를 만나러 가자": over a base friend at full hearts; tapping it opens the next rare friend. */
+/**
+ * "새로운 친구를 만나러 가자": the picked friend, at full hearts, says it from the free wall beside its face on the home
+ * picture, its tail to the cheek; tapping it opens the next rare friend. It comes up from the friend once it is [asking].
+ */
 @Composable
-private fun InviteBubble(onClick: () -> Unit) {
-    KidText(
-        "새로운 친구를\n만나러 가자!", 17.sp, color = Clay.Ink, textAlign = TextAlign.Center, maxLines = 2,
-        modifier = Modifier.shadow(8.dp, RoundedCornerShape(20.dp)).clip(RoundedCornerShape(20.dp)).background(Clay.Sun)
-            .clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 8.dp),
-    )
+private fun BoxScope.InviteBubble(friend: Friend, asking: Boolean, onClick: () -> Unit) {
+    // half way down the free wall, from the friend's name to the backpack; the wider the friend stands, the closer to the edge
+    val (start, top, tail) = when (friend) {
+        Friend.PAPPI -> Triple(12.dp, 284.dp, 30.dp)
+        Friend.POTTO -> Triple(12.dp, 305.dp, 30.dp)
+        Friend.KONYANG -> Triple(22.dp, 305.dp, 30.dp)
+        else -> Triple(22.dp, 305.dp, 48.dp)
+    }
+    val shape = remember(tail) { BubbleShape(tail) }
+    AnimatedVisibility(
+        asking, exit = ExitTransition.None,
+        modifier = Modifier.align(Alignment.TopStart).padding(start = start, top = top),
+        enter = fadeIn(tween(160)) + scaleIn(spring(dampingRatio = .55f, stiffness = 420f), .3f, TransformOrigin(1f, 1f)),
+    ) {
+        KidText(
+            "새로운 친구를\n만나러 가자!", 30.sp, color = Clay.Ink, maxLines = 2, textAlign = TextAlign.Center,
+            modifier = Modifier.shadow(12.dp, shape).clip(shape).background(Color.White).clickable(onClick = onClick)
+                .padding(end = tail, bottom = BubbleShape.DOWN).padding(horizontal = 18.dp, vertical = 14.dp),
+        )
+    }
 }
 
-/** A rare friend just opened: big over the stage until a touch. */
+/** A small bubble with "!" on a friend that has something to say once it is picked. */
 @Composable
-private fun BoxScope.InvitePop(friend: Friend, onClose: () -> Unit) {
+private fun WaitingMark(modifier: Modifier) {
     Box(
-        Modifier.matchParentSize().background(Clay.NightBottom.copy(alpha = 0.6f)).pointerInput(Unit) { detectTapGestures { onClose() } },
-    ) {
-        Column(
-            Modifier.align(Alignment.Center).widthIn(max = 640.dp).shadow(32.dp, RoundedCornerShape(44.dp))
-                .clip(RoundedCornerShape(44.dp)).background(Clay.Cream).padding(horizontal = 44.dp, vertical = 36.dp),
-            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            KidText("새 친구!", 40.sp, color = Clay.MintLip)
-            FriendFace(friend.picture, friend.label, 260.dp, ring = Clay.Sun, ringWidth = 8.dp)
-            KidText(friend.label, 56.sp, textAlign = TextAlign.Center)
-            BodyText("${friend.animal} · ${friend.symbol}", size = 24.sp, color = Clay.Ink, textAlign = TextAlign.Center)
-            BodyText("아무 곳이나 누르면 닫혀요", size = 17.sp, color = Clay.Muted)
+        modifier.shadow(6.dp, MarkShape).clip(MarkShape).background(Color.White).padding(3.dp).clip(MarkShape).background(Clay.Coral)
+            .size(38.dp, 40.dp).semantics { contentDescription = "할 말이 있어요" },
+        contentAlignment = Alignment.TopCenter,
+    ) { KidText("!", 30.sp, color = Color.White, modifier = Modifier.clearAndSetSemantics { }.padding(top = 1.dp)) }
+}
+
+/** A round bubble as wide as it can be, its tail at the lower left. */
+private object MarkShape : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
+        val w = size.width
+        val body = Path().apply { addOval(Rect(0f, 0f, w, w)) }
+        val tail = Path().apply {
+            moveTo(w * .06f, w * .62f)
+            quadraticTo(w * .12f, w * .9f, w * .04f, size.height)
+            quadraticTo(w * .3f, size.height, w * .52f, w * .97f)
+            close()
         }
+        return Outline.Generic(Path.combine(PathOperation.Union, body, tail))
+    }
+}
+
+/** A bubble with round corners, its tail reaching out of the lower right one, [aside] past its side. */
+private class BubbleShape(private val aside: Dp) : Shape {
+    companion object { val DOWN = 26.dp }
+
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline = with(density) {
+        val side = size.width - aside.toPx()
+        val foot = size.height - DOWN.toPx()
+        val body = Path().apply { addRoundRect(RoundRect(Rect(0f, 0f, side, foot), CornerRadius(30.dp.toPx()))) }
+        val tail = Path().apply {
+            moveTo(side - 38.dp.toPx(), foot - 1f)
+            quadraticTo(side - 6.dp.toPx(), foot + 6.dp.toPx(), size.width - 3.dp.toPx(), size.height - 1.dp.toPx())
+            quadraticTo(size.width, size.height, size.width - 1.dp.toPx(), size.height - 3.dp.toPx())
+            quadraticTo(side + 8.dp.toPx(), foot - 8.dp.toPx(), side - 1f, foot - 36.dp.toPx())
+            close()
+        }
+        Outline.Generic(Path.combine(PathOperation.Union, body, tail))
+    }
+}
+
+/** Who the new friend is, on a card in the book's place, until the child greets it. */
+@Composable
+private fun BoxScope.NewFriendCard(friend: Friend, act: Act?, onGreet: () -> Unit) {
+    val shape = RoundedCornerShape(36.dp)
+    Row(
+        Modifier.align(Alignment.BottomCenter)
+            .graphicsLayer { translationY = if (act?.show == Show.MEET) (1f - MeetShow.card(act.ms)) * (size.height + 40.dp.toPx()) else 0f }
+            .padding(horizontal = 28.dp, vertical = 32.dp).fillMaxWidth()
+            .shadow(24.dp, shape).clip(shape).background(Clay.Cream).pointerInput(Unit) { detectTapGestures { } }
+            .padding(start = 40.dp, end = 36.dp, top = 30.dp, bottom = 28.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(24.dp),
+    ) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+                KidText(friend.label, 64.sp, maxLines = 1)
+                KidText("새 친구", 26.sp, color = Color.White, maxLines = 1,
+                    modifier = Modifier.clip(RoundedCornerShape(50)).background(Clay.MintDeep).padding(horizontal = 18.dp, vertical = 6.dp))
+            }
+            KidText("${friend.animal}, 잘하는 것은 ${friend.symbol}", 30.sp, color = Clay.Sub, maxLines = 2, balanced = true)
+        }
+        ClayButton("반가워!", ClayStyle.SUN, Modifier.width(240.dp), onClick = onGreet)
     }
 }
 

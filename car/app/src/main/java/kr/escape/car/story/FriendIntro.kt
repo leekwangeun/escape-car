@@ -4,29 +4,39 @@ import kr.escape.car.engine.Book
 import kr.escape.car.engine.Friend
 
 /**
- * What the friend shows and says while its story is being written (about a minute): itself, its hearts, and the rare
- * friends still to meet. Every line here is recorded once and shipped in assets/voice, so it plays at once even while
- * the server is busy writing, or with no server at all.
+ * What the friend shows and says while its story is being written (about a minute): the car's buttons the puzzles use,
+ * then itself, its hearts, and the rare friends still to meet. Every line is recorded once and
+ * shipped in assets/voice, so it plays at once even while the server is busy writing, or with no server at all.
  */
 object FriendIntro {
-    /** One card on the waiting screen, with the line the friend says for it (null: nothing said). */
+    /** One card on the waiting screen, with what the friend says for it, one line after another (none: nothing said). */
     sealed interface Card {
-        val line: String?
+        val lines: List<String>
+
+        /** The car's buttons: a word before them, then a line for each of [keys] in turn. */
+        data class Buttons(val keys: List<CarKey>) : Card {
+            override val lines: List<String> get() = listOf(BUTTONS) + keys.map { it.line }
+
+            /** The button the [step]-th line is about; null for the word before them. */
+            fun at(step: Int): CarKey? = keys.getOrNull(step - 1)
+        }
 
         data class Me(val friend: Friend) : Card {
-            override val line: String get() = about(friend)
+            override val lines: List<String> get() = listOf(about(friend))
         }
 
         /** [canMeet]: more hearts open a rare friend (a base friend that has not opened one yet, while one is left). */
         data class Hearts(val friend: Friend, val hearts: Int, val canMeet: Boolean) : Card {
-            override val line: String? get() = if (canMeet) HEARTS else null
+            override val lines: List<String> get() = if (canMeet) listOf(HEARTS) else emptyList()
         }
 
         data class Mystery(val friends: List<Friend>) : Card {
-            override val line: String get() = MYSTERY
+            override val lines: List<String> get() = listOf(MYSTERY)
         }
     }
 
+    /** The child looks for the real buttons and leaves them be: one pressed now could already answer a puzzle to come. */
+    const val BUTTONS = "탐험에서 쓸 차 버튼을 알려 줄게. 누르지 말고 눈으로 찾아봐!"
     const val HEARTS = "하트를 다섯 개 모으면 새로운 친구를 만날 수 있어!"
     const val MYSTERY = "아직 만나지 못한 친구가 있어. 누구일까?"
 
@@ -46,8 +56,12 @@ object FriendIntro {
     /** "아반떼를 닮은 강아지", shown under the friend's name. */
     fun looksLike(f: Friend): String = "${Lines.objectOf(f.car)} 닮은 ${f.animal}"
 
-    /** The cards in the order they are shown: the friend, its hearts, then the rare friends still locked (if any). */
-    fun cards(f: Friend, book: Book): List<Card> = buildList {
+    /**
+     * The cards in the order they are shown: the car's buttons ([keys]), the friend, its hearts, then the rare friends
+     * still locked (if any).
+     */
+    fun cards(f: Friend, book: Book, keys: List<CarKey>): List<Card> = buildList {
+        if (keys.isNotEmpty()) add(Card.Buttons(keys))
         add(Card.Me(f))
         add(Card.Hearts(f, book.hearts(f), canMeet = !f.rare && f !in book.opened.values && book.nextRare != null))
         val locked = Friend.RARE.filter { it !in book.opened }
@@ -56,13 +70,14 @@ object FriendIntro {
 
     /**
      * The recordings shipped with the app (assets/voice/<name>.wav), each with the line it says. They are named by
-     * friend, not by the voice cache's key, so the app works the key out when it copies them in; a line changed here
+     * button and friend, not by the voice cache's key, so the app works the key out when it copies them in; a line changed here
      * needs its recording made again.
      */
     val RECORDINGS: Map<String, String>
-        get() = Friend.entries.associate { "intro_${it.name.lowercase()}" to about(it) } +
+        get() = mapOf("button_all" to BUTTONS) + CarKey.entries.associate { "button_${it.name.lowercase()}" to it.line } +
+            Friend.entries.associate { "intro_${it.name.lowercase()}" to about(it) } +
             mapOf("intro_hearts" to HEARTS, "intro_mystery" to MYSTERY)
 
-    /** Every line any card can say. */
+    /** Every line a card can say. */
     val ALL: List<String> get() = RECORDINGS.values.toList()
 }

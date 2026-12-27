@@ -25,6 +25,6 @@ class SplashTest {
     @Test
     fun thePrivacySummarySaysWhatIsSentAndWhatIsNot() {
         val privacy = Terms.ITEMS[1].lines.joinToString(" ")
-        for (word in listOf("나이대", "소원", "이름", "사는 곳")) assertTrue(word, word in privacy)
+        for (word in listOf("연령대", "소원", "이름", "사는 곳")) assertTrue(word, word in privacy)
     }
 }
