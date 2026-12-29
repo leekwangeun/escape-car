@@ -94,10 +94,10 @@ class EngineTest {
     fun aSituationsTitleSaysWhatToDo() {
         assertEquals("추론: 에어컨 켜기", reason(Dial.AC, 1).title)
         assertEquals("추론: 에어컨 끄기", reason(Dial.AC, 0).title)
-        assertEquals("추론: 운전석 열선 켜기", reason(Dial.SEAT_HEAT_ON).title)
-        assertEquals("추론: 운전석 열선 끄기", reason(Dial.SEAT_HEAT_OFF, 0).title)
+        assertEquals("추론: 운전석 열선 시트 켜기", reason(Dial.SEAT_HEAT_ON).title)
+        assertEquals("추론: 운전석 열선 시트 끄기", reason(Dial.SEAT_HEAT_OFF, 0).title)
         assertEquals("추론: 온도 올리기", reason(Dial.TEMP_UP).title)
-        assertEquals("바람 세기 계산 문제", Puzzle.Quiz(QuizKind.MATH, Dial.FAN, 5).title)
+        assertEquals("풍량 계산 문제", Puzzle.Quiz(QuizKind.MATH, Dial.FAN, 5).title)
         for (q in everySituation) assertFalse(q.title, q.title.contains('·'))
     }
 
@@ -760,8 +760,8 @@ class EngineTest {
         val snap = Snapshot.of(before)
         assertEquals(emptyList<String>(), snap.changes(before))
         val after = before.copy(recirculation = true, fanSpeed = 1, readingLights = mapOf(Seat.DRIVER to true), acOn = true, seatHeat = 2)
-        assertEquals(listOf("외기 유입", "풍량 3단", "운전석 독서등 끄기", "에어컨 끄기", "운전석 열선 끄기"), snap.changes(after))
-        assertEquals(listOf("에어컨 켜기", "운전석 열선 2단"), Snapshot.of(before.copy(acOn = true, seatHeat = 2)).changes(before))
+        assertEquals(listOf("외기 유입", "풍량 3단", "운전석 독서등 끄기", "에어컨 끄기", "운전석 열선 시트 끄기"), snap.changes(after))
+        assertEquals(listOf("에어컨 켜기", "운전석 열선 시트 2단"), Snapshot.of(before.copy(acOn = true, seatHeat = 2)).changes(before))
         // what was not known before is left alone
         assertEquals(emptyList<String>(), Snapshot.of(parked).changes(after))
     }

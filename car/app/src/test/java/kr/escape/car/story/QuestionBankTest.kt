@@ -129,7 +129,7 @@ class QuestionBankTest {
         assertTrue(scene.speech.endsWith(own.first.text))
         assertFalse(scene.speech.contains("안전 지킴이에게"))
         assertNull(Lines.card(own.first))
-        assertEquals("에어컨 켜기", scene.answer)
+        assertNull(Lines.why(p, own.first))
     }
 
     // ------------------------------------------------------------ the bank the app ships
@@ -191,7 +191,7 @@ class QuestionBankTest {
         val q = Question(QuizKind.ENGLISH, o.getString("text"), expr = o.optString("expr"), word = o.optString("word"))
         assertEquals("seven 빼기 five는 얼마일까? 그 수만큼 바람 세기를 맞춰 줘!", q.text)
         assertEquals("SEVEN - FIVE = ?", Lines.card(q))
-        assertEquals("풍량 2단 (SEVEN - FIVE = 2)", Lines.answer(Puzzle.Quiz(QuizKind.ENGLISH, Dial.FAN, 2), q))
+        assertEquals("SEVEN - FIVE = 2", Lines.why(Puzzle.Quiz(QuizKind.ENGLISH, Dial.FAN, 2), q))
         assertFalse(Lines.countsLetters(q))
         // every English sum in the bank gets its card
         val sums = all.filter { it.getString("kind") == "ENGLISH" && it.optString("expr").isNotBlank() }

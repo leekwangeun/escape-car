@@ -120,16 +120,16 @@ data class Snapshot(
 
     /** What differs now, as short lines for the "처음 설정으로" screen. */
     fun changes(now: CarState): List<String> = buildList {
-        if (recirculation != null && now.recirculation != recirculation) add(if (recirculation) "내기 순환" else "외기 유입")
+        if (recirculation != null && now.recirculation != recirculation) add(if (recirculation) "실내 순환" else "외기 유입")
         if (fanSpeed != null && now.fanSpeed != fanSpeed) add("풍량 ${fanSpeed}단")
         if (fanDirection != FanDir.UNKNOWN && now.fanDirection != fanDirection) add("풍향")
         if (dual != null && now.dual != dual) add(if (dual) "좌우 온도 같이" else "좌우 온도 따로")
         if (tempLeft != null && now.tempLeft != tempLeft) add("운전석 온도 ${degrees(tempLeft)}도")
         if (tempRight != null && now.tempRight != tempRight) add("조수석 온도 ${degrees(tempRight)}도")
-        if (defrostFront != null && now.defrostFront != defrostFront) add(if (defrostFront) "앞 유리 성에 제거 켜기" else "앞 유리 성에 제거 끄기")
+        if (defrostFront != null && now.defrostFront != defrostFront) add(if (defrostFront) "앞유리 서리 제거 켜기" else "앞유리 서리 제거 끄기")
         for ((seat, on) in readingLights) if (now.readingLights[seat] != on) add("${seat.label} 독서등 ${if (on) "켜기" else "끄기"}")
         if (acOn != null && now.acOn != acOn) add(if (acOn) "에어컨 켜기" else "에어컨 끄기")
-        if (seatHeat != null && now.seatHeat != seatHeat) add(if (seatHeat == 0) "운전석 열선 끄기" else "운전석 열선 ${seatHeat}단")
+        if (seatHeat != null && now.seatHeat != seatHeat) add(if (seatHeat == 0) "운전석 열선 시트 끄기" else "운전석 열선 시트 ${seatHeat}단")
     }
 
     companion object {
